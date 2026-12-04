@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every approved drug vs. every protein: Exploring 71M docking atlas - rolv Blog</title>
+    <meta name="description" content="71 million protein-ligand complex predictions. Every approved drug docked against the entire human proteome and here is how to query it with/without an AI agent.">
+    <link rel="canonical" href="https://biodatahacks.substack.com/p/every-approved-drug-vs-every-protein">
+    
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Every approved drug vs. every protein: Exploring 71M docking atlas">
+    <meta property="og:description" content="71 million protein-ligand complex predictions. Every approved drug docked against the entire human proteome and here is how to query it with/without an AI agent.">
+    <meta property="og:url" content="https://rolv.io/blog/every-approved-drug-vs-every-protein.html">
+    <meta property="og:image" content="https://substackcdn.com/image/fetch/$s_!3vH8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Every approved drug vs. every protein: Exploring 71M docking atlas">
+    <meta name="twitter:description" content="71 million protein-ligand complex predictions. Every approved drug docked against the entire human proteome and here is how to query it with/without an AI agent.">
+    <meta name="twitter:image" content="https://substackcdn.com/image/fetch/$s_!3vH8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="stylesheet" href="../styles.css?v=5">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav>
+            <a href="../index.html" class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" height="32" preserveAspectRatio="xMidYMid meet">
+    <g transform="matrix(1.6794,0,0,2.27631,188.384,-1051.21)">
+        <ellipse cx="192.698" cy="686.728" rx="304.871" ry="224.925" fill="none"/>
+    </g>
+    <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+        <path d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z" fill="#f8fafc" fill-rule="nonzero"/>
+    </g>
+</svg>
+                <span>rolv</span>
+            </a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../docs/index.html">Docs</a>
+                <a href="index.html" style="color: var(--accent);">Blog</a>
+                <a href="../contact.html">Contact</a>
+            </div>
+        </nav>
+
+        <article class="post-wrapper">
+            <a href="index.html" class="post-back-link">
+                &larr; Back to all articles
+            </a>
+
+            <header class="post-header">
+                <h1>Every approved drug vs. every protein: Exploring 71M docking atlas</h1>
+                            <p class="post-subtitle">71 million protein-ligand complex predictions. Every approved drug docked against the entire human proteome and here is how to query it with/without an AI agent.</p>
+                <div class="post-byline-bar">
+                    <span class="post-author-name">Altuna Akalin</span>
+                    <span class="byline-dot">&bull;</span>
+                    <span class="post-date-read">December 04, 2026</span>
+                    <span class="byline-dot">&bull;</span>
+                    <span class="post-date-read">4 min read</span>
+                </div>
+            </header>
+
+            <img src="https://substackcdn.com/image/fetch/$s_!3vH8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png" alt="Every approved drug vs. every protein: Exploring 71M docking atlas" class="post-featured-image">
+
+            <div class="post-content">
+<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" target="_blank" href="https://substackcdn.com/image/fetch/$s_!3vH8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png" data-component-name="Image2ToDOM"><div class="image2-inset"><picture><source type="image/webp" srcset="https://substackcdn.com/image/fetch/$s_!3vH8!,w_424,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 424w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_848,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 848w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_1272,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 1272w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 1456w" sizes="100vw"><img src="https://substackcdn.com/image/fetch/$s_!3vH8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png" width="1456" height="931" data-attrs="{&quot;src&quot;:&quot;https://substack-post-media.s3.amazonaws.com/public/images/5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&quot;imageSize&quot;:null,&quot;height&quot;:931,&quot;width&quot;:1456,&quot;resizeWidth&quot;:null,&quot;bytes&quot;:954209,&quot;alt&quot;:null,&quot;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quot;:null,&quot;belowTheFold&quot;:false,&quot;topImage&quot;:true,&quot;internalRedirect&quot;:&quot;https://biodatahacks.substack.com/i/227043780?img=https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png&quot;,&quot;isProcessing&quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}" class="sizing-normal" alt="" srcset="https://substackcdn.com/image/fetch/$s_!3vH8!,w_424,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 424w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_848,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 848w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_1272,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 1272w, https://substackcdn.com/image/fetch/$s_!3vH8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e9f0c62-9b33-4a3a-bd9b-9785c744d2a4_2424x1550.png 1456w" sizes="100vw" fetchpriority="high"></picture><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.5" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" class="icon-noB79L"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div></div></div></a></figure></div><p>Drug repurposing is usually a game of narrow hypotheses. You have a target, you have a hunch, and you screen a few hundred or a few thousand compounds against a single binding pocket. Scaling that to <em>everything against everything</em> has historically been a compute bottleneck that only pharma giants with massive GPU clusters could touch.</p><p>We decided to just compute the whole matrix and make it searchable.</p><p>Using <strong>PocketVina</strong>, we docked every approved small-molecule drug against every available protein structure in the human proteome—generating a dataset of <strong>73 million docked pairs</strong> available in the <strong>PocketVina Atlas</strong>.</p><p>Here is a quick look under the hood at how we pulled off the compute, how to browse the raw data, and an agentic AI workflow you can run today to generate automated drug repurposing reports for your favorite target.</p><h3>How PocketVina Works (and Why It’s Fast)</h3><p>Standard molecular docking pipelines spend most of their compute cycles doing two things: hunting across the entire protein surface for where a ligand <em>might</em> bind (blind docking), or running serial CPU/GPU thread bottlenecks that choke on large libraries.</p><p><a href="https://github.com/BIMSBbioinfo/PocketVina">PocketVina</a> strips away the overhead by combining fast pocket detection with a heavily parallelized, GPU-accelerated AutoDock Vina engine:</p><ol><li><p><strong>Automated Pocket Prioritization:</strong> Instead of wasting compute sampling the entire solvent-accessible surface of a protein, PocketVina uses rapid pocket finding to isolate high-probability binding cavities first.</p></li><li><p><strong>GPU-Parallelized Search:</strong> Rather than docking one ligand at a time, PocketVina distributes thousands of independent Monte Carlo conformational search threads across the GPU and minimizes CPU–GPU data-transfer bottlenecks.</p></li></ol><p>The result is much faster throughput compared to standard Vina or DiffDock pipelines, without sacrificing the physics-based scoring functions structural biologists actually trust. <strong>That speed is what allowed us to run 71 million pairs across all approved drugs and proteome-wide structures</strong> without burning a hole in the budget.</p><h3>Exploring the Data via the PocketVina Atlas</h3><p>You don’t need a cluster or a docking pipeline to use the results. All 71 million complexes are indexed and searchable via the <strong><a href="https://pocketvina-atlas.mdc-berlin.de/">PocketVina Atlas</a></strong> web interface.</p><p>You can query the atlas in two main ways:</p><ul><li><p><strong>Target-Centric Search (Drug Repurposing):</strong> Drop in a UniProt ID, gene symbol, or PDB code. The atlas returns a ranked list of approved drugs sorted by binding affinity and pocket information. You can inspect the 3D binding pose directly in the browser to check if a top hit is actually making sensible hydrogen bonds or just wedging itself into a hydrophobic groove.</p></li><li><p><strong>Drug-Centric Search (Off-Target &amp; Polypharmacology Profiling):</strong> Search by DrugBank ID or generic drug name to see every protein across the proteome where that molecule scores well. This is particularly useful for tracking down unexpected side-effect mechanisms or finding secondary targets for known clinical compounds.</p></li></ul><h3>An Agentic AI Workflow for Automated Repurposing Reports</h3><p>Browsing 3D poses in a web UI is great for spot-checking, but when you evaluate a target, raw docking scores alone can mislead you: Is the AlphaFold pocket structurally reliable? Is the pose physically valid, or a steric clash? Is the drug a selective hit, or a promiscuous “frequent hitter” that sticks to hundreds of proteins?</p><p>Instead of manually inspecting large tables, you can wire up <a href="https://rolv.io">rolv AI</a> agent to query the PocketVina Atlas and synthesize a validated repurposing candidate report from a <strong>single gene name</strong>. You can execute same workflow using <a href="https://rolv.io">rolv.io</a> with a single prompt.<br></p><div class="native-video-embed" data-component-name="VideoPlaceholder" data-attrs="{&quot;mediaUploadId&quot;:&quot;72987beb-50f0-4e86-b8c1-728e4b764f38&quot;,&quot;duration&quot;:null}"></div><p>Here are the most important stages in the AI agent recipe:</p><h4>Protein Quality Check </h4><p>Checks if the target protein is a good candidate for virtual drug screening and summarizes its baseline data.</p><ul><li><p><strong>How it works:</strong> It gathers the protein’s 3D structural reliability score, linked diseases, the number of potential drug-binding pockets, and a baseline summary of how well existing compounds fit into those pockets—along with a link to view the protein in 3D.</p></li></ul><h4>2. Smart Drug Re-Ranking </h4><p> Filters out bad drug matches and ranks the most promising candidates by selectivity and efficiency.</p><ul><li><p><strong>How it works:</strong></p><ol><li><p><strong>Clean up:</strong> Removes non-drugs, physically unrealistic simulations, and weak binders.</p></li><li><p><strong>Shortlist:</strong> Pulls together the top ~200 most promising compounds.</p></li><li><p><strong>Re-rank:</strong> Scores each drug on three factors: how specifically it fits <em>this</em> pocket compared to other pockets, how strongly it prefers <em>this</em> protein over other proteins in the body (to reduce side effects), and how potent it is relative to its size. It then outputs the top 20 drug hits along with their medical classifications and potential off-target risks.</p></li></ol></li></ul><h4>3. Literature &amp; Patent Check (Stage 3)</h4><p><strong>What it does:</strong> Fact-checks the top 10 computer-predicted drug hits against real-world scientific research and patents.</p><ul><li><p><strong>How it works:</strong> An AI research assistant searches medical publications (PubMed) and patent databases for each of the top 10 drugs to see if anyone has already linked them to the target protein, rating the real-world evidence as strong, moderate, or new/unproven.</p></li></ul><p></p><h3>Final words</h3><p>Computational docking won’t replace wet-lab validation, but having all 73 million approved-drug-to-proteome pairs pre-computed turns a multi-month virtual screening campaign into a 30-second query.</p><p>Head over to the <strong><a href="https://pocketvina-atlas.mdc-berlin.de/">PocketVina Atlas</a> or <a href="https://rolv.io">rolv.io</a></strong>, pull the top hits for your favorite target, and plug them into your agent pipeline. Maybe you will find an interesting hit.</p>
+            </div>
+
+            <div class="post-footer-box">
+                <div class="post-footer-text">
+                    <h4>Originally published on &gt;_ Hacks &amp; Recipes</h4>
+                    <p>Read the discussion, leave comments, and join the conversation on Substack.</p>
+                </div>
+                <div class="post-footer-actions">
+                    <a href="https://biodatahacks.substack.com/p/every-approved-drug-vs-every-protein" target="_blank" rel="noopener" class="btn btn-secondary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;">
+                        View on Substack &nearr;
+                    </a>
+                    <a href="https://biodatahacks.substack.com/subscribe" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.9rem;">
+                        Subscribe
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center;">
+                <a href="index.html" class="post-back-link">
+                    &larr; Back to all articles
+                </a>
+            </div>
+        </article>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content" style="justify-content: center;">
+                <div class="footer-links" style="gap: 4rem;">
+                    <a href="../index.html" style="color: var(--text-secondary); font-size: 0.9rem;">Home</a>
+                    <a href="../docs/index.html" style="color: var(--text-secondary); font-size: 0.9rem;">Docs</a>
+                    <a href="index.html" style="color: var(--text-primary); font-size: 0.9rem;">Blog</a>
+                    <a href="../contact.html" style="color: var(--text-secondary); font-size: 0.9rem;">Contact</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; font-size: 0.85rem; color: var(--text-secondary);">
+                &copy; 2026 rolv
+            </p>
+        </footer>
+    </div>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22956b3c44774125b79b1c456a44252e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
