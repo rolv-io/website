@@ -38,6 +38,7 @@
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
+                <a href="../teams.html">Teams</a>
                 <a href="index.html" style="color: var(--accent);">Docs</a>
                 <a href="../blog/index.html">Blog</a>
                 <a href="../contact.html">Contact</a>
@@ -174,6 +175,15 @@
 <p>Pipeline nodes always read <code>input.json</code> (never <code>test_input.json</code>). Click <strong>Run → Run with Test Data</strong> on the graph toolbar to generate sample data and run the workflow in one step. You must be signed in to use AI generation in <strong>Starter</strong>.</p>
 <h3>Data Output Node</h3>
 <p>Tracks artifact files produced by pipeline runs via <code>output.json</code> in the working directory. Shows filenames, AI-generated descriptions, source nodes, and timestamps. This node does not run code.</p>
+<h3>Recipe Nodes</h3>
+<p>A recipe node runs a saved recipe as one collapsed step in a composite graph. Each recipe node runs in its own <code>runs/&lt;nodeId&gt;/</code> subfolder.</p>
+<ul>
+<li><strong>Inspect inputs and progress:</strong> Select the recipe node to edit <strong>Recipe Inputs</strong> and view inner step progress.</li>
+<li><strong>Step into Recipe:</strong> Click <strong>Step into Recipe</strong> (or double-click the recipe node) to open its inner graph inside a breadcrumb view (<code>Composite Graph › &lt;Recipe Name&gt;</code>).</li>
+<li><strong>Edit and run inner nodes:</strong> Inside a recipe node, you can edit code, edit research instructions, run single nodes, and use <strong>Talk to Node</strong>. Modified sub-recipes show a <strong>Modified</strong> badge in the breadcrumb bar and an <strong>EDITED</strong> badge on the composite canvas.</li>
+<li><strong>Save changes:</strong> Click <strong>Save as Single Recipe</strong> to save your edits back to the Local Library.</li>
+<li><strong>Change inner structure:</strong> You cannot add, remove, or reconnect inner nodes inside a composite graph. Add adapter or follow-up nodes on the outer composite canvas. To change the internal structure of a recipe, open that recipe in its own standalone session.</li>
+</ul>
 <h2>What the arrows between nodes mean</h2>
 <p>An arrow from node <code>A</code> to node <code>B</code> sets <strong>execution order</strong>: <code>A</code> runs before <code>B</code>. It does <strong>not</strong> automatically pass Python or R variables in memory.</p>
 <ul>
@@ -198,11 +208,12 @@
 <li><strong>Compute / Research toggle:</strong> Switch node type (not shown on Data Input or Data Output nodes).</li>
 <li><strong>Pin button (📌):</strong> Exempt the node from staleness re-runs.</li>
 <li><strong>Shield button (🛡️):</strong> Mark the node as protected (<strong>touch-last</strong>). Auto-correct edits other nodes first and modifies a protected node only as a last resort.</li>
-<li><strong>Status badge:</strong> Displays <code>Pending</code>, <code>Running</code>, <code>Success</code>, <code>Failed</code>, <code>Correcting</code>, or <code>Stale</code>.</li>
+<li><strong>Status badge:</strong> Displays <code>Pending</code>, <code>Running</code>, <code>Completed</code>, <code>Failed</code>, <code>Self-Correcting</code>, <code>Awaiting Approval</code>, or <code>Stale</code>.</li>
 </ul>
 <h3>Node Settings and Tabs</h3>
 <ul>
 <li><strong>Description:</strong> Short note explaining inputs, steps, and outputs.</li>
+<li><strong>Checkpoint (compute and research nodes):</strong> Select <strong>Off</strong>, <strong>Pause before run</strong>, or <strong>Pause after run</strong>, and enter an optional review note. The review note is a short instruction that tells the user what to check before continuing (for example, <code>Confirm QC plots before model training</code>). Configured nodes show an amber <strong>Before</strong> or <strong>After</strong> badge on the canvas. When paused, rolv shows the note in the <strong>Checkpoint Paused</strong> banner, node badge tooltips, Chat View pause messages, and MCP <code>run_recipe</code> results.</li>
 <li><strong>Execution Target (compute nodes):</strong> Choose <strong>Global Default</strong>, <strong>Local Device</strong>, or a saved remote target from <a href="settings.html">Settings</a>.</li>
 </ul>
 <table>
@@ -260,13 +271,35 @@
 <li><strong>Smart Skip:</strong> Nodes with <code>Success</code> status that are not stale are skipped during full workflow runs.</li>
 <li><strong>Staleness:</strong> When an upstream parent runs again, downstream nodes become <strong>Stale</strong> so they re-run automatically on the next workflow run. Pin a node to skip staleness checks.</li>
 </ul>
+<h3>Checkpoints (Human-in-the-Loop Pauses)</h3>
+<p>Use a <strong>Checkpoint</strong> on any compute or research node to pause a workflow for human review:</p>
+<ol>
+<li>Click the node to open the <strong>Node Inspector</strong>.</li>
+<li>Set <strong>Checkpoint</strong> to <strong>Pause before run</strong> (to confirm before an expensive or sensitive step) or <strong>Pause after run</strong> (to inspect outputs before downstream nodes run).</li>
+<li>Enter an optional short review note (for example, <code>Check QC plots before running the model</code>).</li>
+</ol>
+<p>When a run reaches a checkpoint:</p>
+<ul>
+<li>Execution stops before downstream nodes run.</li>
+<li>For a <strong>Pause before run</strong> checkpoint, the node shows an amber border and a <strong>Review</strong> badge (<code>Awaiting Approval</code>).</li>
+<li>An amber <strong>Checkpoint Paused</strong> banner appears above the canvas with your review note.</li>
+<li>Inspect outputs or edit nodes if needed. Then click <strong>Continue Workflow</strong> (or reply <strong><code>yes</code></strong> or <strong><code>continue</code></strong> in Chat View). rolv skips finished upstream nodes and runs the remaining nodes.</li>
+</ul>
 <h2>Self-Correction (Auto-Correct)</h2>
 <p>When enabled on a node and in Graph Actions:</p>
 <ol>
 <li>rolv sends failure logs to the AI error-diagnosis and code-editor service.</li>
+<li>rolv checks local troubleshooting memory and recipe <code>troubleshooting.md</code> notes for verified past fixes.</li>
 <li>If an upstream node caused the failure, rolv repairs that parent (respecting protected touch-last nodes) before editing the downstream node.</li>
-<li>rolv saves the previous code to code history, applies the fix, and retries (up to <strong>3</strong> attempts by default, configurable per node up to <strong>5</strong>).</li>
+<li>rolv saves the previous code to code history, applies the fix, and retries (up to <strong>2</strong> workflow recovery attempts, or up to <strong>3</strong> attempts by default in single-node runs, configurable per node up to <strong>5</strong>).</li>
 </ol>
+<h3>When Auto-Correct Stops Immediately</h3>
+<p>Auto-Correct does not edit script code when the failure cannot be fixed by a code change:</p>
+<ul>
+<li><strong>Environment or infrastructure errors:</strong> Missing system commands (such as <code>Rscript: command not found</code>), SSH connection or authentication failures, or Docker errors.</li>
+<li><strong>Incompatible input data:</strong> Input files that have the wrong data type or miss required measurements that cannot be derived.</li>
+</ul>
+<p>In these cases, rolv stops retries immediately, leaves the node script unchanged, and reports the root cause so you can fix the environment or input file. (For missing Python or R packages, rolv still installs declared or imported packages automatically before execution.)</p>
 <h2>Graph Actions &amp; Settings</h2>
 <p>Click the <strong>Sliders icon</strong> in the graph header to open <strong>Graph Actions</strong>:</p>
 <p><img src="graph-actions-settings.png" alt="Graph Statistics &amp; Directives Settings"></p>

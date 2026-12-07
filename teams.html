@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rolv for Teams &amp; Enterprise</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B111E;
+      color: #F8FAFC;
+    }
+
+    .btn-primary-glow {
+      background-color: #3B82F6;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.32);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-glow:hover {
+      background-color: #2563EB;
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.48);
+      transform: translateY(-1px);
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-color: #232738 #0E1017;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0E1017;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #232738;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #333952;
+    }
+
+    /* Unified Navbar & Footer matching index.html, Docs, Blog and Contact */
+    header.site-header,
+    footer.site-footer {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    header.site-header nav {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header.site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      text-decoration: none;
+    }
+
+    header.site-header .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    header.site-header .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: color 0.2s ease;
+      text-decoration: none;
+    }
+
+    header.site-header .nav-links a:hover,
+    header.site-header .nav-links a.active {
+      color: #f8fafc;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #60A5FA;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+
+      header.site-header,
+      footer.site-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header.site-header nav {
+        padding: 1rem 0;
+      }
+
+      header.site-header .logo {
+        font-size: 1.3rem;
+        gap: 0.5rem;
+      }
+
+      header.site-header .logo svg {
+        height: 26px;
+      }
+
+      header.site-header .nav-links {
+        gap: 0.8rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      header.site-header,
+      footer.site-footer {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+
+      header.site-header .logo {
+        font-size: 1.1rem;
+        gap: 0.35rem;
+      }
+
+      header.site-header .logo svg {
+        height: 22px;
+      }
+
+      header.site-header .nav-links {
+        gap: 0.55rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased bg-[#0B111E] text-[#F8FAFC] selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="site-header w-full">
+    <nav aria-label="Primary">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="32" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(1.6794,0,0,2.27631,188.384,-1051.21)">
+            <ellipse cx="192.698" cy="686.728" rx="304.871" ry="224.925" fill="none" />
+          </g>
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="teams.html" class="active">Teams</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
+
+    <!-- HEADER -->
+    <section class="text-center max-w-3xl mx-auto">
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12]">
+        rolv for Teams &amp; Enterprise
+      </h1>
+      <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mt-5 leading-relaxed">
+        Share validated analysis workflows for your agents across your team or organization, and run them on your own
+        servers or clusters without losing control over your code or data.
+      </p>
+    </section>
+
+    <div class="my-12 sm:my-14 h-px w-full bg-gradient-to-r from-transparent via-[#1E293B] to-transparent"></div>
+
+    <!-- SHARED RECIPES -->
+    <section aria-labelledby="shared-recipes-heading" class="space-y-4">
+      <div class="space-y-2 px-1">
+        <h2 id="shared-recipes-heading"
+          class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-400">
+          Shared Recipes
+        </h2>
+        <p class="text-sm text-slate-400 max-w-3xl leading-relaxed">
+          Think of a <span class="text-slate-200 font-medium">recipe</span> as a deterministic upgrade to agent
+          skills—versioned code, DAG structure, and environments that evolve with use without drifting.
+          <a href="docs/recipes.html" class="text-blue-400 hover:text-blue-300 font-medium transition-colors ml-1">Read the docs &rarr;</a>
+        </p>
+      </div>
+
+      <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] divide-y divide-[#1E2230] shadow-xl">
+        <div class="px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-1.5">
+            <h3 class="font-display text-lg font-bold tracking-tight text-white">
+              Team Recipe Workspaces
+              <span class="text-xs font-mono font-normal text-blue-400/90 ml-2">Early access</span>
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Share validated analytical pipelines across your entire team—without losing control over what runs or what
+              changed.
+            </p>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20Team%20Recipe%20Workspaces"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-blue-500/50 text-xs font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Request access</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-1.5">
+            <h3 class="font-display text-lg font-bold tracking-tight text-white">
+              Private GitLab &amp; GitHub Enterprise
+              <span class="text-xs font-mono font-normal text-emerald-400/90 ml-2">Enterprise</span>
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Connect your internal GitLab or GitHub Enterprise repo directly to Rolv. Teams run, explore, and
+              contribute to proprietary workflows—without a single line of recipe code ever touching our servers.
+            </p>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20Enterprise%20Git%20Integration"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-emerald-500/50 text-xs font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Contact us</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPUTE BEYOND YOUR LAPTOP -->
+    <section aria-labelledby="compute-heading" class="mt-12 space-y-4">
+      <h2 id="compute-heading" class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 px-1">
+        Compute Beyond Your Laptop
+      </h2>
+
+      <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] divide-y divide-[#1E2230] shadow-xl">
+        <div class="px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-1.5">
+            <h3 class="font-display text-lg font-bold tracking-tight text-white">
+              Your Own Linux &amp; Cloud VMs (SSH)
+              <span class="text-xs font-mono font-normal text-emerald-400/90 ml-2">Included</span>
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Run heavy steps on your own workstation, EC2, or GCP server over SSH with automatic input staging and
+              output sync. Available today in Rolv Desktop.
+            </p>
+          </div>
+          <a href="docs/settings.html"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-colors">
+            <span>Setup docs</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-1.5">
+            <h3 class="font-display text-lg font-bold tracking-tight text-white">
+              Slurm HPC Clusters
+              <span class="text-xs font-mono font-normal text-blue-400/90 ml-2">Early access</span>
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Submit isolated, resource-capped jobs directly to your institutional Slurm cluster while keeping large
+              datasets strictly on-prem.
+            </p>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20Slurm%20HPC"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-blue-500/50 text-xs font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Contact us</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <div class="px-6 py-6 sm:px-8 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="max-w-2xl space-y-1.5">
+            <h3 class="font-display text-lg font-bold tracking-tight text-white">
+              On-Demand Cloud Compute
+              <span class="text-xs font-mono font-normal text-slate-400 ml-2">Waitlist</span>
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Opt-in, ephemeral high-RAM cloud containers for when a laptop runs out of memory or hits local environment
+              limits—no cluster setup required.
+            </p>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20On-Demand%20Cloud%20Compute"
+            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-200 hover:text-white transition-colors">
+            <span>Join waitlist</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="my-12 sm:my-14 h-px w-full bg-gradient-to-r from-transparent via-[#1E293B] to-transparent"></div>
+
+    <!-- COMPARISON -->
+    <section aria-labelledby="comparison-heading" class="space-y-4">
+      <h2 id="comparison-heading" class="text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 px-1">
+        Comparison
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Individual | Academic -->
+        <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">Individual | Academic</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Solo researchers, PhDs &amp; postdocs</p>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Free desktop
+                  app (macOS, Windows, Linux)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Local or
+                  remote execution via SSH</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>BYOK &amp;
+                  offline Ollama support</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Public Cloud
+                  Recipe Library &amp; MCP server</span></li>
+            </ul>
+          </div>
+          <a href="index.html"
+            class="mt-7 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Download Free</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Teams -->
+        <div
+          class="bg-[#0E1017] rounded-2xl border border-blue-500/35 p-6 flex flex-col justify-between shadow-xl shadow-blue-950/20">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">Teams</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Collaborative R&amp;D teams</p>
+            <ul class="space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>Everything in
+                  Individual | Academic</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>Sovereign AI
+                  usage credits included</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>Hosted Team
+                  Recipe Workspaces</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>Version diffs
+                  &amp; change approvals</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>Shared team seats
+                  &amp; access controls</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-bold">✓</span><span>On-demand cloud
+                  compute</span></li>
+            </ul>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20for%20Teams"
+            class="btn-primary-glow mt-7 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-medium text-white">
+            <span>Request access</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+
+        <!-- Enterprise -->
+        <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">Enterprise</h3>
+            <p class="text-xs text-slate-400 mt-1 mb-5">Pharma, institutes &amp; regulated R&amp;D</p>
+            <ul class="space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Everything in
+                  Teams</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Private GitLab
+                  &amp; GitHub Enterprise sync</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Slurm HPC
+                  cluster integration</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-bold">✓</span><span>Zero data
+                  &amp; zero recipe IP on our servers</span></li>
+            </ul>
+          </div>
+          <a href="mailto:hello@rolv.io?subject=Rolv%20Enterprise"
+            class="mt-7 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-slate-700 text-xs font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Contact us</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer w-full border-t border-slate-800/80 mt-16 sm:mt-24 pt-12 pb-16">
+    <div class="footer-content flex flex-col sm:flex-row justify-between items-start gap-8">
+      <div class="logo flex items-center gap-3 text-xl font-bold tracking-tight text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="24" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </div>
+
+      <div class="footer-links flex gap-12 sm:gap-16">
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Resources</h4>
+          <a href="teams.html" class="text-sm text-slate-400 hover:text-white transition-colors">Teams</a>
+          <a href="docs/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Docs</a>
+          <a href="blog/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Blog</a>
+          <a href="contact.html" class="text-sm text-slate-400 hover:text-white transition-colors">Contact Us</a>
+          <span class="text-xs text-slate-500 mt-2">hello@rolv.io</span>
+        </div>
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Legal</h4>
+          <a href="page.html?md=privacy" class="text-sm text-slate-400 hover:text-white transition-colors">Privacy
+            Policy</a>
+          <a href="page.html?md=terms" class="text-sm text-slate-400 hover:text-white transition-colors">Terms of
+            Service</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-12 text-xs text-slate-500">
+      &copy; 2026 rolv
+    </p>
+  </footer>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "22956b3c44774125b79b1c456a44252e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

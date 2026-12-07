@@ -38,6 +38,7 @@
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
+                <a href="../teams.html">Teams</a>
                 <a href="index.html" style="color: var(--accent);">Docs</a>
                 <a href="../blog/index.html">Blog</a>
                 <a href="../contact.html">Contact</a>
@@ -68,6 +69,9 @@
             <main class="docs-main">
                 <article class="docs-content">
                     <h1>Recipes</h1>
+<h2>What is a Recipe?</h2>
+<p>A <strong>recipe</strong> is a portable, versioned workflow package that bundles deterministic Python/R scripts, a DAG structure (<code>workflow.json</code>), environment specifications (<code>env/</code>), documentation (<code>recipe.md</code>), and troubleshooting notes into one folder.</p>
+<p>Unlike prompt-only agent skills—where an LLM re-interprets instructions and rewrites code from scratch on every run—a rolv recipe executes verified, inspectable steps consistently while still evolving with use: when you ask follow-up questions or resolve an edge case, rolv extends or updates the workflow and lets you review the diff before saving a new version.</p>
 <h2>Recommended Recipe Workflow</h2>
 <p>Use two stages to build reliable recipes in rolv:</p>
 <ol>
@@ -179,6 +183,7 @@
 </tr>
 </tbody></table>
 <p>Cloud-linked recipes display a <strong>Cloud vN</strong> badge. Local-only recipes display <strong>Local only</strong>. Edited cloud forks display <strong>Local changes not submitted</strong>.</p>
+<p>When you supply a new user file for a loaded recipe in Chat View, rolv inspects its headers first (see <a href="chat-view.html#pre-run-input-check-for-recipes">Chat View — Pre-Run Input Check for Recipes</a>). To prune or restructure a loaded recipe into a separate recipe without modifying the original graph, ask Chat to create a <strong>Refactor proposal</strong> and click <strong>Create Variant</strong>.</p>
 <h2>Importing Pipelines</h2>
 <p>Import external workflows from the Recipe Library toolbar:</p>
 <table>
@@ -221,7 +226,7 @@
 <h3>Workflow Tab</h3>
 <p>Inspect and edit each node in the recipe graph:</p>
 <ul>
-<li><strong>Compute / Research nodes:</strong> Edit label, kind (<code>script</code> for a compute node or <code>agent</code> for a research node), <strong>Touch-last / protected</strong> state, research mode (<code>Interpret / simple agent</code>, <code>Literature review</code>, <code>Full</code>), structured output fields, ForEach batch iteration (default 20, max 100 items), <strong>Expects</strong> / <strong>Produces</strong> contracts, and template code.</li>
+<li><strong>Compute / Research nodes:</strong> Edit label, kind (<code>script</code> for a compute node or <code>agent</code> for a research node), <strong>Touch-last / protected</strong> state, <strong>Checkpoint</strong> settings (<code>before</code> or <code>after</code> with an optional review note, saved portably in <code>workflow.json</code>), research mode (<code>Interpret / simple agent</code>, <code>Literature review</code>, <code>Full</code>), structured output fields, ForEach batch iteration (default 20, max 100 items), <strong>Expects</strong> / <strong>Produces</strong> contracts, and template code.</li>
 <li><strong>Enhance description:</strong> Generate a dense summary on a node to improve semantic search matching.</li>
 <li><strong>Data Input / Data Output nodes:</strong> Store input variable names, descriptions, safe defaults (local paths cleared), optional test-data generator scripts, and output ledger entries.</li>
 </ul>
@@ -233,6 +238,16 @@
 </ul>
 <h3>Changes Tab</h3>
 <p>Review line-by-line differences since the last saved version.</p>
+<h2>Composite Recipes</h2>
+<p>You can connect two or more recipes on one canvas to build a composite workflow.</p>
+<ul>
+<li>Each recipe node runs in its own isolated subfolder (<code>runs/&lt;nodeId&gt;/</code>). Isolated subfolders prevent file name and environment conflicts between recipes.</li>
+<li>Use <strong>Recipe Inputs</strong> in the Node Inspector to map upstream files or parameters into a recipe node.</li>
+<li>To convert data between two recipes, add a compute node between them on the outer canvas.</li>
+<li>Click <strong>Step into Recipe</strong> (or double-click a recipe node) to inspect and edit its inner nodes in place.</li>
+<li>Edits to inner nodes apply only to the current session until you save them. Click <strong>Save as Single Recipe</strong> to update the source recipe in your Local Library.</li>
+<li>You can save composite recipes to the <strong>Local Library</strong> only. The <strong>Cloud Library</strong> accepts single atomic recipes only.</li>
+</ul>
 <h2>Publishing, Security Checks, and Quarantine</h2>
 <ol>
 <li>Click <strong>Submit</strong> in the Recipe Designer header to upload your recipe to the Cloud Library.</li>
@@ -285,7 +300,7 @@
 </tr>
 <tr>
 <td><code>validate_recipe</code></td>
-<td>Check frontmatter, DAG structure, safety rules, personal-path hygiene, secrets, and <code>env/</code> dependencies.</td>
+<td>Check frontmatter, DAG structure, <code>checkpoint</code> schema, safety rules, personal-path hygiene, secrets, and <code>env/</code> dependencies.</td>
 </tr>
 <tr>
 <td><code>patch_recipe_node</code></td>
@@ -293,7 +308,7 @@
 </tr>
 <tr>
 <td><code>run_recipe</code></td>
-<td>Materialize the recipe into <code>working_dir</code>, populate <code>input.json</code> (or run <code>test_setup</code> when <code>use_test_data: true</code>), execute the DAG, stream node logs, and return <code>output.json</code> plus <code>*_report.md</code> paths.</td>
+<td>Materialize the recipe into <code>working_dir</code>, write <code>input.json</code> (or run <code>test_setup</code> when <code>use_test_data: true</code>), and run the DAG. Streams logs and returns <code>output.json</code> plus <code>*_report.md</code> paths. Pauses at checkpoints (<code>paused: true</code>) and resumes with <code>approved_checkpoints</code> and <code>skip_node_ids</code>. Smoke tests (<code>use_test_data: true</code>) skip checkpoints.</td>
 </tr>
 </tbody></table>
 <p>After an external agent creates or patches a recipe, open the recipe in rolv Desktop to inspect visual diffs, run <strong>Sync docs with pipeline</strong>, or submit updates to the Cloud Library.</p>

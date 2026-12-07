@@ -38,6 +38,7 @@
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
+                <a href="../teams.html">Teams</a>
                 <a href="index.html" style="color: var(--accent);">Docs</a>
                 <a href="../blog/index.html">Blog</a>
                 <a href="../contact.html">Contact</a>
@@ -225,6 +226,40 @@
 <p>Verify your internet connection, VPN or proxy settings, and confirm you are signed in to rolv.</p>
 <h3>Connected Node Cannot Read Upstream File</h3>
 <p>Arrows enforce execution order only. Compute node A must write a named file in the working directory, and node B must open that exact filename.</p>
+<h3>Workflow Paused at a Checkpoint</h3>
+<p>If a workflow stops with an amber <strong>Checkpoint Paused</strong> banner or a <strong>Review</strong> badge (<code>Awaiting Approval</code>):</p>
+<ol>
+<li>Inspect the node logs, output tables, or figures before you continue.</li>
+<li>In <strong>Graph View</strong>, click <strong>Continue Workflow</strong> in the banner. rolv skips finished upstream steps and runs downstream nodes.</li>
+<li>In <strong>Chat View</strong>, reply <strong><code>yes</code></strong> or <strong><code>continue</code></strong> to continue, or <strong><code>no</code></strong> to cancel. To make changes first, tell chat which parameter or node to edit.</li>
+<li>In <strong>MCP (<code>run_recipe</code>)</strong>, confirm with the user. Then call <code>run_recipe</code> again with <code>approved_checkpoints</code> and <code>skip_node_ids</code>.</li>
+</ol>
+<h3>Auto-Correct Stopped Without Editing Code</h3>
+<p>Auto-Correct stops immediately and keeps your script unchanged when it detects a non-healable failure:</p>
+<ul>
+<li><strong>Environment or infrastructure error</strong> (for example, <code>Rscript: command not found</code>, SSH refusal, or Docker error): Fix the runtime or remote connection in <strong>Settings → Execution Tools</strong>, then run again.</li>
+<li><strong>Incompatible input data</strong> (for example, missing required measurement columns): Verify the file bound in <strong>Data Input</strong>, reformat it, or provide the correct file.</li>
+<li><strong>Protected (<code>touch_last</code>) node:</strong> Auto-Correct edits upstream nodes first and avoids changing protected core logic unless necessary.</li>
+</ul>
+<h2>Composite Recipes</h2>
+<h3>Single-Node Run Inside a Sub-Recipe Fails with Missing Files</h3>
+<p>Before the first composite run, rolv does not write bundled helper scripts or wired <code>input.json</code> files into <code>runs/&lt;nodeId&gt;/</code>.</p>
+<ol>
+<li>Click <strong>Run Workflow</strong> on the composite graph at least once so rolv populates <code>runs/&lt;nodeId&gt;/</code>.</li>
+<li>Step into the recipe node and run individual inner nodes to debug or test changes.</li>
+</ol>
+<h3>Cannot Add, Remove, or Reconnect Nodes Inside a Sub-Recipe</h3>
+<p>You can edit existing inner nodes inside a composite session, but the inner graph structure stays locked.</p>
+<ul>
+<li>To add data conversion or follow-up steps, return to <strong>Composite Graph</strong> and add compute or research nodes on the outer canvas.</li>
+<li>To add, remove, or reconnect steps inside the recipe itself, open that recipe in its own standalone session and save it.</li>
+</ul>
+<h3>Submit to Cloud Library Is Disabled on a Composite Recipe</h3>
+<p>The <strong>Cloud Library</strong> accepts single atomic recipes only.</p>
+<ul>
+<li>Save composite workflows to your <strong>Local Library</strong>.</li>
+<li>To publish improvements made to an inner recipe, click <strong>Save as Single Recipe</strong>. Then open that single recipe in Recipe Designer and click <strong>Submit</strong>.</li>
+</ul>
 <h2>App Updates</h2>
 <p>When a new version downloads in the background, an update bar appears at the bottom of the window:</p>
 <ul>

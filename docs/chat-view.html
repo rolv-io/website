@@ -38,6 +38,7 @@
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
+                <a href="../teams.html">Teams</a>
                 <a href="index.html" style="color: var(--accent);">Docs</a>
                 <a href="../blog/index.html">Blog</a>
                 <a href="../contact.html">Contact</a>
@@ -73,7 +74,7 @@
 <ul>
 <li>Type a prompt in the input box and press <strong>Enter</strong> to send.</li>
 <li>Press <strong>Shift+Enter</strong> to add a new line.</li>
-<li>Move the pointer over one of your sent messages to copy or edit it. Saving an edited message re-runs the conversation from that message and drops later turns.</li>
+<li>Click <strong>Copy</strong> or <strong>Edit</strong> below any sent message. When you save an edited message, rolv runs the conversation again from that message and deletes later turns.</li>
 </ul>
 <h2>Attaching Files</h2>
 <p>Click the <strong>paperclip icon (📎)</strong>, paste from the clipboard, or drag files onto the chat area:</p>
@@ -85,14 +86,22 @@
 <p>Hover over an attachment chip above the input box to remove it before sending.</p>
 <h2>How Chat Selects a Workflow</h2>
 <p>Chat starts in execution mode. For analysis tasks, rolv searches the recipe library first and shows matching recipes. Chat builds a new graph from scratch only when you ask for a custom workflow.</p>
-<h2>Confirming Proposed Actions</h2>
-<p>When chat asks whether to load a recipe, replace a file, or edit a protected node, your next short reply confirms or cancels:</p>
+<h2>Confirming Proposed Actions and Checkpoints</h2>
+<p>When chat asks to load a recipe, replace a file, edit a protected node, or continue past a workflow checkpoint, send a short reply:</p>
 <ul>
-<li><strong>yes / ok / y / run it / run the recipe:</strong> Run the proposed action.</li>
-<li><strong>no / cancel:</strong> Cancel the proposed action.</li>
-<li>Any longer message starts a new request and clears the pending question.</li>
+<li><strong><code>yes</code>, <code>ok</code>, <code>y</code>, <code>continue</code>, <code>resume</code>, <code>approve</code>, <code>looks good</code>, <code>run it</code>:</strong> Approve and run the action or continue the workflow.</li>
+<li><strong><code>no</code>, <code>stop</code>, <code>cancel</code>:</strong> Cancel the action or stop before downstream nodes run.</li>
+<li><strong>Any other message:</strong> Clears the pending confirmation and starts your new request. At a workflow checkpoint, you can ask chat to change a parameter, edit a node, or inspect results first.</li>
 </ul>
 <p>You can also select a suggested recipe by name or position (for example, <code>do 2</code>).</p>
+<h2>Pre-Run Input Check for Recipes</h2>
+<p>When you attach or name a new workspace file for a loaded recipe, rolv inspects the file headers automatically before it runs the workflow:</p>
+<ul>
+<li><strong>Compatible file:</strong> rolv binds the file in <strong>Data Input</strong> and runs the workflow.</li>
+<li><strong>Fixable format mismatch</strong> (such as delimiter or column names): Chat explains the mismatch and asks for confirmation if assumptions are needed. It then runs a temporary script to write a clean file and runs the recipe without adding a canvas node.</li>
+<li><strong>Incompatible file</strong> (wrong data type or missing required measurements): Chat stops before it binds or runs the recipe. It explains what the recipe expects and asks for the correct file.</li>
+</ul>
+<p>This check runs only for new or changed user files. It does not run for test data (<code>useTestData</code>) or repeat runs on unchanged inputs.</p>
 <h2>Use Recipe vs. Saying &quot;run it&quot;</h2>
 <table>
 <thead>
@@ -150,10 +159,26 @@
 <td>Error, cap, or runtime notice.</td>
 </tr>
 <tr>
+<td><strong>Plan Checklist</strong></td>
+<td>Ordered task list with live progress (<code>Active Plan</code>, <code>Awaiting review</code>, <code>Paused</code>, or <code>Completed Plan</code>).</td>
+</tr>
+<tr>
 <td><strong>Plan Confirmation</strong></td>
 <td>Proposed workflow plan waiting for your approval.</td>
 </tr>
+<tr>
+<td><strong>Refactor Proposal</strong></td>
+<td>Proposed recipe variant with <strong>Create Variant</strong> and <strong>Cancel</strong> buttons.</td>
+</tr>
 </tbody></table>
+<h3>Plan Checklists and Review Pauses</h3>
+<p>For multi-step tasks, chat can show a <strong>Plan Checklist</strong> card:</p>
+<ul>
+<li><strong>Active Plan:</strong> The agent is executing steps.</li>
+<li><strong>Awaiting review:</strong> The agent paused with a question or review request. Remaining steps stay pending (for example, <code>3/4 completed</code>). When you reply to continue, rolv resumes the same checklist from step 4.</li>
+<li><strong>Paused:</strong> Execution stopped before the agent sent a reply.</li>
+<li><strong>Completed Plan:</strong> All checklist steps finished.</li>
+</ul>
 <h2>Session Header</h2>
 <ul>
 <li><strong>Title:</strong> Click to rename the session.</li>
@@ -173,13 +198,18 @@
 <p>A colored dot appears on the <strong>Runtime</strong> button when a project version pin or a remote target is active.</p>
 <p>To run one compute step on a remote target while the rest of the workflow stays local, ask Chat to move that node to a named SSH target (for example, <code>Run the docking node on mdc-gpu-tunnel</code>). rolv resolves the target by its display name and marks that node stale for the next run.</p>
 <p>When you change a pinned Python or R version, rolv recreates the session environment if the installed version does not match. If you select a version before you assign a working directory, rolv applies the pin after you choose a folder. When you save a recipe, rolv copies the project version pins into the recipe files.</p>
-<h2>Clickable Session File Links</h2>
+<h2>Clickable Session File Links and Image Snapshots</h2>
 <p>When Chat mentions a file inside your current working directory, rolv verifies that the file exists and makes the filename clickable:</p>
 <ul>
 <li><strong>Viewable files</strong> (tables, plots, PDFs, reports, and text files): Click the link to open the file directly.</li>
 <li><strong>Scripts and executables</strong> (<code>.py</code>, <code>.R</code>, <code>.sh</code>, or binary files): Click the link to reveal the file in Finder or File Explorer instead of running it.</li>
 </ul>
 <p>Links outside the active working directory are blocked for safety.</p>
+<p>For plots and images embedded in chat messages, rolv saves a per-turn snapshot:</p>
+<ul>
+<li>Click the <strong>image</strong> to open the exact snapshot from that turn, even if a later run overwrites or deletes the file on disk.</li>
+<li>Click the <strong>filename</strong>, <strong>Open</strong>, or <strong>Show in folder</strong> below the image to open or reveal the current file in your working directory.</li>
+</ul>
 <h2>Moving Between Chat and Graph</h2>
 <p>A session can contain both a chat thread and a graph:</p>
 <ul>
@@ -192,13 +222,15 @@
 <li>If a graph already exists, <strong>Step into Graph →</strong> switches directly to Graph View.</li>
 <li>In Graph View, click <strong>← Back to Chat</strong> to return to the conversation. Chat remains active even after a graph exists.</li>
 </ul>
+<p>From Chat View, you can also edit existing <strong>Compute</strong> or <strong>Research</strong> nodes directly. rolv passes upstream node context, AI directives, and protection rules to the node editor and saves previous code in undo history.</p>
+<p>To prune or restructure a workflow into a separate recipe without changing the current graph, ask Chat to create a variant. Chat shows a <strong>Refactor proposal</strong> card where you can click <strong>Create Variant</strong> or <strong>Cancel</strong>.</p>
 <p>When you run a graph from chat and a step fails, rolv inspects the logs, adjusts code or inputs, and retries up to 2 recovery attempts before writing the final summary.</p>
 <h2>Ask a Human Expert</h2>
 <p>Click the <strong>graduation cap icon (🎓)</strong> in the chat header to send a scientific or methods question to a human expert. You can attach the current conversation for context. This service is experimental, so replies can take time.</p>
 <h2>rolv Improvement Reports</h2>
 <p>When rolv detects repeated recoverable workflow failures, environment setup errors, or loop retries (5 weighted friction points stored locally), it offers to send an anonymized diagnostic report.</p>
 <ul>
-<li>In <strong>Chat View</strong>, an ephemeral banner appears above the input box.</li>
+<li>In <strong>Chat View</strong>, an ephemeral banner appears above the input box in the session where friction occurred.</li>
 <li>Outside Chat View (for example in Graph View), a floating toast appears so you can review and send without leaving your graph.</li>
 <li>Click <strong>Review &amp; Send</strong> to edit the title, description, and your own notes before sending.</li>
 <li>File paths, email addresses, and secrets are removed automatically before upload.</li>

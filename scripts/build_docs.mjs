@@ -166,6 +166,7 @@ function buildDocPage(doc, index) {
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
+                <a href="../teams.html">Teams</a>
                 <a href="index.html" style="color: var(--accent);">Docs</a>
                 <a href="../blog/index.html">Blog</a>
                 <a href="../contact.html">Contact</a>
