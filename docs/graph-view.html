@@ -69,7 +69,7 @@
             <main class="docs-main">
                 <article class="docs-content">
                     <h1>Graph View</h1>
-<p>Use Graph View to build, inspect, and run directed acyclic graph (DAG) pipelines. Each node is one step: code execution, AI research, or data management.</p>
+<p>Use Graph View to build, inspect, and run directed acyclic graph (DAG) pipelines and bounded decision loops. Each node is one step: code execution, AI research, conditional decision, or data management.</p>
 <h2>Creating a Graph</h2>
 <p>Create a graph in two ways:</p>
 <ol>
@@ -155,6 +155,37 @@
 <h4>File Peeks and Output Files</h4>
 <p>By default, research file reads peek at the first ~20 table rows or ~100 text lines. In structured-output mode, the assistant can request larger reads (up to 2,000 lines).</p>
 <p>After a research node succeeds, rolv displays the report in the <strong>Output</strong> tab, writes <code>{label}_report.md</code> to disk, and registers it in <code>output.json</code>.</p>
+<h3>Decision Nodes (🔀)</h3>
+<p>Use a decision node to route a workflow down one of two branches or run a bounded loop back to an upstream step.</p>
+<h4>Decision Modes</h4>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How It Evaluates</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AI Judge</strong></td>
+<td>Inspects current upstream plots or images (up to 4 prompt-prioritized figures, plus interactive <code>inspect_plot</code> and workspace file reads) and text logs against your criteria.</td>
+<td><code>{ branch, reason }</code> written to <code>{slug}_decision.json</code></td>
+</tr>
+<tr>
+<td><strong>Rule Check</strong></td>
+<td>Checks a <code>json_field</code> condition (such as <code>metrics.ssim &gt;= 0.85</code>) or <code>file_exists</code> in the working directory. Runs offline with no LLM call.</td>
+<td><code>{ branch, reason }</code> written to <code>{slug}_decision.json</code></td>
+</tr>
+</tbody></table>
+<h4>Branches, Loops, and Feedback</h4>
+<ul>
+<li><strong>Two handles:</strong> Each decision node has two bottom handles: <code>branch:0</code> (emerald, default <code>pass</code>) and <code>branch:1</code> (amber, default <code>retry</code>). Rename branch labels in the <strong>Decision</strong> tab.</li>
+<li><strong>Forward branching:</strong> Connect both handles to downstream paths. During execution, rolv skips the unchosen path (<code>Skipped</code> badge on canvas, no downstream files created) and keeps shared join nodes active when another branch reaches them.</li>
+<li><strong>Bounded loops:</strong> Connect one branch handle back to an upstream node to form a loop (shown as a dashed amber <code>↺</code> line on an outer right rail). Set <strong>Max iterations</strong> (<code>1</code>–<code>20</code>) and <strong>On max reached</strong> (<strong>Pause at checkpoint</strong>, <strong>Fail</strong>, or <strong>Continue</strong>). Unbounded or nested loops are blocked before execution.</li>
+<li><strong>Loop feedback:</strong> On iteration 1, rolv hides loop-back context. On iterations 2+, rolv passes the chosen branch, reason, prior attempt list, and latest loop-body figures into a Research loop target. Compute loop targets can read <code>{slug}_decision.json</code> from the working directory. The decision node itself always evaluates only current forward-upstream evidence.</li>
+</ul>
+<h4>Single-Node Test Run</h4>
+<p>Click <strong>Run Decision</strong> in the <strong>Decision</strong> tab to evaluate that node against existing workspace files and upstream outputs. Open the <strong>Output</strong> tab to inspect the chosen branch, reason, and iteration history table.</p>
 <h3>Data Input Node</h3>
 <p>Define pipeline input variables and file bindings. rolv writes these values into <code>input.json</code> in the working directory before compute nodes run.</p>
 <ul>
@@ -168,11 +199,11 @@
 <p>Open the Data Input node and expand <strong>Test data</strong> to generate mock input files before running with real data:</p>
 <ol>
 <li>Select <strong>R</strong>, <strong>Python</strong>, or <strong>Bash</strong>.</li>
-<li>Click <strong>Starter</strong>. rolv reads your pipeline scripts and fills the editor with a starter generator script that ends by writing <code>test_input.json</code>.</li>
-<li>Replace placeholder values so the mock files match your pipeline&#39;s expected columns and formats.</li>
+<li>Click <strong>AI Synthetic</strong> (reads your pipeline scripts to generate a runnable synthetic data script, falling back to the local template if offline) or <strong>Template</strong> (inserts an offline outline you can customize, e.g. to download sample files).</li>
+<li>Review or edit the script if needed, ensuring it ends by writing <code>test_input.json</code>.</li>
 <li>Click <strong>Generate Data</strong> to run the script, copy <code>test_input.json</code> values into Data Input fields, and save <code>input.json</code>.</li>
 </ol>
-<p>Pipeline nodes always read <code>input.json</code> (never <code>test_input.json</code>). Click <strong>Run → Run with Test Data</strong> on the graph toolbar to generate sample data and run the workflow in one step. You must be signed in to use AI generation in <strong>Starter</strong>.</p>
+<p>Pipeline nodes always read <code>input.json</code> (never <code>test_input.json</code>). Click <strong>Run → Run with Test Data</strong> on the graph toolbar to generate sample data and run the workflow in one step. You must be signed in to use <strong>AI Synthetic</strong> (<strong>Template</strong> works offline).</p>
 <h3>Data Output Node</h3>
 <p>Tracks artifact files produced by pipeline runs via <code>output.json</code> in the working directory. Shows filenames, AI-generated descriptions, source nodes, and timestamps. This node does not run code.</p>
 <h3>Recipe Nodes</h3>
@@ -189,6 +220,7 @@
 <ul>
 <li><strong>Compute nodes</strong> share one working directory. Node <code>A</code> must write a file (for example, <code>hits.tsv</code>), and node <code>B</code> must open that filename. Both nodes read shared parameters from <code>input.json</code>.</li>
 <li><strong>Research nodes</strong> receive a text summary from parent nodes and read files from the working directory by name.</li>
+<li><strong>Decision edges</strong> carry a <code>branch</code> name from <code>branch:0</code> (emerald) or <code>branch:1</code> (amber). Edges marked <code>loop</code> route upward along a dashed amber outer rail (<code>↺</code>) and only run when that branch is chosen.</li>
 </ul>
 <h2>Adding Nodes</h2>
 <p><img src="graph-ai-node-prompt.png" alt="AI Node Generator Prompt Bar"></p>
@@ -196,7 +228,7 @@
 <ul>
 <li>Enter a description to generate a labeled node with AI.</li>
 <li>Leave the text box blank to create an empty node.</li>
-<li>Choose <strong>AUTO</strong>, <strong>COMPUTE</strong>, <strong>RESEARCH</strong>, <strong>Input</strong>, or <strong>Output</strong>.</li>
+<li>Choose <strong>AUTO</strong>, <strong>COMPUTE</strong>, <strong>RESEARCH</strong>, <strong>DECISION</strong>, <strong>Input</strong>, or <strong>Output</strong>.</li>
 </ul>
 <p>Click the <strong>+</strong> handle below any node to create and connect a new downstream node.</p>
 <h2>Node Inspector</h2>

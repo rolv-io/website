@@ -224,10 +224,13 @@
 </ol>
 <p><img src="recipes-sync-docs-diff.png" alt="Review &amp; Select Documentation Changes"></p>
 <h3>Workflow Tab</h3>
-<p>Inspect and edit each node in the recipe graph:</p>
+<p>Inspect nodes and edges, preview layout changes, and edit node settings:</p>
 <ul>
-<li><strong>Compute / Research nodes:</strong> Edit label, kind (<code>script</code> for a compute node or <code>agent</code> for a research node), <strong>Touch-last / protected</strong> state, <strong>Checkpoint</strong> settings (<code>before</code> or <code>after</code> with an optional review note, saved portably in <code>workflow.json</code>), research mode (<code>Interpret / simple agent</code>, <code>Literature review</code>, <code>Full</code>), structured output fields, ForEach batch iteration (default 20, max 100 items), <strong>Expects</strong> / <strong>Produces</strong> contracts, and template code.</li>
-<li><strong>Enhance description:</strong> Generate a dense summary on a node to improve semantic search matching.</li>
+<li><strong>Preview layout:</strong> Drag nodes on the canvas to examine connections clearly. Click <strong>Auto-layout</strong> in the toolbar to restore automatic node positions without marking the recipe dirty.</li>
+<li><strong>All node metadata:</strong> View the read-only <strong>Node Type</strong> badge (<code>Compute</code>, <code>Research</code>, <code>Decision</code>, or <code>Sub-recipe</code>), toggle <strong>Touch-last / protected</strong>, set a <strong>Checkpoint</strong> (<strong>None</strong>, <strong>Pause before run</strong>, or <strong>Pause after run</strong> with an optional note), and expand <strong>I/O Metadata</strong> to edit <code>Expects</code> and <code>Produces</code> contracts.</li>
+<li><strong>Compute nodes:</strong> Edit template code in the inline editor and click <strong>Enhance</strong> to generate a retrieval-grade description for search.</li>
+<li><strong>Research nodes:</strong> Select the <strong>Research mode</strong> (<code>Interpret / simple agent</code>, <code>Literature review</code>, <code>Full</code>), enable <strong>Structured output</strong>, and edit <strong>Instructions</strong>.</li>
+<li><strong>Decision nodes:</strong> Choose <strong>AI Judge</strong> or <strong>Rule Check</strong>, rename <strong>Branch 1</strong> and <strong>Branch 2</strong> (which syncs outgoing edges automatically), set <strong>Max iterations</strong> and <strong>On max reached</strong>, configure rule fields when in Rule Check mode, and edit <strong>Decision Criteria / Prompt</strong>.</li>
 <li><strong>Data Input / Data Output nodes:</strong> Store input variable names, descriptions, safe defaults (local paths cleared), optional test-data generator scripts, and output ledger entries.</li>
 </ul>
 <h3>Environment Tab</h3>
@@ -278,7 +281,7 @@
 </tr>
 </tbody></table>
 <h2>Using Recipes from External Agents (MCP)</h2>
-<p>After you connect an external coding agent in <a href="settings.html#mcp-server-claude-code-cursor-and-other-agents">Settings → Execution Tools → MCP Server</a>, the agent receives six tools and one specification resource (<code>rolv://spec/recipe-format</code>):</p>
+<p>After you connect an external coding agent in <a href="settings.html#mcp-server-claude-code-cursor-and-other-agents">Settings → Execution Tools → MCP Server</a>, the agent receives eight tools and one specification resource (<code>rolv://spec/recipe-format</code>):</p>
 <table>
 <thead>
 <tr>
@@ -291,24 +294,32 @@
 <td>Search your local recipes (folders and rolv Desktop <code>vault.db</code>) and the Cloud Recipe Library (Academic or Pro).</td>
 </tr>
 <tr>
+<td><code>pull_recipe</code></td>
+<td>Download a Cloud Recipe Library entry into your local <code>vault.db</code> while enforcing account tier and active slot limits.</td>
+</tr>
+<tr>
 <td><code>inspect_recipe</code></td>
-<td>Read <code>recipe.md</code>, <code>input.json</code> defaults, expected outputs, and node details (including <code>touch_last</code> protection flags).</td>
+<td>Read <code>recipe.md</code>, <code>input.json</code> defaults, expected outputs, node details (<code>decision</code>, <code>instructions</code>, <code>checkpoint</code>, <code>touch_last</code>), and workflow <code>edges</code> (<code>branch</code>, <code>loop</code>).</td>
 </tr>
 <tr>
 <td><code>get_recipe_spec</code></td>
-<td>Return the canonical rolv Recipe Package specification so agents author compliant recipes.</td>
+<td>Return the canonical rolv Recipe Package specification (including decision nodes, bounded loops, and loop feedback) so agents author compliant recipes.</td>
 </tr>
 <tr>
 <td><code>validate_recipe</code></td>
-<td>Check frontmatter, DAG structure, <code>checkpoint</code> schema, safety rules, personal-path hygiene, secrets, and <code>env/</code> dependencies.</td>
+<td>Check frontmatter, bounded loops (rejecting unbounded or nested cycles), retrieval-grade script descriptions, <code>checkpoint</code> schema, safety rules, personal-path hygiene, secrets, and <code>env/</code> dependencies.</td>
 </tr>
 <tr>
 <td><code>patch_recipe_node</code></td>
-<td>Update one node script after compliance checks pass. Blocks <code>touch_last</code> nodes unless <code>force: true</code> is set, and keeps <code>recipe.md</code> unchanged.</td>
+<td>Update one node script (and optional <code>description</code>) after compliance checks pass. Blocks <code>touch_last</code> nodes unless <code>force: true</code> is set, and keeps <code>recipe.md</code> unchanged.</td>
+</tr>
+<tr>
+<td><code>save_recipe</code></td>
+<td>Push a validated local recipe folder into rolv Desktop&#39;s Local Library without overwriting protected cloud, validated, or team recipes.</td>
 </tr>
 <tr>
 <td><code>run_recipe</code></td>
-<td>Materialize the recipe into <code>working_dir</code>, write <code>input.json</code> (or run <code>test_setup</code> when <code>use_test_data: true</code>), and run the DAG. Streams logs and returns <code>output.json</code> plus <code>*_report.md</code> paths. Pauses at checkpoints (<code>paused: true</code>) and resumes with <code>approved_checkpoints</code> and <code>skip_node_ids</code>. Smoke tests (<code>use_test_data: true</code>) skip checkpoints.</td>
+<td>Materialize the recipe into <code>working_dir</code>, write <code>input.json</code> (or run <code>test_setup</code> when <code>use_test_data: true</code>), and run scripts, Research nodes, Decision branching, bounded loops, and iteration loop feedback. Streams logs and returns <code>output.json</code> plus <code>*_report.md</code> paths. Pauses at checkpoints (<code>paused: true</code>) and resumes with <code>approved_checkpoints</code> and <code>skip_node_ids</code>. Smoke tests (<code>use_test_data: true</code>) skip checkpoints.</td>
 </tr>
 </tbody></table>
 <p>After an external agent creates or patches a recipe, open the recipe in rolv Desktop to inspect visual diffs, run <strong>Sync docs with pipeline</strong>, or submit updates to the Cloud Library.</p>
