@@ -156,7 +156,7 @@ def generate_index_html(posts):
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
-                <a href="../teams.html">Teams</a>
+                <a href="../teams.html">For Teams</a>
                 <a href="../docs/index.html">Docs</a>
                 <a href="index.html" style="color: var(--accent);">Blog</a>
                 <a href="../contact.html">Contact</a>
@@ -265,7 +265,7 @@ def generate_post_html(post):
             </a>
             <div class="nav-links">
                 <a href="../index.html">Home</a>
-                <a href="../teams.html">Teams</a>
+                <a href="../teams.html">For Teams</a>
                 <a href="../docs/index.html">Docs</a>
                 <a href="index.html" style="color: var(--accent);">Blog</a>
                 <a href="../contact.html">Contact</a>
