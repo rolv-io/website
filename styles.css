@@ -382,6 +382,11 @@ footer {
   .md-content { padding: 2rem; margin-top: 2rem; }
   .post-content { padding: 1.75rem; }
   .post-header h1 { font-size: 2rem; }
+  .post-content .file-embed-wrapper,
+  .post-content .file-embed {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 380px) {
@@ -757,6 +762,124 @@ footer {
 
 .post-content .image-link-expand {
   display: none !important;
+}
+
+/* Native Videos, Iframes & Document Attachments in Articles */
+.post-content .blog-video-embed {
+  margin: 2.25rem 0;
+}
+
+.post-content .blog-video-player {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #020617;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.post-content video {
+  width: 100%;
+  max-height: 75vh;
+  display: block;
+  background: #020617;
+}
+
+.post-content .blog-iframe-embed,
+.post-content .youtube-wrap,
+.post-content .youtube-inner,
+.post-content .vimeo-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 2.25rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #020617;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.post-content .blog-iframe-embed iframe,
+.post-content .youtube-wrap iframe,
+.post-content .youtube-inner iframe,
+.post-content .vimeo-wrap iframe,
+.post-content iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.post-content .file-embed-wrapper,
+.post-content .file-embed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  margin: 2rem 0;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.post-content .file-embed-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 0.5rem;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.post-content .file-embed-details {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.post-content .file-embed-title,
+.post-content .file-title {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.post-content .file-embed-meta,
+.post-content .file-meta {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.post-content a.file-embed-button,
+.post-content .file-embed-button a {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  background: var(--accent);
+  color: #ffffff;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+
+.post-content a.file-embed-button:hover,
+.post-content .file-embed-button a:hover {
+  background: var(--accent-hover);
 }
 
 .post-content blockquote {

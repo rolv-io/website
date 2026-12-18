@@ -15,8 +15,10 @@ import urllib.error
 import re
 from datetime import datetime
 import html
+from urllib.parse import urlparse, unquote
 
 SUBSTACK_POSTS_URL = "https://biodatahacks.substack.com/api/v1/posts?limit=50"
+DEFAULT_SUBSTACK_ORIGIN = "https://biodatahacks.substack.com"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 (rolv.io blog sync)"
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -78,13 +80,331 @@ def format_date(date_str, long_format=False):
         return date_str[:10]
 
 
-def sanitize_body_html(body_html):
-    """Clean up Substack-specific interactive scripts or artifacts if needed."""
+_OPEN_DIV_RE = re.compile(r"""<div\b(?:[^>"']|"[^"]*"|'[^']*')*>""", re.IGNORECASE)
+_DIV_TOKEN_RE = re.compile(r"""</div\s*>|<div\b(?:[^>"']|"[^"]*"|'[^']*')*>""", re.IGNORECASE)
+_ATTR_RE = re.compile(
+    r"""([A-Za-z_:][A-Za-z0-9_.:-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?"""
+)
+_FILE_ICON_SVG = (
+    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>'
+    '<polyline points="14 2 14 8 20 8"/>'
+    '<line x1="16" y1="13" x2="8" y2="13"/>'
+    '<line x1="16" y1="17" x2="8" y2="17"/>'
+    '<polyline points="10 9 9 9 8 9"/>'
+    "</svg>"
+)
+
+
+def _get_publication_origin(canonical_url):
+    """Extract https://scheme+host origin from canonical_url, falling back to Substack origin."""
+    if isinstance(canonical_url, str) and canonical_url.strip():
+        parsed = urlparse(canonical_url.strip())
+        if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+            return f"{parsed.scheme.lower()}://{parsed.netloc}"
+    return DEFAULT_SUBSTACK_ORIGIN
+
+
+def _parse_tag_attrs(open_tag):
+    """Parse HTML attributes from an opening tag into a lowercase dict."""
+    attrs = {}
+    # Skip '<tagname' prefix and trailing '>'
+    tag_inner = re.sub(r"^<\s*[A-Za-z0-9_:-]+", "", open_tag).rstrip(">").strip()
+    for match in _ATTR_RE.finditer(tag_inner):
+        key = match.group(1).lower()
+        val = match.group(2)
+        if val is None:
+            val = match.group(3)
+        if val is None:
+            val = match.group(4)
+        attrs[key] = html.unescape(val) if val is not None else ""
+    return attrs
+
+
+def _parse_data_attrs(raw):
+    """Safely parse Substack JSON-encoded data-attrs string."""
+    if not raw or not isinstance(raw, str):
+        return {}
+    try:
+        parsed = json.loads(html.unescape(raw))
+        return parsed if isinstance(parsed, dict) else {}
+    except (ValueError, TypeError):
+        return {}
+
+
+def _is_safe_http_url(url):
+    """Return True if url is an http(s) URL with a non-empty network host."""
+    if not isinstance(url, str) or not url.strip():
+        return False
+    parsed = urlparse(url.strip())
+    return parsed.scheme.lower() in ("http", "https") and bool(parsed.netloc)
+
+
+def _format_file_size(size):
+    """Format byte counts or preserve descriptive size strings."""
+    if size is None or isinstance(size, bool):
+        return ""
+    if isinstance(size, str):
+        stripped = size.strip()
+        if not stripped:
+            return ""
+        if re.fullmatch(r"\d+(?:\.\d+)?", stripped):
+            size = float(stripped)
+        else:
+            return stripped
+    if isinstance(size, (int, float)):
+        if size <= 0:
+            return ""
+        if size < 1024:
+            return f"{int(size)} B"
+        kb = size / 1024.0
+        if kb < 1024:
+            return f"{kb:.1f} KB" if kb < 10 else f"{kb:.0f} KB"
+        mb = kb / 1024.0
+        if mb < 1024:
+            return f"{mb:.1f} MB"
+        gb = mb / 1024.0
+        return f"{gb:.1f} GB"
+    return ""
+
+
+def _find_balanced_div_end(markup, open_tag_end):
+    """Find (close_start, close_end) for the closing </div> matching an open <div>."""
+    depth = 1
+    for match in _DIV_TOKEN_RE.finditer(markup, open_tag_end):
+        if match.group(0).lower().startswith("</div"):
+            depth -= 1
+            if depth == 0:
+                return match.start(), match.end()
+        else:
+            depth += 1
+    return -1, -1
+
+
+def _render_native_video_html(media_upload_id, publication_origin, canonical_url=None):
+    """Render a native Substack video upload as a responsive HTML5 <video> block."""
+    if not isinstance(media_upload_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", media_upload_id):
+        return ""
+    mp4_url = f"{publication_origin.rstrip('/')}/api/v1/video/upload/{media_upload_id}/src?type=mp4"
+    fallback_url = canonical_url.strip() if _is_safe_http_url(canonical_url) else mp4_url
+    escaped_mp4 = html.escape(mp4_url, quote=True)
+    escaped_fallback = html.escape(fallback_url, quote=True)
+    return (
+        '<figure class="blog-video-embed">\n'
+        '    <div class="blog-video-player">\n'
+        '        <video controls playsinline preload="metadata">\n'
+        f'            <source src="{escaped_mp4}" type="video/mp4">\n'
+        f'            Your browser does not support embedded videos. '
+        f'<a href="{escaped_fallback}" target="_blank" rel="noopener">Watch video on Substack</a>.\n'
+        '        </video>\n'
+        '    </div>\n'
+        '</figure>'
+    )
+
+
+def _render_iframe_embed_html(embed_url, title):
+    """Render a responsive 16:9 iframe container for YouTube or Vimeo embeds."""
+    escaped_url = html.escape(embed_url, quote=True)
+    escaped_title = html.escape(title, quote=True)
+    return (
+        '<div class="blog-iframe-embed">\n'
+        f'    <iframe src="{escaped_url}" title="{escaped_title}" loading="lazy" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>\n'
+        '</div>'
+    )
+
+
+def _render_file_embed_html(url, title, file_type="", size_label=""):
+    """Render a document/file attachment placeholder as a dark-themed download card."""
+    escaped_url = html.escape(url, quote=True)
+    escaped_title = html.escape(title)
+    meta_parts = []
+    if file_type:
+        cleaned_type = file_type.strip().lstrip(".").upper()
+        if cleaned_type:
+            meta_parts.append(cleaned_type)
+    if size_label:
+        meta_parts.append(size_label.strip())
+    meta_html = ""
+    if meta_parts:
+        meta_text = html.escape(" \u2022 ".join(meta_parts))
+        meta_html = f'\n        <div class="file-embed-meta">{meta_text}</div>'
+    return (
+        '<div class="file-embed-wrapper blog-file-embed">\n'
+        f'    <div class="file-embed-icon" aria-hidden="true">{_FILE_ICON_SVG}</div>\n'
+        '    <div class="file-embed-details">\n'
+        f'        <div class="file-embed-title">{escaped_title}</div>{meta_html}\n'
+        '    </div>\n'
+        f'    <a class="file-embed-button" href="{escaped_url}" target="_blank" rel="noopener">Download</a>\n'
+        '</div>'
+    )
+
+
+def _ensure_external_links_safe(block_html):
+    """Ensure <a> tags inside pre-rendered attachment blocks include target=_blank and rel=noopener."""
+    def _patch_anchor(match):
+        tag = match.group(0)
+        attrs = _parse_tag_attrs(tag)
+        if "href" not in attrs:
+            return tag
+        updated = tag
+        if "target" not in attrs:
+            updated = updated[:-1] + ' target="_blank">'
+        if "rel" not in attrs:
+            updated = updated[:-1] + ' rel="noopener">'
+        else:
+            rel_tokens = attrs["rel"].split()
+            if "noopener" not in [t.lower() for t in rel_tokens]:
+                new_rel = html.escape(" ".join(rel_tokens + ["noopener"]), quote=True)
+                updated = re.sub(
+                    r"""\brel\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+)""",
+                    f'rel="{new_rel}"',
+                    updated,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
+        return updated
+
+    return re.sub(r"""<a\b(?:[^>"']|"[^"]*"|'[^']*')*>""", _patch_anchor, block_html, flags=re.IGNORECASE)
+
+
+def _infer_file_type(raw_type, title, url):
+    """Determine a short uppercase-ready file extension/type label."""
+    if isinstance(raw_type, str) and raw_type.strip():
+        cleaned = raw_type.strip()
+        if "/" in cleaned:
+            cleaned = cleaned.rsplit("/", 1)[-1]
+        if ";" in cleaned:
+            cleaned = cleaned.split(";", 1)[0]
+        return cleaned.strip().lstrip(".")
+    for candidate in (title, urlparse(url).path):
+        if isinstance(candidate, str) and "." in candidate.rsplit("/", 1)[-1]:
+            ext = candidate.rsplit("/", 1)[-1].rsplit(".", 1)[-1]
+            if re.fullmatch(r"[A-Za-z0-9]{1,8}", ext):
+                return ext
+    return ""
+
+
+def sanitize_body_html(body_html, canonical_url=None):
+    """Rewrite Substack JS-hydrated video/embed/file placeholders into static HTML."""
     if not body_html:
         return ""
-    # Ensure image captions are well preserved and unnecessary button hover clutter is removed
-    # The Substack CSS classes (captioned-image-container, image-caption, etc.) are handled by styles.css
-    return body_html
+
+    origin = _get_publication_origin(canonical_url)
+    output = []
+    pos = 0
+
+    while pos < len(body_html):
+        match = _OPEN_DIV_RE.search(body_html, pos)
+        if not match:
+            output.append(body_html[pos:])
+            break
+
+        open_tag = match.group(0)
+        attrs = _parse_tag_attrs(open_tag)
+        comp = attrs.get("data-component-name", "")
+        classes = set(attrs.get("class", "").split())
+
+        is_native_video = comp in {"VideoPlaceholder", "VideoEmbedPlayer"} or "native-video-embed" in classes
+        is_youtube = comp in {"Youtube2ToDOM", "YoutubeToDOM"} or "youtube-wrap" in classes
+        is_vimeo = comp in {"VimeoToDOM", "Vimeo2ToDOM"} or "vimeo-wrap" in classes
+        is_file_embed = comp in {"FileEmbed", "FileEmbedToDOM", "FileToDOM"} or bool(
+            classes & {"file-embed-wrapper", "file-embed"}
+        )
+
+        if not (is_native_video or is_youtube or is_vimeo or is_file_embed):
+            output.append(body_html[pos:match.end()])
+            pos = match.end()
+            continue
+
+        close_start, close_end = _find_balanced_div_end(body_html, match.end())
+        if close_end == -1:
+            output.append(body_html[pos:match.end()])
+            pos = match.end()
+            continue
+
+        inner_html = body_html[match.end():close_start]
+        data_attrs = _parse_data_attrs(attrs.get("data-attrs"))
+        replacement = None
+
+        if is_native_video:
+            upload_id = (
+                data_attrs.get("mediaUploadId")
+                or data_attrs.get("media_upload_id")
+                or data_attrs.get("uploadId")
+            )
+            if isinstance(upload_id, str) and re.fullmatch(r"[A-Za-z0-9_-]+", upload_id):
+                replacement = _render_native_video_html(upload_id, origin, canonical_url)
+
+        elif is_youtube:
+            if not re.search(r"<iframe\b", inner_html, re.IGNORECASE):
+                video_id = data_attrs.get("videoId")
+                if video_id is not None and re.fullmatch(r"[A-Za-z0-9_-]{6,20}", str(video_id)):
+                    start_time = data_attrs.get("startTime")
+                    query = "?rel=0"
+                    if (
+                        (isinstance(start_time, (int, float)) and not isinstance(start_time, bool))
+                        or (isinstance(start_time, str) and start_time.isdigit())
+                    ) and int(start_time) > 0:
+                        query = f"?start={int(start_time)}&rel=0"
+                    replacement = _render_iframe_embed_html(
+                        f"https://www.youtube-nocookie.com/embed/{video_id}{query}",
+                        "YouTube video",
+                    )
+
+        elif is_vimeo:
+            if not re.search(r"<iframe\b", inner_html, re.IGNORECASE):
+                video_id = data_attrs.get("videoId")
+                if video_id is not None and re.fullmatch(r"\d+", str(video_id)):
+                    replacement = _render_iframe_embed_html(
+                        f"https://player.vimeo.com/video/{video_id}",
+                        "Vimeo video",
+                    )
+
+        elif is_file_embed:
+            if re.search(r"<a\b[^>]*\bhref\s*=", inner_html, re.IGNORECASE):
+                replacement = _ensure_external_links_safe(body_html[match.start():close_end])
+            else:
+                file_url = (
+                    data_attrs.get("url")
+                    or data_attrs.get("href")
+                    or data_attrs.get("fileUrl")
+                    or data_attrs.get("src")
+                )
+                if _is_safe_http_url(file_url):
+                    clean_url = file_url.strip()
+                    raw_title = (
+                        data_attrs.get("title")
+                        or data_attrs.get("name")
+                        or data_attrs.get("filename")
+                    )
+                    if not raw_title or not str(raw_title).strip():
+                        path_name = unquote(urlparse(clean_url).path.rsplit("/", 1)[-1])
+                        raw_title = path_name or "Attached Document"
+                    raw_title = str(raw_title).strip()
+                    size_label = _format_file_size(
+                        data_attrs.get("size")
+                        or data_attrs.get("fileSize")
+                        or data_attrs.get("file_size")
+                    )
+                    raw_type = (
+                        data_attrs.get("extension")
+                        or data_attrs.get("type")
+                        or data_attrs.get("mimeType")
+                    )
+                    file_type = _infer_file_type(raw_type, raw_title, clean_url)
+                    replacement = _render_file_embed_html(clean_url, raw_title, file_type, size_label)
+
+        output.append(body_html[pos:match.start()])
+        if replacement is not None:
+            output.append(replacement)
+        else:
+            output.append(body_html[match.start():close_end])
+        pos = close_end
+
+    return "".join(output)
 
 
 def generate_index_html(posts):
@@ -144,7 +464,7 @@ def generate_index_html(posts):
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../styles.css?v=5">
+    <link rel="stylesheet" href="../styles.css?v=6">
 </head>
 <body>
     <div class="container">
@@ -207,7 +527,20 @@ def generate_post_html(post):
     date_formatted = format_date(post.get("post_date", ""), long_format=True)
     canonical_url = post.get("canonical_url") or f"https://biodatahacks.substack.com/p/{slug}"
     cover_image = post.get("cover_image")
-    body_html = sanitize_body_html(post.get("body_html", ""))
+    body_html = sanitize_body_html(post.get("body_html", ""), canonical_url=canonical_url)
+    top_video_id = post.get("video_upload_id") or (
+        post.get("videoUpload").get("id") if isinstance(post.get("videoUpload"), dict) else None
+    )
+    if (
+        isinstance(top_video_id, str)
+        and re.fullmatch(r"[A-Za-z0-9_-]+", top_video_id)
+        and f"/api/v1/video/upload/{top_video_id}/src" not in body_html
+    ):
+        top_video_html = _render_native_video_html(
+            top_video_id, _get_publication_origin(canonical_url), canonical_url
+        )
+        if top_video_html:
+            body_html = f"{top_video_html}\n{body_html}" if body_html else top_video_html
     wordcount = post.get("wordcount", 0)
     read_time = max(1, round(wordcount / 200)) if wordcount else 3
 
@@ -253,7 +586,7 @@ def generate_post_html(post):
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../styles.css?v=5">
+    <link rel="stylesheet" href="../styles.css?v=6">
 </head>
 <body>
     <div class="container">

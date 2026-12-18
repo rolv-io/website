@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Unit and integration tests for sync_substack.py."""
+
+import json
+import os
+import sys
+import unittest
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+import sync_substack
+
+
+class TestSyncSubstackEmbeds(unittest.TestCase):
+    """Test video, iframe, and document attachment handling in sync_substack."""
+
+    def test_native_video_placeholder_exact_markup(self):
+        raw = (
+            '<p>Before video</p>'
+            '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+            'data-attrs="{&quot;mediaUploadId&quot;:&quot;72987beb-50f0-4e86-b8c1-728e4b764f38&quot;,&quot;duration&quot;:null}">'
+            '</div>'
+            '<p>After video</p>'
+        )
+        out = sync_substack.sanitize_body_html(raw)
+        self.assertIn('<figure class="blog-video-embed">', out)
+        self.assertIn('<video controls playsinline preload="metadata">', out)
+        self.assertIn(
+            'src="https://biodatahacks.substack.com/api/v1/video/upload/72987beb-50f0-4e86-b8c1-728e4b764f38/src?type=mp4"',
+            out,
+        )
+        self.assertIn('type="video/mp4"', out)
+        self.assertNotIn("VideoPlaceholder", out)
+        self.assertIn("<p>Before video</p>", out)
+        self.assertIn("<p>After video</p>", out)
+
+    def test_native_video_custom_origin_single_quotes_and_inner_content(self):
+        raw = (
+            "<div data-attrs='{&quot;mediaUploadId&quot;:&quot;abc_123-XYZ&quot;}' "
+            "data-component-name='VideoEmbedPlayer' class='native-video-embed'>"
+            "<div class='inner-spinner'>Loading...</div></div>"
+            "<p>Following paragraph</p>"
+        )
+        out = sync_substack.sanitize_body_html(
+            raw, canonical_url="https://example.substack.com/p/demo-post"
+        )
+        self.assertIn(
+            'src="https://example.substack.com/api/v1/video/upload/abc_123-XYZ/src?type=mp4"',
+            out,
+        )
+        self.assertIn(
+            '<a href="https://example.substack.com/p/demo-post" target="_blank" rel="noopener">Watch video on Substack</a>',
+            out,
+        )
+        self.assertNotIn("inner-spinner", out)
+        self.assertIn("<p>Following paragraph</p>", out)
+
+    def test_native_video_invalid_id_and_malformed_json(self):
+        traversal = (
+            '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+            'data-attrs="{&quot;mediaUploadId&quot;:&quot;../../etc/passwd&quot;}"></div>'
+        )
+        out_traversal = sync_substack.sanitize_body_html(traversal)
+        self.assertNotIn("<video", out_traversal)
+        self.assertNotIn("etc/passwd", out_traversal.split("data-attrs")[1] if "<video" in out_traversal else "")
+
+        script_id = (
+            '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+            'data-attrs="{&quot;mediaUploadId&quot;:&quot;123&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt;&quot;}"></div>'
+        )
+        out_script = sync_substack.sanitize_body_html(script_id)
+        self.assertNotIn("<video", out_script)
+        self.assertNotIn("<script>alert(1)</script>", out_script)
+        self.assertEqual(out_script, script_id)
+
+        malformed = (
+            '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+            'data-attrs="{not valid json"></div>'
+        )
+        out_malformed = sync_substack.sanitize_body_html(malformed)
+        self.assertNotIn("<video", out_malformed)
+        self.assertEqual(out_malformed, malformed)
+
+    def test_top_level_post_video_upload_id_prepend_and_dedup(self):
+        post_without_inline = {
+            "slug": "video-post",
+            "title": "Video Post",
+            "canonical_url": "https://biodatahacks.substack.com/p/video-post",
+            "video_upload_id": "vid-999-abc",
+            "body_html": "<p>Intro text</p>",
+        }
+        html_out = sync_substack.generate_post_html(post_without_inline)
+        self.assertIn(
+            'src="https://biodatahacks.substack.com/api/v1/video/upload/vid-999-abc/src?type=mp4"',
+            html_out,
+        )
+        self.assertEqual(html_out.count("/api/v1/video/upload/vid-999-abc/src"), 1)
+
+        post_with_inline_and_top = {
+            "slug": "video-post-dup",
+            "title": "Video Post Dup",
+            "canonical_url": "https://biodatahacks.substack.com/p/video-post-dup",
+            "videoUpload": {"id": "vid-999-abc"},
+            "body_html": (
+                '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+                'data-attrs="{&quot;mediaUploadId&quot;:&quot;vid-999-abc&quot;}"></div>'
+            ),
+        }
+        html_dedup = sync_substack.generate_post_html(post_with_inline_and_top)
+        self.assertEqual(html_dedup.count("/api/v1/video/upload/vid-999-abc/src"), 1)
+
+    def test_youtube_and_vimeo_embeds_and_existing_iframe_preserved(self):
+        yt_with_start = (
+            '<div class="youtube-wrap" data-component-name="Youtube2ToDOM" '
+            'data-attrs="{&quot;videoId&quot;:&quot;nnIACRp_fkQ&quot;,&quot;startTime&quot;:42}"></div>'
+        )
+        out_yt = sync_substack.sanitize_body_html(yt_with_start)
+        self.assertIn(
+            'src="https://www.youtube-nocookie.com/embed/nnIACRp_fkQ?start=42&amp;rel=0"',
+            out_yt,
+        )
+        self.assertIn('class="blog-iframe-embed"', out_yt)
+
+        yt_no_start = (
+            '<div data-component-name="YoutubeToDOM" '
+            'data-attrs="{&quot;videoId&quot;:&quot;dQw4w9WgXcQ&quot;}"></div>'
+        )
+        out_yt_no_start = sync_substack.sanitize_body_html(yt_no_start)
+        self.assertIn(
+            'src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0"',
+            out_yt_no_start,
+        )
+
+        vimeo = (
+            '<div class="vimeo-wrap" data-component-name="VimeoToDOM" '
+            'data-attrs="{&quot;videoId&quot;:&quot;123456789&quot;}"></div>'
+        )
+        out_vimeo = sync_substack.sanitize_body_html(vimeo)
+        self.assertIn('src="https://player.vimeo.com/video/123456789"', out_vimeo)
+
+        existing_iframe = (
+            '<div class="youtube-wrap" data-component-name="Youtube2ToDOM" '
+            'data-attrs="{&quot;videoId&quot;:&quot;nnIACRp_fkQ&quot;}">'
+            '<iframe src="https://www.youtube-nocookie.com/embed/nnIACRp_fkQ"></iframe>'
+            '</div>'
+        )
+        out_existing = sync_substack.sanitize_body_html(existing_iframe)
+        self.assertEqual(out_existing.count("<iframe"), 1)
+        self.assertNotIn("blog-iframe-embed", out_existing)
+
+    def test_file_embed_placeholder_from_data_attrs(self):
+        raw = (
+            '<div class="file-embed-wrapper" data-component-name="FileEmbedToDOM" '
+            'data-attrs="{&quot;url&quot;:&quot;https://substackcdn.com/file/protocol.pdf&quot;,'
+            '&quot;title&quot;:&quot;Protocol &amp; <Guide>&quot;,'
+            '&quot;size&quot;:2516582,'
+            '&quot;type&quot;:&quot;application/pdf&quot;}"></div>'
+        )
+        out = sync_substack.sanitize_body_html(raw)
+        self.assertIn('class="file-embed-wrapper blog-file-embed"', out)
+        self.assertIn("Protocol &amp; &lt;Guide&gt;", out)
+        self.assertIn("PDF \u2022 2.4 MB", out)
+        self.assertIn(
+            '<a class="file-embed-button" href="https://substackcdn.com/file/protocol.pdf" target="_blank" rel="noopener">Download</a>',
+            out,
+        )
+
+    def test_prerendered_file_embed_wrapper_with_nested_divs(self):
+        raw = (
+            '<div class="file-embed-wrapper" data-component-name="FileEmbed">'
+            '<div class="file-embed-details">'
+            '<span class="file-title">Dataset_Results.xlsx</span>'
+            '<span class="file-meta">XLSX • 145 KB</span>'
+            '</div>'
+            '<div class="file-embed-button">'
+            '<a href="https://bucketeer.s3.amazonaws.com/Dataset_Results.xlsx">Download</a>'
+            '</div>'
+            '</div>'
+            '<p>Paragraph after attachment must remain intact.</p>'
+        )
+        out = sync_substack.sanitize_body_html(raw)
+        self.assertIn('<span class="file-title">Dataset_Results.xlsx</span>', out)
+        self.assertIn('<div class="file-embed-details">', out)
+        self.assertIn(
+            '<a href="https://bucketeer.s3.amazonaws.com/Dataset_Results.xlsx" target="_blank" rel="noopener">Download</a>',
+            out,
+        )
+        self.assertIn("<p>Paragraph after attachment must remain intact.</p>", out)
+
+    def test_file_embed_rejects_unsafe_url_and_escapes_html(self):
+        unsafe = (
+            '<div class="file-embed" data-component-name="FileToDOM" '
+            'data-attrs="{&quot;url&quot;:&quot;javascript:alert(1)&quot;,&quot;name&quot;:&quot;evil.pdf&quot;}"></div>'
+        )
+        out_unsafe = sync_substack.sanitize_body_html(unsafe)
+        self.assertNotIn("blog-file-embed", out_unsafe)
+        self.assertNotIn('href="javascript:', out_unsafe)
+
+        xss_title = (
+            '<div class="file-embed" data-component-name="FileEmbed" '
+            'data-attrs="{&quot;url&quot;:&quot;https://cdn.example.com/a.pdf&quot;,&quot;title&quot;:&quot;<img src=x onerror=alert(1)>&quot;}"></div>'
+        )
+        out_escaped = sync_substack.sanitize_body_html(xss_title)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", out_escaped)
+        self.assertNotIn("<img src=x", out_escaped)
+
+    def test_integration_with_cached_post_every_approved_drug(self):
+        cache_path = os.path.join(SCRIPT_DIR, "posts_cache.json")
+        with open(cache_path, "r", encoding="utf-8") as f:
+            posts = json.load(f).get("posts", [])
+        target = next(
+            (p for p in posts if p.get("slug") == "every-approved-drug-vs-every-protein"),
+            None,
+        )
+        self.assertIsNotNone(target)
+        rendered = sync_substack.generate_post_html(target)
+        self.assertIn('<figure class="blog-video-embed">', rendered)
+        self.assertIn(
+            'src="https://biodatahacks.substack.com/api/v1/video/upload/72987beb-50f0-4e86-b8c1-728e4b764f38/src?type=mp4"',
+            rendered,
+        )
+        self.assertNotIn("VideoPlaceholder", rendered)
+        self.assertIn("../styles.css?v=6", rendered)
+
+
+if __name__ == "__main__":
+    unittest.main()
