@@ -4,12 +4,15 @@
 import json
 import os
 import sys
+import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+import build_sitemap
 import sync_substack
 
 
@@ -223,6 +226,65 @@ class TestSyncSubstackEmbeds(unittest.TestCase):
         )
         self.assertNotIn("VideoPlaceholder", rendered)
         self.assertIn("../styles.css?v=6", rendered)
+
+
+class TestSeoAndSitemap(unittest.TestCase):
+    """Test canonical tags and deterministic sitemap generation."""
+
+    def test_blog_index_and_redirect_canonicals(self):
+        index_html = sync_substack.generate_index_html([])
+        self.assertIn('<link rel="canonical" href="https://rolv.io/blog/index.html">', index_html)
+        self.assertIn('<meta property="og:url" content="https://rolv.io/blog/index.html">', index_html)
+
+        redirect_html = sync_substack.generate_blog_redirect()
+        self.assertIn('<link rel="canonical" href="https://rolv.io/blog/index.html">', redirect_html)
+
+    def test_build_sitemap_filters_external_canonicals_and_redirects(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            os.makedirs(os.path.join(tmpdir, "docs"))
+            os.makedirs(os.path.join(tmpdir, "blog"))
+
+            for name in ("index.html", "teams.html", "contact.html", "blog.html", "docs.html", "page.html"):
+                with open(os.path.join(tmpdir, name), "w", encoding="utf-8") as f:
+                    f.write("<html><head></head><body></body></html>")
+
+            for name in ("index.html", "zeta.html", "alpha.html"):
+                with open(os.path.join(tmpdir, "docs", name), "w", encoding="utf-8") as f:
+                    f.write(f'<html><head><link rel="canonical" href="https://rolv.io/docs/{name}"></head></html>')
+
+            with open(os.path.join(tmpdir, "blog", "index.html"), "w", encoding="utf-8") as f:
+                f.write('<html><head><link rel="canonical" href="https://rolv.io/blog/index.html"></head></html>')
+            with open(os.path.join(tmpdir, "blog", "self-post.html"), "w", encoding="utf-8") as f:
+                f.write('<html><head><link rel="canonical" href="https://rolv.io/blog/self-post.html"></head></html>')
+            with open(os.path.join(tmpdir, "blog", "no-canonical-post.html"), "w", encoding="utf-8") as f:
+                f.write("<html><head></head></html>")
+            with open(os.path.join(tmpdir, "blog", "substack-post.html"), "w", encoding="utf-8") as f:
+                f.write(
+                    "<html><head><link rel='canonical' "
+                    "href='https://biodatahacks.substack.com/p/substack-post'></head></html>"
+                )
+
+            xml_text = build_sitemap.build_sitemap(tmpdir)
+            root = ET.fromstring(xml_text)
+            ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            locs = [el.text for el in root.findall("sm:url/sm:loc", ns)]
+
+            self.assertEqual(
+                locs,
+                [
+                    "https://rolv.io/",
+                    "https://rolv.io/teams.html",
+                    "https://rolv.io/docs/index.html",
+                    "https://rolv.io/blog/index.html",
+                    "https://rolv.io/contact.html",
+                    "https://rolv.io/docs/alpha.html",
+                    "https://rolv.io/docs/zeta.html",
+                    "https://rolv.io/blog/no-canonical-post.html",
+                    "https://rolv.io/blog/self-post.html",
+                ],
+            )
+            for excluded in ("blog.html", "docs.html", "page.html", "substack-post.html"):
+                self.assertFalse(any(excluded in u for u in locs), f"Unexpected {excluded} in sitemap")
 
 
 if __name__ == "__main__":

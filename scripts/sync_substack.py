@@ -458,6 +458,8 @@ def generate_index_html(posts):
     <meta property="og:title" content="rolv Blog - AI-assisted data analysis for science">
     <meta property="og:description" content="Articles, guides, and workflows for reproducible AI-assisted biomedical data science.">
     <meta property="og:type" content="website">
+    <link rel="canonical" href="https://rolv.io/blog/index.html">
+    <meta property="og:url" content="https://rolv.io/blog/index.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -679,7 +681,7 @@ def generate_blog_redirect():
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="0; url=blog/index.html">
     <title>Redirecting to Blog...</title>
-    <link rel="canonical" href="blog/index.html">
+    <link rel="canonical" href="https://rolv.io/blog/index.html">
 </head>
 <body>
     <p>Redirecting to <a href="blog/index.html">rolv.io/blog</a>...</p>
@@ -737,6 +739,12 @@ def main():
     with open(redirect_path, "w", encoding="utf-8") as f:
         f.write(redirect_html)
     print(f"Generated redirect {redirect_path}")
+
+    # 4. Regenerate sitemap.xml
+    if SCRIPT_DIR not in sys.path:
+        sys.path.insert(0, SCRIPT_DIR)
+    import build_sitemap
+    build_sitemap.build_sitemap(WEBSITE_DIR)
 
     print("Substack sync completed successfully!")
 
