@@ -25,6 +25,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 WEBSITE_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
 BLOG_DIR = os.path.join(WEBSITE_DIR, "blog")
 CACHE_FILE = os.path.join(SCRIPT_DIR, "posts_cache.json")
+VIDEO_CACHE_FILE = os.path.join(SCRIPT_DIR, "video_cache.json")
 
 CLOUDFLARE_ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "22956b3c44774125b79b1c456a44252e"}'></script><!-- End Cloudflare Web Analytics -->"""
 
@@ -182,7 +183,63 @@ def _find_balanced_div_end(markup, open_tag_end):
     return -1, -1
 
 
-def _render_native_video_html(media_upload_id, publication_origin, canonical_url=None):
+def _load_video_cache(cache_path=VIDEO_CACHE_FILE):
+    """Load cached Substack video metadata (upload_id -> {'thumbnail_url': ...})."""
+    if not os.path.exists(cache_path):
+        return {}
+    try:
+        with open(cache_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def _save_video_cache(cache, cache_path=VIDEO_CACHE_FILE):
+    """Persist cached Substack video metadata deterministically."""
+    with open(cache_path, "w", encoding="utf-8") as f:
+        json.dump(cache, f, indent=2, sort_keys=True)
+        f.write("\n")
+
+
+def fetch_video_thumbnail(
+    media_upload_id,
+    publication_origin=DEFAULT_SUBSTACK_ORIGIN,
+    video_cache=None,
+    allow_network=True,
+):
+    """Fetch and cache the public S3 thumbnail_url for a native Substack video upload."""
+    if not isinstance(media_upload_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", media_upload_id):
+        return None
+
+    if isinstance(video_cache, dict):
+        cached = video_cache.get(media_upload_id)
+        if isinstance(cached, dict) and _is_safe_http_url(cached.get("thumbnail_url")):
+            return cached["thumbnail_url"].strip()
+
+    if not allow_network:
+        return None
+
+    meta_url = f"{publication_origin.rstrip('/')}/api/v1/video/upload/{media_upload_id}"
+    req = urllib.request.Request(
+        meta_url,
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            thumb_url = data.get("thumbnail_url") if isinstance(data, dict) else None
+            if _is_safe_http_url(thumb_url):
+                clean_thumb = thumb_url.strip()
+                if isinstance(video_cache, dict):
+                    video_cache[media_upload_id] = {"thumbnail_url": clean_thumb}
+                return clean_thumb
+    except Exception as e:
+        print(f"Warning: Could not fetch thumbnail metadata for video {media_upload_id} ({e}).")
+    return None
+
+
+def _render_native_video_html(media_upload_id, publication_origin, canonical_url=None, poster_url=None):
     """Render a native Substack video upload as a responsive HTML5 <video> block."""
     if not isinstance(media_upload_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", media_upload_id):
         return ""
@@ -190,10 +247,13 @@ def _render_native_video_html(media_upload_id, publication_origin, canonical_url
     fallback_url = canonical_url.strip() if _is_safe_http_url(canonical_url) else mp4_url
     escaped_mp4 = html.escape(mp4_url, quote=True)
     escaped_fallback = html.escape(fallback_url, quote=True)
+    poster_attr = ""
+    if _is_safe_http_url(poster_url):
+        poster_attr = f' poster="{html.escape(poster_url.strip(), quote=True)}"'
     return (
         '<figure class="blog-video-embed">\n'
         '    <div class="blog-video-player">\n'
-        '        <video controls playsinline preload="metadata">\n'
+        f'        <video controls playsinline preload="metadata"{poster_attr}>\n'
         f'            <source src="{escaped_mp4}" type="video/mp4">\n'
         f'            Your browser does not support embedded videos. '
         f'<a href="{escaped_fallback}" target="_blank" rel="noopener">Watch video on Substack</a>.\n'
@@ -287,7 +347,7 @@ def _infer_file_type(raw_type, title, url):
     return ""
 
 
-def sanitize_body_html(body_html, canonical_url=None):
+def sanitize_body_html(body_html, canonical_url=None, poster_resolver=None):
     """Rewrite Substack JS-hydrated video/embed/file placeholders into static HTML."""
     if not body_html:
         return ""
@@ -336,7 +396,16 @@ def sanitize_body_html(body_html, canonical_url=None):
                 or data_attrs.get("uploadId")
             )
             if isinstance(upload_id, str) and re.fullmatch(r"[A-Za-z0-9_-]+", upload_id):
-                replacement = _render_native_video_html(upload_id, origin, canonical_url)
+                poster_url = (
+                    data_attrs.get("thumbnail_url")
+                    or data_attrs.get("poster_url")
+                    or data_attrs.get("poster")
+                )
+                if not _is_safe_http_url(poster_url) and callable(poster_resolver):
+                    poster_url = poster_resolver(upload_id, origin)
+                replacement = _render_native_video_html(
+                    upload_id, origin, canonical_url, poster_url=poster_url
+                )
 
         elif is_youtube:
             if not re.search(r"<iframe\b", inner_html, re.IGNORECASE):
@@ -526,7 +595,7 @@ def generate_index_html(posts):
 '''
 
 
-def generate_post_html(post):
+def generate_post_html(post, poster_resolver=None):
     """Generate individual article website/blog/{slug}.html."""
     slug = post.get("slug", "")
     raw_title = post.get("title", "Untitled")
@@ -536,17 +605,24 @@ def generate_post_html(post):
     date_formatted = format_date(post.get("post_date", ""), long_format=True)
     canonical_url = post.get("canonical_url") or f"https://biodatahacks.substack.com/p/{slug}"
     cover_image = post.get("cover_image")
-    body_html = sanitize_body_html(post.get("body_html", ""), canonical_url=canonical_url)
-    top_video_id = post.get("video_upload_id") or (
-        post.get("videoUpload").get("id") if isinstance(post.get("videoUpload"), dict) else None
+    body_html = sanitize_body_html(
+        post.get("body_html", ""),
+        canonical_url=canonical_url,
+        poster_resolver=poster_resolver,
     )
+    video_upload_obj = post.get("videoUpload") if isinstance(post.get("videoUpload"), dict) else {}
+    top_video_id = post.get("video_upload_id") or video_upload_obj.get("id")
     if (
         isinstance(top_video_id, str)
         and re.fullmatch(r"[A-Za-z0-9_-]+", top_video_id)
         and f"/api/v1/video/upload/{top_video_id}/src" not in body_html
     ):
+        origin = _get_publication_origin(canonical_url)
+        top_poster = video_upload_obj.get("thumbnail_url")
+        if not _is_safe_http_url(top_poster) and callable(poster_resolver):
+            top_poster = poster_resolver(top_video_id, origin)
         top_video_html = _render_native_video_html(
-            top_video_id, _get_publication_origin(canonical_url), canonical_url
+            top_video_id, origin, canonical_url, poster_url=top_poster
         )
         if top_video_html:
             body_html = f"{top_video_html}\n{body_html}" if body_html else top_video_html
@@ -758,16 +834,25 @@ def main():
         f.write(index_html)
     print(f"Generated {index_path}")
 
-    # 2. Generate each post page
+    # 2. Generate each post page (resolving & caching native video poster thumbnails)
+    video_cache = _load_video_cache()
+    initial_cache_snapshot = json.dumps(video_cache, sort_keys=True)
+    poster_resolver = lambda upload_id, origin: fetch_video_thumbnail(
+        upload_id, origin, video_cache=video_cache
+    )
     for post in posts:
         slug = post.get("slug")
         if not slug:
             continue
-        post_html = generate_post_html(post)
+        post_html = generate_post_html(post, poster_resolver=poster_resolver)
         post_path = os.path.join(BLOG_DIR, f"{slug}.html")
         with open(post_path, "w", encoding="utf-8") as f:
             f.write(post_html)
         print(f"Generated post page: {slug}.html")
+
+    if json.dumps(video_cache, sort_keys=True) != initial_cache_snapshot or not os.path.exists(VIDEO_CACHE_FILE):
+        _save_video_cache(video_cache)
+        print(f"Saved video cache: {VIDEO_CACHE_FILE}")
 
     # 3. Generate redirect blog.html in website root
     redirect_html = generate_blog_redirect()

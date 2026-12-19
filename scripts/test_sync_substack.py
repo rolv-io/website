@@ -210,6 +210,71 @@ class TestSyncSubstackEmbeds(unittest.TestCase):
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", out_escaped)
         self.assertNotIn("<img src=x", out_escaped)
 
+    def test_video_poster_resolver_and_safety(self):
+        raw = (
+            '<div class="native-video-embed" data-component-name="VideoPlaceholder" '
+            'data-attrs="{&quot;mediaUploadId&quot;:&quot;vid-poster-1&quot;}"></div>'
+        )
+        seen = []
+
+        def resolver(upload_id, origin):
+            seen.append((upload_id, origin))
+            return "https://substack-video.s3.amazonaws.com/thumb.png"
+
+        out = sync_substack.sanitize_body_html(
+            raw,
+            canonical_url="https://biodatahacks.substack.com/p/test",
+            poster_resolver=resolver,
+        )
+        self.assertEqual(seen, [("vid-poster-1", "https://biodatahacks.substack.com")])
+        self.assertIn(
+            '<video controls playsinline preload="metadata" poster="https://substack-video.s3.amazonaws.com/thumb.png">',
+            out,
+        )
+
+        # Unsafe javascript: poster URL is ignored
+        out_unsafe = sync_substack.sanitize_body_html(
+            raw, poster_resolver=lambda _id, _origin: "javascript:alert(1)"
+        )
+        self.assertIn('<video controls playsinline preload="metadata">', out_unsafe)
+        self.assertNotIn("poster=", out_unsafe)
+
+        # Resolver returning None omits poster cleanly
+        out_none = sync_substack.sanitize_body_html(
+            raw, poster_resolver=lambda _id, _origin: None
+        )
+        self.assertIn('<video controls playsinline preload="metadata">', out_none)
+        self.assertNotIn("poster=", out_none)
+
+    def test_top_level_video_uses_thumbnail_url(self):
+        post = {
+            "slug": "top-video-thumb",
+            "title": "Top Video Thumb",
+            "canonical_url": "https://biodatahacks.substack.com/p/top-video-thumb",
+            "videoUpload": {
+                "id": "vid-top-thumb",
+                "thumbnail_url": "https://substack-video.s3.amazonaws.com/top.png",
+            },
+            "body_html": "<p>Body</p>",
+        }
+        rendered = sync_substack.generate_post_html(post)
+        self.assertIn(
+            '<video controls playsinline preload="metadata" poster="https://substack-video.s3.amazonaws.com/top.png">',
+            rendered,
+        )
+
+    def test_fetch_video_thumbnail_cache_only(self):
+        cache = {"vid-cached": {"thumbnail_url": "https://cdn.example.com/cached.png"}}
+        hit = sync_substack.fetch_video_thumbnail(
+            "vid-cached", video_cache=cache, allow_network=False
+        )
+        self.assertEqual(hit, "https://cdn.example.com/cached.png")
+
+        miss = sync_substack.fetch_video_thumbnail(
+            "vid-missing", video_cache=cache, allow_network=False
+        )
+        self.assertIsNone(miss)
+
     def test_integration_with_cached_post_every_approved_drug(self):
         cache_path = os.path.join(SCRIPT_DIR, "posts_cache.json")
         with open(cache_path, "r", encoding="utf-8") as f:
@@ -219,10 +284,20 @@ class TestSyncSubstackEmbeds(unittest.TestCase):
             None,
         )
         self.assertIsNotNone(target)
-        rendered = sync_substack.generate_post_html(target)
+        video_cache = sync_substack._load_video_cache()
+        rendered = sync_substack.generate_post_html(
+            target,
+            poster_resolver=lambda uid, origin: sync_substack.fetch_video_thumbnail(
+                uid, origin, video_cache=video_cache, allow_network=False
+            ),
+        )
         self.assertIn('<figure class="blog-video-embed">', rendered)
         self.assertIn(
             'src="https://biodatahacks.substack.com/api/v1/video/upload/72987beb-50f0-4e86-b8c1-728e4b764f38/src?type=mp4"',
+            rendered,
+        )
+        self.assertIn(
+            'poster="https://substack-video.s3.amazonaws.com/',
             rendered,
         )
         self.assertNotIn("VideoPlaceholder", rendered)
