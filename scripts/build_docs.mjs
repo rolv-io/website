@@ -133,6 +133,27 @@ function buildDocPage(doc, index) {
   const sidebarHtml = renderSidebar(doc.id);
   const paginationHtml = renderPagination(index);
 
+  const docUrl = `https://rolv.io/docs/${doc.id}.html`;
+  const ldJson = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${doc.title} - rolv Documentation`,
+    description: doc.desc,
+    url: docUrl,
+    mainEntityOfPage: docUrl,
+    image: 'https://rolv.io/og-image.png',
+    publisher: {
+      '@type': 'Organization',
+      name: 'rolv',
+      url: 'https://rolv.io/',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://rolv.io/icon.png',
+      },
+    },
+  };
+  const ldJsonScript = JSON.stringify(ldJson).replace(/<\//g, '<\\/');
+
   const fullHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -140,13 +161,19 @@ function buildDocPage(doc, index) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${doc.title} - rolv Documentation</title>
     <meta name="description" content="${doc.desc}">
-    <link rel="canonical" href="https://rolv.io/docs/${doc.id}.html">
+    <link rel="canonical" href="${docUrl}">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="${doc.title} - rolv Documentation">
     <meta property="og:description" content="${doc.desc}">
-    <meta property="og:url" content="https://rolv.io/docs/${doc.id}.html">
+    <meta property="og:url" content="${docUrl}">
+    <meta property="og:image" content="https://rolv.io/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${doc.title} - rolv Documentation">
+    <meta name="twitter:description" content="${doc.desc}">
+    <meta name="twitter:image" content="https://rolv.io/og-image.png">
+    <script type="application/ld+json">${ldJsonScript}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -222,6 +249,33 @@ function buildDocPage(doc, index) {
   console.log(`Generated: docs/${doc.id}.html`);
 }
 
+function buildLlmsFullTxt() {
+  const sections = [
+    '# rolv Documentation (Complete Reference)\n\n' +
+      '> Concatenated markdown documentation for rolv (https://rolv.io/).\n' +
+      '> Index: https://rolv.io/llms.txt\n',
+  ];
+
+  for (const doc of DOCS) {
+    const srcPath = path.join(DOCS_SRC_DIR, doc.file);
+    if (!fs.existsSync(srcPath)) {
+      continue;
+    }
+    let md = fs.readFileSync(srcPath, 'utf8').trim();
+    md = md.replace(
+      /\[([^\]]+)\]\((?!https?:\/\/|\/|#)([^)]+?)\.md(#[^)]+)?\)/g,
+      (_, text, target, hash) => `[${text}](https://rolv.io/docs/${target}.html${hash || ''})`
+    );
+    sections.push(
+      `---\n\nSource: https://rolv.io/docs/${doc.id}.html\n\n${md}\n`
+    );
+  }
+
+  const outPath = path.join(WEBSITE_DIR, 'llms-full.txt');
+  fs.writeFileSync(outPath, sections.join('\n'), 'utf8');
+  console.log(`Generated: llms-full.txt`);
+}
+
 function main() {
   console.log('Building documentation from app/src/docs to website/docs...');
   ensureDir(DOCS_OUT_DIR);
@@ -230,6 +284,8 @@ function main() {
   DOCS.forEach((doc, idx) => {
     buildDocPage(doc, idx);
   });
+
+  buildLlmsFullTxt();
 
   console.log('Documentation build completed successfully!');
 }

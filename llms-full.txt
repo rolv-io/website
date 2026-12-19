@@ -1,0 +1,1271 @@
+# rolv Documentation (Complete Reference)
+
+> Concatenated markdown documentation for rolv (https://rolv.io/).
+> Index: https://rolv.io/llms.txt
+
+---
+
+Source: https://rolv.io/docs/index.html
+
+# Welcome to rolv
+
+rolv is a desktop app for scientific data analysis, reproducible pipelines, and computational research.
+
+## Documentation Pages
+
+- **[Getting Started](https://rolv.io/docs/getting-started.html)** — Sign in, choose a working folder, and use the sidebar.
+- **[Chat View](https://rolv.io/docs/chat-view.html)** — Run analyses in chat, attach files, and approve code execution.
+- **[Graph View](https://rolv.io/docs/graph-view.html)** — Build and run visual pipelines with compute, research, and data nodes.
+- **[Recipes](https://rolv.io/docs/recipes.html)** — Browse, run, edit, import, and publish workflow templates.
+- **[Reviews](https://rolv.io/docs/reviews.html)** — Review community change requests for recipes you maintain.
+- **[Settings](https://rolv.io/docs/settings.html)** — View token usage, manage walkthroughs, set up execution tools, and configure API providers.
+- **[Troubleshooting](https://rolv.io/docs/troubleshooting.html)** — Fix common sign-in, environment, execution, and search problems.
+
+## Core Terms
+
+| Term | Meaning |
+|------|---------|
+| **Session** | A chat workspace or graph pipeline workspace. |
+| **Graph** | A directed acyclic graph (DAG) of connected processing steps. |
+| **Node** | One step in a graph: a compute script, an AI research step, or a data input/output block. |
+| **Recipe** | A reusable pipeline template with code, environment files, and documentation. |
+| **Working Directory** | The local folder where scripts run and output files save. |
+
+## Getting Help
+
+- Click the **graduation cap** icon (🎓) in Chat View or Graph View to send a question to a human expert.
+- Click the **speech bubble** icon in the sidebar footer to send general product feedback or feature requests.
+- Report software bugs on [GitHub Issues](https://github.com/rolv-io/rolv-releases/issues).
+
+---
+
+Source: https://rolv.io/docs/getting-started.html
+
+# Getting Started
+
+## What rolv Does
+
+rolv pairs AI agents with local and remote execution tools for scientific research. You can ask questions in plain language or edit code directly.
+
+### Main Capabilities
+
+- **Literature and Data Search:** Search PubMed, GEO, ClinicalTrials.gov, patents, and the web with direct source links.
+- **Data Analysis:** Attach CSV, TSV, Parquet, RDS, Excel, PDF, and image files. The agent writes scripts, runs analyses, and builds figures.
+- **Code Execution:** Run Python, R, and Bash code in isolated environments on your computer or over SSH.
+- **Chat and Graph Workflows:** Start in Chat View for fast exploration. Convert working analyses into visual pipelines in Graph View.
+- **Recipes:** Save pipelines as reusable templates, import existing pipelines, and use recipes from the Cloud Library.
+
+### Typical Tasks
+
+- Differential gene expression analysis (DESeq2, edgeR)
+- Single-cell RNA-seq clustering and cell annotation
+- Sequencing quality control (QC) pipelines
+- Literature synthesis with parallel batch research across gene or drug lists (see [Graph View — Research Nodes](https://rolv.io/docs/graph-view.html#research-nodes-))
+- Snakemake and script-folder pipeline imports
+
+---
+
+## Signing In and Accounts
+
+Sign in with Google or an email and password.
+
+If you register with email and password, you must verify your email address before the app opens:
+
+1. Check your inbox and spam folder for an email from **noreply@rolv.io**.
+2. Open the verification link in that email.
+3. Click **I’ve verified** in rolv. If needed, click **Resend verification email**.
+
+If you forget your password, click **Forgot password?** on the sign-in screen. Reset emails also come from **noreply@rolv.io**. Google sign-in accounts are already verified.
+
+### Account Types
+
+- **Free Account:** Run local analyses, use your own API keys in Settings, and browse the Cloud Library. Includes 1 remote compute slot.
+- **Academic Account (🎓):** Assigned automatically for recognized university and research-institute email addresses. Adds Cloud Library recipe downloads, recipe publishing, daily Cloud library searches allowance, and 3 remote compute slots.
+
+---
+
+## Starting a Chat
+
+On the Welcome screen, click an example prompt or enter your own request in the input box at the bottom. Press **Enter** to send. Press **Shift+Enter** to insert a new line.
+
+## Working Directory
+
+rolv does not require a project folder for every message. Literature search and general questions work without a folder.
+
+When a tool must read files or run code on disk, rolv shows **Choose a project folder**:
+
+- **Empty rolv folder:** Uses a managed folder at `~/.rolv/sessions/<session-id>`. Copy your input files there.
+- **Folder that already has my data:** Uses an existing folder on your computer. Output files write to the same folder.
+
+Click **Ask later** to skip folder selection until a disk tool runs. Click the folder icon in the chat header to select or change the folder at any time.
+
+## The Sidebar
+
+Use the sidebar to switch views, manage sessions, and open tools:
+
+| Control | Function |
+|---------|----------|
+| **Chat** | Start a new chat session. |
+| **Graph** | Start a new empty graph pipeline. |
+| **Recipes** | Open the Local Library and Cloud Library. |
+| **Reviews** | View pending change requests for recipes you maintain. |
+| **Search bar** | Search chats, graphs, and messages. |
+| **Pinned** | Keep important sessions at the top of the list. |
+| **Recent** | Open recent sessions, sorted newest first. |
+
+### Session Actions
+
+Move the pointer over any session in the sidebar to see these icons:
+
+- **Pin / Unpin (📌):** Move a session to or from the Pinned list.
+- **Delete (🗑️):** Permanently delete the session from local storage.
+
+When you click a session, rolv opens the last view (**Chat** or **Graph**) you used for that session. New sessions receive a short title after the first real message or graph edit.
+
+### Sidebar Controls and Footer
+
+- Click the panel icon at the top-right of the sidebar to collapse it. Click the floating panel icon at the top-left to expand it again.
+- **Settings (⚙️):** Open token usage, walkthroughs, execution settings, and API settings.
+- **Send Feedback & Feature Requests (💬):** Open the feedback dialog to send bug reports or feature ideas directly to the rolv team.
+- **Documentation (?):** Open this manual inside rolv.
+- **Theme toggle (☀️ / 🌙):** Switch between light mode and dark mode.
+
+---
+
+**Next:** [Chat View →](https://rolv.io/docs/chat-view.html)
+
+---
+
+Source: https://rolv.io/docs/chat-view.html
+
+# Chat View
+
+Use Chat View to ask scientific questions, attach data files, run code, and inspect results.
+
+## Sending and Editing Messages
+
+- Type a prompt in the input box and press **Enter** to send.
+- Press **Shift+Enter** to add a new line.
+- Click **Copy** or **Edit** below any sent message. When you save an edited message, rolv runs the conversation again from that message and deletes later turns.
+
+## Attaching Files
+
+Click the **paperclip icon (📎)**, paste from the clipboard, or drag files onto the chat area:
+
+- **Images (PNG, JPG, SVG):** Attached plots and figures.
+- **Tables and Data (CSV, TSV, Parquet, RDS, Excel):** rolv saves the full file in your session folder and sends only a short preview to the AI model.
+- **Scripts and Documents (R, Python, Bash, PDF, Markdown):** Attached code or reference files.
+
+Hover over an attachment chip above the input box to remove it before sending.
+
+## How Chat Selects a Workflow
+
+Chat starts in execution mode. For analysis tasks, rolv searches the recipe library first and shows matching recipes. Chat builds a new graph from scratch only when you ask for a custom workflow.
+
+## Confirming Proposed Actions and Checkpoints
+
+When chat asks to load a recipe, replace a file, edit a protected node, or continue past a workflow checkpoint, send a short reply:
+
+- **`yes`, `ok`, `y`, `continue`, `resume`, `approve`, `looks good`, `run it`:** Approve and run the action or continue the workflow.
+- **`no`, `stop`, `cancel`:** Cancel the action or stop before downstream nodes run.
+- **Any other message:** Clears the pending confirmation and starts your new request. At a workflow checkpoint, you can ask chat to change a parameter, edit a node, or inspect results first.
+
+You can also select a suggested recipe by name or position (for example, `do 2`).
+
+## Pre-Run Input Check for Recipes
+
+When you attach or name a new workspace file for a loaded recipe, rolv inspects the file headers automatically before it runs the workflow:
+
+- **Compatible file:** rolv binds the file in **Data Input** and runs the workflow.
+- **Fixable format mismatch** (such as delimiter or column names): Chat explains the mismatch and asks for confirmation if assumptions are needed. It then runs a temporary script to write a clean file and runs the recipe without adding a canvas node.
+- **Incompatible file** (wrong data type or missing required measurements): Chat stops before it binds or runs the recipe. It explains what the recipe expects and asks for the correct file.
+
+This check runs only for new or changed user files. It does not run for test data (`useTestData`) or repeat runs on unchanged inputs.
+
+## Use Recipe vs. Saying "run it"
+
+| Action | Result |
+|--------|--------|
+| Click **Use Recipe** on a recipe card, or **Run Recipe** in the library | Opens a **new graph session** with that recipe. |
+| Reply `run it`, `yes`, or the recipe name inside the current chat | Loads the recipe into the **current session** and replaces its graph. |
+
+If a Cloud Library recipe is not on your disk yet, rolv downloads it first.
+
+## Auto-Run
+
+The **Auto-Run** toggle in the chat header controls automatic code execution:
+
+- **On (default):** rolv runs generated Python, R, or Bash code automatically and reads the output.
+- **Off:** Turning Auto-Run off asks for confirmation. When off, rolv suggests code blocks and pauses so you can run or review them manually.
+
+Auto-Run is saved per session.
+
+## Stopping a Run
+
+While the agent works, the send button changes to a red **Stop** square. Click **Stop** to cancel the active run.
+
+## Scientific Critic Auditing
+
+When creating complex plots or statistical tables, rolv can run an isolated **Scientific Critic** sub-agent. The critic checks figure readability, axis labels, and statistical or biological consistency, and separates plotting errors from upstream data issues.
+
+## Literature Citations
+
+When answering questions from PubMed, GEO, ClinicalTrials.gov, patents, or the web, rolv formats citations as clickable links so you can open the source record directly.
+
+## Agent Activity
+
+While rolv works, the activity panel lists each tool step instead of a blank loading screen:
+
+| Step Type | Meaning |
+|-----------|---------|
+| **Thinking / Preamble** | Current action or short reasoning note. |
+| **Code** | Python, R, or Bash script written by the agent. |
+| **Code Result** | Execution stdout, stderr, and exit code. |
+| **Warning** | Error, cap, or runtime notice. |
+| **Plan Checklist** | Ordered task list with live progress (`Active Plan`, `Awaiting review`, `Paused`, or `Completed Plan`). |
+| **Plan Confirmation** | Proposed workflow plan waiting for your approval. |
+| **Refactor Proposal** | Proposed recipe variant with **Create Variant** and **Cancel** buttons. |
+
+### Plan Checklists and Review Pauses
+
+For multi-step tasks, chat can show a **Plan Checklist** card:
+
+- **Active Plan:** The agent is executing steps.
+- **Awaiting review:** The agent paused with a question or review request. Remaining steps stay pending (for example, `3/4 completed`). When you reply to continue, rolv resumes the same checklist from step 4.
+- **Paused:** Execution stopped before the agent sent a reply.
+- **Completed Plan:** All checklist steps finished.
+
+## Session Header
+
+- **Title:** Click to rename the session.
+- **Working Directory (📁):** Set or change the session folder. Click the external link icon to open the folder in your file manager.
+- **Runtime:** Set the project **Python Version**, **R Version**, and **Execution Target**.
+- **Auto-Run:** Toggle automatic code execution.
+- **Step into Graph →:** Convert chat scripts into a visual pipeline, or switch to the session's existing graph.
+
+## Runtime Settings
+
+![Runtime Settings Menu](/docs/runtime-menu.png)
+
+Click **Runtime** in the chat header to set runtime versions and the execution target for the current project:
+
+- **Python Version:** Choose **Py: Default** (uses your global version from [Settings](https://rolv.io/docs/settings.html#python-version)) or pin a specific version (`3.10`–`3.14`). rolv writes the pin to `env/python-requirements.txt`.
+- **R Version:** Choose **R: Default** (uses your global version from [Settings](https://rolv.io/docs/settings.html#r-version)) or pin a specific version (`4.2.3`, `4.3.3`, or `4.4.1`). rolv writes the pin to `env/r-packages.txt`.
+- **Execution Target:** Choose **Target: Local Device** or a saved remote target from [Settings](https://rolv.io/docs/settings.html#remote-compute).
+
+A colored dot appears on the **Runtime** button when a project version pin or a remote target is active.
+
+To run one compute step on a remote target while the rest of the workflow stays local, ask Chat to move that node to a named SSH target (for example, `Run the docking node on mdc-gpu-tunnel`). rolv resolves the target by its display name and marks that node stale for the next run.
+
+When you change a pinned Python or R version, rolv recreates the session environment if the installed version does not match. If you select a version before you assign a working directory, rolv applies the pin after you choose a folder. When you save a recipe, rolv copies the project version pins into the recipe files.
+
+## Clickable Session File Links and Image Snapshots
+
+When Chat mentions a file inside your current working directory, rolv verifies that the file exists and makes the filename clickable:
+
+- **Viewable files** (tables, plots, PDFs, reports, and text files): Click the link to open the file directly.
+- **Scripts and executables** (`.py`, `.R`, `.sh`, or binary files): Click the link to reveal the file in Finder or File Explorer instead of running it.
+
+Links outside the active working directory are blocked for safety.
+
+For plots and images embedded in chat messages, rolv saves a per-turn snapshot:
+
+- Click the **image** to open the exact snapshot from that turn, even if a later run overwrites or deletes the file on disk.
+- Click the **filename**, **Open**, or **Show in folder** below the image to open or reveal the current file in your working directory.
+
+## Moving Between Chat and Graph
+
+A session can contain both a chat thread and a graph:
+
+- If a session has executed scripts but no graph yet, clicking **Step into Graph →** opens a review card in chat:
+  - **Approve & Build Workflow:** Convert working scripts into connected graph nodes.
+  - **Request Changes:** Refine the script selection in chat.
+  - **Empty graph:** Open a blank canvas.
+- If a graph already exists, **Step into Graph →** switches directly to Graph View.
+- In Graph View, click **← Back to Chat** to return to the conversation. Chat remains active even after a graph exists.
+
+From Chat View, you can also edit existing **Compute** or **Research** nodes directly. rolv passes upstream node context, AI directives, and protection rules to the node editor and saves previous code in undo history.
+
+To prune or restructure a workflow into a separate recipe without changing the current graph, ask Chat to create a variant. Chat shows a **Refactor proposal** card where you can click **Create Variant** or **Cancel**.
+
+When you run a graph from chat and a step fails, rolv inspects the logs, adjusts code or inputs, and retries up to 2 recovery attempts before writing the final summary.
+
+## Ask a Human Expert
+
+Click the **graduation cap icon (🎓)** in the chat header to send a scientific or methods question to a human expert. You can attach the current conversation for context. This service is experimental, so replies can take time.
+
+## rolv Improvement Reports
+
+When rolv detects repeated recoverable workflow failures, environment setup errors, or loop retries (5 weighted friction points stored locally), it offers to send an anonymized diagnostic report.
+
+- In **Chat View**, an ephemeral banner appears above the input box in the session where friction occurred.
+- Outside Chat View (for example in Graph View), a floating toast appears so you can review and send without leaving your graph.
+- Click **Review & Send** to edit the title, description, and your own notes before sending.
+- File paths, email addresses, and secrets are removed automatically before upload.
+- For **private or local recipes**, recipe names, identifiers, and code diffs are never shared. For **cloud recipes**, you can uncheck recipe details in **Attached technical details**.
+- Use **Snooze 14d** to hide prompts for 14 days, **Turn off** to disable prompts, or configure automatic sending in [Settings](https://rolv.io/docs/settings.html).
+
+## Token Quota Alerts
+
+If your account reaches its daily or monthly token limit, rolv shows a quota dialog. Configure a custom LLM provider in [Settings](https://rolv.io/docs/settings.html#api-hub) to continue using your own API key or a local Ollama model.
+
+---
+
+**Next:** [Graph View →](https://rolv.io/docs/graph-view.html)
+
+---
+
+Source: https://rolv.io/docs/graph-view.html
+
+# Graph View
+
+Use Graph View to build, inspect, and run directed acyclic graph (DAG) pipelines and bounded decision loops. Each node is one step: code execution, AI research, conditional decision, or data management.
+
+## Creating a Graph
+
+Create a graph in two ways:
+
+1. **From the sidebar:** Click **Graph** to open a new empty canvas.
+2. **From Chat View:** Click **Step into Graph →** in the chat header. If scripts ran in chat and no graph exists yet, approve the workflow review card first, then switch to Graph View.
+
+## Switching Between Chat and Graph
+
+If a session includes a chat history, the graph header displays **← Back to Chat**. Click it to return to the conversation without deleting your pipeline. Graph-only sessions hide **← Back to Chat**.
+
+rolv remembers whether you last used Chat View or Graph View for each session.
+
+## The Canvas
+
+![Graph Header & Canvas Controls](/docs/graph-header.png)
+
+Use the interactive ReactFlow canvas to organize steps:
+
+- **Click empty space:** Open the node creation prompt.
+- **Click a node:** Open the Node Inspector on the right side.
+- **Drag a node:** Move the node on the canvas.
+- **Drag from a handle to another node:** Connect nodes with an edge.
+- **Scroll and drag background:** Zoom and pan the canvas.
+
+## Runtime Settings
+
+![Runtime Settings Menu](/docs/runtime-menu.png)
+
+Click **Runtime** in the graph header to set runtime versions and the session execution target:
+
+- **Python Version:** Use the global default or pin a project Python version (`3.10`–`3.14`) in `env/python-requirements.txt`.
+- **R Version:** Use the global default or pin a project R version (`4.2.3`, `4.3.3`, or `4.4.1`) in `env/r-packages.txt`.
+- **Execution Target:** Choose **Target: Local Device** or a saved remote target from [Settings](https://rolv.io/docs/settings.html#remote-compute) for all compute nodes in the session.
+
+A colored dot appears on the **Runtime** button when a custom version pin or remote target is active. To override the target for one compute node only, set **Execution Target** in the [Node Inspector](#node-settings-and-tabs).
+
+## Node Types
+
+### Compute Nodes (💻)
+
+Compute nodes run **Python**, **R**, or **Bash** scripts. Use compute nodes for calculations, statistical tests, plotting, file processing, and loops over many items. Compute scripts read and write files inside the session working directory.
+
+### Research Nodes (📖)
+
+Research nodes use an AI assistant to read workspace files, search literature, and write Markdown reports. A research node does not execute Python or R scripts.
+
+Use a compute node when you need scripts or large bulk downloads, then pass output files to a research node for interpretation.
+
+![Research Mode Configuration](/docs/graph-research-mode.png)
+
+Open a research node and select the **Instructions** tab to configure its mode, structured output, and batch iteration.
+
+#### Research Modes
+
+| Mode | Allowed Tools | Use When |
+|------|---------------|----------|
+| **Interpret / simple agent** | Read local files and inspect plots only. No web, PubMed, or GEO search. | You want the AI to interpret tables or figures already on disk. |
+| **Literature review** | Search PubMed, GEO, ClinicalTrials.gov, patents, and the web only. Cannot read local files. | You need literature evidence without local files. |
+| **Full** (default) | Both local file tools and external search tools. | The step must inspect local results and search literature. |
+
+#### How Research Nodes Receive Upstream Context
+
+An edge into a research node guarantees two things:
+
+1. Parent nodes run first.
+2. rolv passes a short text summary of parent labels, log excerpts, and output file names (up to about 4,000 characters per parent).
+
+Name required files clearly in the research **Instructions** (for example, `Read scores.tsv and summarize the top hits`) so the assistant opens those files directly.
+
+#### Structured Output (JSON for Downstream Nodes)
+
+Enable **Structured output** when a downstream compute node must read tabular JSON instead of a long essay:
+
+- Enter comma-separated field names (for example, `gene, evidence_level, pmids`), or leave the field list blank so rolv infers a schema.
+- Structured output creates `{label}_node_output.json` and `{label}_node_output.md` alongside `{label}_report.md`.
+
+#### Batch Iteration Across Items (ForEach)
+
+Enable **Batch iteration across items (ForEach)** to run separate research queries across rows in a file (default 20 items, maximum 100 items):
+
+- Reads items from CSV, TSV, JSON arrays, or plain text lines in a target file.
+- Processes items in parallel with progress updates (`[1/10] ...`).
+- Writes a unified JSON array (`<slug>-results.json`) and a combined Markdown report (`<slug>-report.md`).
+- Supports optional strict fact-checking against retrieved tool outputs.
+
+#### File Peeks and Output Files
+
+By default, research file reads peek at the first ~20 table rows or ~100 text lines. In structured-output mode, the assistant can request larger reads (up to 2,000 lines).
+
+After a research node succeeds, rolv displays the report in the **Output** tab, writes `{label}_report.md` to disk, and registers it in `output.json`.
+
+### Decision Nodes (🔀)
+
+Use a decision node to route a workflow down one of two branches or run a bounded loop back to an upstream step.
+
+#### Decision Modes
+
+| Mode | How It Evaluates | Output |
+|------|------------------|--------|
+| **AI Judge** | Inspects current upstream plots or images (up to 4 prompt-prioritized figures, plus interactive `inspect_plot` and workspace file reads) and text logs against your criteria. | `{ branch, reason }` written to `{slug}_decision.json` |
+| **Rule Check** | Checks a `json_field` condition (such as `metrics.ssim >= 0.85`) or `file_exists` in the working directory. Runs offline with no LLM call. | `{ branch, reason }` written to `{slug}_decision.json` |
+
+#### Branches, Loops, and Feedback
+
+- **Two handles:** Each decision node has two bottom handles: `branch:0` (emerald, default `pass`) and `branch:1` (amber, default `retry`). Rename branch labels in the **Decision** tab.
+- **Forward branching:** Connect both handles to downstream paths. During execution, rolv skips the unchosen path (`Skipped` badge on canvas, no downstream files created) and keeps shared join nodes active when another branch reaches them.
+- **Bounded loops:** Connect one branch handle back to an upstream node to form a loop (shown as a dashed amber `↺` line on an outer right rail). Set **Max iterations** (`1`–`20`) and **On max reached** (**Pause at checkpoint**, **Fail**, or **Continue**). Unbounded or nested loops are blocked before execution.
+- **Loop feedback:** On iteration 1, rolv hides loop-back context. On iterations 2+, rolv passes the chosen branch, reason, prior attempt list, and latest loop-body figures into a Research loop target. Compute loop targets can read `{slug}_decision.json` from the working directory. The decision node itself always evaluates only current forward-upstream evidence.
+
+#### Single-Node Test Run
+
+Click **Run Decision** in the **Decision** tab to evaluate that node against existing workspace files and upstream outputs. Open the **Output** tab to inspect the chosen branch, reason, and iteration history table.
+
+### Data Input Node
+
+Define pipeline input variables and file bindings. rolv writes these values into `input.json` in the working directory before compute nodes run.
+
+- Add key-value inputs (for example, `INPUT_FILE`) and descriptions.
+- Validate tabular files (CSV/TSV).
+- Expand **Test data** to write or run a sample-data generator script (see [Test data](#test-data)).
+
+A graph can have at most one Data Input node and one Data Output node. Select any node and press **Delete** or **Backspace** to remove it.
+
+When you click **Save as Recipe**, rolv keeps input variable names, descriptions, and non-path defaults while clearing local file paths so recipes stay portable.
+
+### Test data
+
+Open the Data Input node and expand **Test data** to generate mock input files before running with real data:
+
+1. Select **R**, **Python**, or **Bash**.
+2. Click **AI Synthetic** (reads your pipeline scripts to generate a runnable synthetic data script, falling back to the local template if offline) or **Template** (inserts an offline outline you can customize, e.g. to download sample files).
+3. Review or edit the script if needed, ensuring it ends by writing `test_input.json`.
+4. Click **Generate Data** to run the script, copy `test_input.json` values into Data Input fields, and save `input.json`.
+
+Pipeline nodes always read `input.json` (never `test_input.json`). Click **Run → Run with Test Data** on the graph toolbar to generate sample data and run the workflow in one step. You must be signed in to use **AI Synthetic** (**Template** works offline).
+
+### Data Output Node
+
+Tracks artifact files produced by pipeline runs via `output.json` in the working directory. Shows filenames, AI-generated descriptions, source nodes, and timestamps. This node does not run code.
+
+### Recipe Nodes
+
+A recipe node runs a saved recipe as one collapsed step in a composite graph. Each recipe node runs in its own `runs/<nodeId>/` subfolder.
+
+- **Inspect inputs and progress:** Select the recipe node to edit **Recipe Inputs** and view inner step progress.
+- **Step into Recipe:** Click **Step into Recipe** (or double-click the recipe node) to open its inner graph inside a breadcrumb view (`Composite Graph › <Recipe Name>`).
+- **Edit and run inner nodes:** Inside a recipe node, you can edit code, edit research instructions, run single nodes, and use **Talk to Node**. Modified sub-recipes show a **Modified** badge in the breadcrumb bar and an **EDITED** badge on the composite canvas.
+- **Save changes:** Click **Save as Single Recipe** to save your edits back to the Local Library.
+- **Change inner structure:** You cannot add, remove, or reconnect inner nodes inside a composite graph. Add adapter or follow-up nodes on the outer composite canvas. To change the internal structure of a recipe, open that recipe in its own standalone session.
+
+## What the arrows between nodes mean
+
+An arrow from node `A` to node `B` sets **execution order**: `A` runs before `B`. It does **not** automatically pass Python or R variables in memory.
+
+- **Compute nodes** share one working directory. Node `A` must write a file (for example, `hits.tsv`), and node `B` must open that filename. Both nodes read shared parameters from `input.json`.
+- **Research nodes** receive a text summary from parent nodes and read files from the working directory by name.
+- **Decision edges** carry a `branch` name from `branch:0` (emerald) or `branch:1` (amber). Edges marked `loop` route upward along a dashed amber outer rail (`↺`) and only run when that branch is chosen.
+
+## Adding Nodes
+
+![AI Node Generator Prompt Bar](/docs/graph-ai-node-prompt.png)
+
+Click empty canvas space to open the node generator bar:
+
+- Enter a description to generate a labeled node with AI.
+- Leave the text box blank to create an empty node.
+- Choose **AUTO**, **COMPUTE**, **RESEARCH**, **DECISION**, **Input**, or **Output**.
+
+Click the **+** handle below any node to create and connect a new downstream node.
+
+## Node Inspector
+
+![Node Inspector Panel](/docs/graph-node-inspector.png)
+
+Click any node to open the Node Inspector on the right side.
+
+### Header Controls
+
+- **Title:** Click to rename the node.
+- **Compute / Research toggle:** Switch node type (not shown on Data Input or Data Output nodes).
+- **Pin button (📌):** Exempt the node from staleness re-runs.
+- **Shield button (🛡️):** Mark the node as protected (**touch-last**). Auto-correct edits other nodes first and modifies a protected node only as a last resort.
+- **Status badge:** Displays `Pending`, `Running`, `Completed`, `Failed`, `Self-Correcting`, `Awaiting Approval`, or `Stale`.
+
+### Node Settings and Tabs
+
+- **Description:** Short note explaining inputs, steps, and outputs.
+- **Checkpoint (compute and research nodes):** Select **Off**, **Pause before run**, or **Pause after run**, and enter an optional review note. The review note is a short instruction that tells the user what to check before continuing (for example, `Confirm QC plots before model training`). Configured nodes show an amber **Before** or **After** badge on the canvas. When paused, rolv shows the note in the **Checkpoint Paused** banner, node badge tooltips, Chat View pause messages, and MCP `run_recipe` results.
+- **Execution Target (compute nodes):** Choose **Global Default**, **Local Device**, or a saved remote target from [Settings](https://rolv.io/docs/settings.html).
+
+| Tab | Available For | Purpose |
+|-----|---------------|---------|
+| **Code** | Compute | Edit Python, R, or Bash code (`Cmd/Ctrl-F` search, expand view, per-node self-correct toggle, max retries). |
+| **Instructions** | Research | Configure research mode, prompt, structured output, and ForEach settings. |
+| **Talk to Node** | Both | Chat with the AI to inspect or edit this node. |
+| **Logs** | Both | Inspect stdout, stderr, and auto-heal logs. |
+| **Results** | Compute | View files produced by the node. |
+| **Output** | Research | Read the rendered Markdown report. |
+
+## Pending Code Changes
+
+When **Talk to Node** proposes a code change, it appears as a pending diff. Click **Apply** or **Discard** before running the node.
+
+## Running the Pipeline
+
+### Run Workflow and Run with Test Data
+
+![Run Workflow and Run with Test Data Menu](/docs/graph-run-menu.png)
+
+Click **▶ Run Workflow** in the header to run the DAG in topological order:
+
+- **Run Workflow:** Runs pending or stale nodes. Writes `input.json` from Data Input bindings.
+- **Run with Test Data:** Appears in the Run dropdown when a Data Input node has a test script. Generates sample data, updates `input.json`, and runs the workflow (see [Test data](#test-data) for how to create a test-data generator script).
+
+While running, click **Stop** to cancel the active local execution.
+
+### Smart Skip and Staleness
+
+- **Smart Skip:** Nodes with `Success` status that are not stale are skipped during full workflow runs.
+- **Staleness:** When an upstream parent runs again, downstream nodes become **Stale** so they re-run automatically on the next workflow run. Pin a node to skip staleness checks.
+
+### Checkpoints (Human-in-the-Loop Pauses)
+
+Use a **Checkpoint** on any compute or research node to pause a workflow for human review:
+
+1. Click the node to open the **Node Inspector**.
+2. Set **Checkpoint** to **Pause before run** (to confirm before an expensive or sensitive step) or **Pause after run** (to inspect outputs before downstream nodes run).
+3. Enter an optional short review note (for example, `Check QC plots before running the model`).
+
+When a run reaches a checkpoint:
+
+- Execution stops before downstream nodes run.
+- For a **Pause before run** checkpoint, the node shows an amber border and a **Review** badge (`Awaiting Approval`).
+- An amber **Checkpoint Paused** banner appears above the canvas with your review note.
+- Inspect outputs or edit nodes if needed. Then click **Continue Workflow** (or reply **`yes`** or **`continue`** in Chat View). rolv skips finished upstream nodes and runs the remaining nodes.
+
+## Self-Correction (Auto-Correct)
+
+When enabled on a node and in Graph Actions:
+
+1. rolv sends failure logs to the AI error-diagnosis and code-editor service.
+2. rolv checks local troubleshooting memory and recipe `troubleshooting.md` notes for verified past fixes.
+3. If an upstream node caused the failure, rolv repairs that parent (respecting protected touch-last nodes) before editing the downstream node.
+4. rolv saves the previous code to code history, applies the fix, and retries (up to **2** workflow recovery attempts, or up to **3** attempts by default in single-node runs, configurable per node up to **5**).
+
+### When Auto-Correct Stops Immediately
+
+Auto-Correct does not edit script code when the failure cannot be fixed by a code change:
+
+- **Environment or infrastructure errors:** Missing system commands (such as `Rscript: command not found`), SSH connection or authentication failures, or Docker errors.
+- **Incompatible input data:** Input files that have the wrong data type or miss required measurements that cannot be derived.
+
+In these cases, rolv stops retries immediately, leaves the node script unchanged, and reports the root cause so you can fix the environment or input file. (For missing Python or R packages, rolv still installs declared or imported packages automatically before execution.)
+
+## Graph Actions & Settings
+
+Click the **Sliders icon** in the graph header to open **Graph Actions**:
+
+![Graph Statistics & Directives Settings](/docs/graph-actions-settings.png)
+
+- **Graph Statistics:** Total nodes and connection count.
+- **Strict Fact-Checking:** Adds a second LLM verification pass during code generation.
+- **Auto-Correct Failures:** Enables or disables automatic retry fixes for failing nodes.
+- **Session AI Directives:** Session-level instructions appended after your global instructions.
+
+## Workflow Actions & Export
+
+![Workflow Actions & Save as Recipe](/docs/graph-workflow-actions.png)
+
+At the bottom of **Graph Actions**, export or package your graph:
+
+- **Build Report:** Combine node outputs into a structured Markdown report.
+- **Create Code Repo:** Export compute scripts into a standalone code folder.
+- **Write `rolv_manifest.json`:** Save lineage, node contracts, and parameters to the working directory.
+- **Dump Recipe Snapshot:** Export a full reproducible bundle snapshot.
+- **Export to JSON:** Download the raw graph DAG JSON.
+- **Save as Recipe:** Convert the graph into a reusable recipe bundle with detected `python-requirements.txt`, `r-packages.txt`, and `system-tools.txt` files.
+
+## Ask a Human Expert
+
+![Ask a Human Expert Modal](/docs/human-expert-modal.png)
+
+Click the **graduation cap icon (🎓)** on the canvas to send a scientific question to a human expert. You can attach the current workflow state for context. This service is experimental, so replies can take time.
+
+---
+
+**Next:** [Recipes →](https://rolv.io/docs/recipes.html)
+
+---
+
+Source: https://rolv.io/docs/recipes.html
+
+# Recipes
+
+## What is a Recipe?
+
+A **recipe** is a portable, versioned workflow package that bundles deterministic Python/R scripts, a DAG structure (`workflow.json`), environment specifications (`env/`), documentation (`recipe.md`), and troubleshooting notes into one folder.
+
+Unlike prompt-only agent skills—where an LLM re-interprets instructions and rewrites code from scratch on every run—a rolv recipe executes verified, inspectable steps consistently while still evolving with use: when you ask follow-up questions or resolve an edge case, rolv extends or updates the workflow and lets you review the diff before saving a new version.
+
+## Recommended Recipe Workflow
+
+Use two stages to build reliable recipes in rolv:
+
+1. **Build and test in Graph View:** Create a DAG pipeline, set inputs and outputs, and verify execution locally or over SSH. Enable **Auto-Correct Failures** and **Strict Fact-Checking** in Graph Actions while testing.
+2. **Export as a Recipe:** Open **Graph Actions** (sliders icon) and click **Save as Recipe**. rolv packages your graph structure, scripts, environment specs, and non-path input parameters into a bundle.
+
+![Workflow Actions & Save as Recipe](/docs/graph-workflow-actions.png)
+
+3. **Refine in Recipe Designer:** Click **Open Designer** to edit `recipe.md`, add troubleshooting notes, configure `env/` files, and enhance node descriptions for search.
+4. **Submit to Cloud Library:** Click **Submit** in the designer header to publish your recipe for review.
+
+## Recipe Library and Cloud Library
+
+Click **Recipes** in the sidebar to open the Recipe Library:
+
+- **Local Library:** Browse, run, edit, duplicate, export, or delete recipes saved on your computer.
+- **Cloud Library:** Search verified pipelines and node blueprints. Free accounts can browse recipes. Academic accounts can download recipes using 5 active local recipe slots.
+
+When you use a Cloud Library recipe that is not yet on disk, rolv downloads it automatically.
+
+## Recipe Properties
+
+### Types
+
+| Type | Description |
+|------|-------------|
+| **User** | Created on your account. |
+| **Team** | Shared inside an organization. |
+| **Validated** | Reviewed and approved for the Cloud Library. |
+
+### Statuses
+
+| Status | Meaning |
+|--------|---------|
+| **Draft** | Work in progress. |
+| **Saved** | Saved locally. |
+| **Submitted** | Uploaded for Cloud Library review. |
+| **Approved** | Published in the Cloud Library. |
+| **Quarantined** | Hidden from search after security flags or repeated user reports. |
+
+### Categories (Cloud Library)
+
+| Category | Meaning |
+|----------|---------|
+| **Core** | Maintained by the rolv team. |
+| **Community** | Contributed by community users. |
+
+## Running a Recipe
+
+**From the Recipe Library:**
+
+1. Select a recipe and click **Run Recipe**.
+2. Choose a working directory.
+3. Enter your input files or parameters on the **Data Input** node, then click **Run Workflow**.
+
+**From Chat View:**
+
+| Action | Result |
+|--------|--------|
+| Click **Use Recipe** on a recipe card | Starts a **new graph session** with that recipe. |
+| Type the recipe name, `run it`, `yes`, or `do 2` in chat | Loads the recipe into the **current session** and replaces its graph. |
+
+Cloud-linked recipes display a **Cloud vN** badge. Local-only recipes display **Local only**. Edited cloud forks display **Local changes not submitted**.
+
+When you supply a new user file for a loaded recipe in Chat View, rolv inspects its headers first (see [Chat View — Pre-Run Input Check for Recipes](https://rolv.io/docs/chat-view.html#pre-run-input-check-for-recipes)). To prune or restructure a loaded recipe into a separate recipe without modifying the original graph, ask Chat to create a **Refactor proposal** and click **Create Variant**.
+
+## Importing Pipelines
+
+Import external workflows from the Recipe Library toolbar:
+
+| Source | Behavior |
+|--------|----------|
+| **Folder** | Imports a rolv recipe folder as-is, or compiles a folder of scripts or a Snakemake pipeline into graph nodes. |
+| **Snakemake** | Converts a `Snakefile` or Snakemake folder into graph nodes. Large rewrites spend many tokens and reject pipelines that cannot be converted safely. |
+| **Git / Repository** | Imports one or more rolv recipes from GitHub (root, `/tree`, or `/blob` subfolders), GitLab (cloud or self-hosted), Bitbucket, or direct `.tar.gz`/`.tgz` archives. Re-syncing uses HTTP `ETag` caching to update existing recipes without creating duplicates. |
+
+A progress chip shows scanning, code extraction, DAG construction, and validation steps in real time.
+
+## Recipe Designer
+
+Click **Open Designer** on any recipe to edit it across four tabs.
+
+### Recipe Tab
+
+Edit `recipe.md`, the human-readable guide for your pipeline. Switch between **Edit** and **Preview** modes.
+
+#### Syncing Documentation with Your Pipeline
+
+Click **Sync docs with pipeline** to update `recipe.md` from your current nodes, scripts, and inputs:
+
+1. Click **Sync docs with pipeline** in the `recipe.md` header.
+2. Add optional instructions (for example, `Focus on explaining input parameters`), then click **Generate Suggestions**.
+
+![Sync Documentation with Pipeline](/docs/recipes-sync-docs-prompt.png)
+
+3. Select which updated sections to apply using the checklist and side-by-side diff preview. Existing YAML frontmatter metadata and custom sections (such as *References*) stay preserved.
+4. Click **Apply Selected** to update your draft before saving.
+
+![Review & Select Documentation Changes](/docs/recipes-sync-docs-diff.png)
+
+### Workflow Tab
+
+Inspect nodes and edges, preview layout changes, and edit node settings:
+
+- **Preview layout:** Drag nodes on the canvas to examine connections clearly. Click **Auto-layout** in the toolbar to restore automatic node positions without marking the recipe dirty.
+- **All node metadata:** View the read-only **Node Type** badge (`Compute`, `Research`, `Decision`, or `Sub-recipe`), toggle **Touch-last / protected**, set a **Checkpoint** (**None**, **Pause before run**, or **Pause after run** with an optional note), and expand **I/O Metadata** to edit `Expects` and `Produces` contracts.
+- **Compute nodes:** Edit template code in the inline editor and click **Enhance** to generate a retrieval-grade description for search.
+- **Research nodes:** Select the **Research mode** (`Interpret / simple agent`, `Literature review`, `Full`), enable **Structured output**, and edit **Instructions**.
+- **Decision nodes:** Choose **AI Judge** or **Rule Check**, rename **Branch 1** and **Branch 2** (which syncs outgoing edges automatically), set **Max iterations** and **On max reached**, configure rule fields when in Rule Check mode, and edit **Decision Criteria / Prompt**.
+- **Data Input / Data Output nodes:** Store input variable names, descriptions, safe defaults (local paths cleared), optional test-data generator scripts, and output ledger entries.
+
+### Environment Tab
+
+Edit package dependencies under `env/` (`python-requirements.txt`, `r-packages.txt`, `system-tools.txt`) and `troubleshooting.md`.
+
+- **Automatic Python package mapping:** rolv maps imports such as `cv2` (`opencv-python`) and `sklearn` (`scikit-learn`), resolves Bioconductor/CRAN packages for R, and falls back to `pip` when Conda lacks a Python package.
+- **Save as Recipe** fills known package versions automatically while skipping Python standard library and R base packages.
+
+### Changes Tab
+
+Review line-by-line differences since the last saved version.
+
+## Composite Recipes
+
+You can connect two or more recipes on one canvas to build a composite workflow.
+
+- Each recipe node runs in its own isolated subfolder (`runs/<nodeId>/`). Isolated subfolders prevent file name and environment conflicts between recipes.
+- Use **Recipe Inputs** in the Node Inspector to map upstream files or parameters into a recipe node.
+- To convert data between two recipes, add a compute node between them on the outer canvas.
+- Click **Step into Recipe** (or double-click a recipe node) to inspect and edit its inner nodes in place.
+- Edits to inner nodes apply only to the current session until you save them. Click **Save as Single Recipe** to update the source recipe in your Local Library.
+- You can save composite recipes to the **Local Library** only. The **Cloud Library** accepts single atomic recipes only.
+
+## Publishing, Security Checks, and Quarantine
+
+1. Click **Submit** in the Recipe Designer header to upload your recipe to the Cloud Library.
+2. Submitting updates to an existing cloud listing updates that listing rather than creating a duplicate. If the original cloud listing no longer exists, rolv creates a new listing.
+3. Cloud submissions and non-admin content updates run through an automated **Security Risk Scanner**. Recipes flagged as high risk (for example, destructive shell commands or unsafe remote downloads) are set to **Quarantined** and removed from search results until reviewed.
+4. For cloud-sourced recipes, click **⋮ → Report this recipe** to flag harmful or broken recipes. Repeated reports also quarantine a recipe automatically.
+
+## Cloud Updates
+
+When a newer version of a cloud-linked recipe exists, rolv shows an **Update Available** badge:
+
+| Action | Behavior |
+|--------|----------|
+| **Keep My Version** | Keeps local files and updates the tracked version number. |
+| **Snooze 7 days** | Hides update prompts for 7 days. |
+| **Clean Overwrite** | Replaces local files with the latest cloud version (creates a restore point first; Academic accounts). |
+
+## Using Recipes from External Agents (MCP)
+
+After you connect an external coding agent in [Settings → Execution Tools → MCP Server](https://rolv.io/docs/settings.html#mcp-server-claude-code-cursor-and-other-agents), the agent receives eight tools and one specification resource (`rolv://spec/recipe-format`):
+
+| Tool | Purpose |
+|------|---------|
+| `search_recipes` | Search your local recipes (folders and rolv Desktop `vault.db`) and the Cloud Recipe Library (Academic or Pro). |
+| `pull_recipe` | Download a Cloud Recipe Library entry into your local `vault.db` while enforcing account tier and active slot limits. |
+| `inspect_recipe` | Read `recipe.md`, `input.json` defaults, expected outputs, node details (`decision`, `instructions`, `checkpoint`, `touch_last`), and workflow `edges` (`branch`, `loop`). |
+| `get_recipe_spec` | Return the canonical rolv Recipe Package specification (including decision nodes, bounded loops, and loop feedback) so agents author compliant recipes. |
+| `validate_recipe` | Check frontmatter, bounded loops (rejecting unbounded or nested cycles), retrieval-grade script descriptions, `checkpoint` schema, safety rules, personal-path hygiene, secrets, and `env/` dependencies. |
+| `patch_recipe_node` | Update one node script (and optional `description`) after compliance checks pass. Blocks `touch_last` nodes unless `force: true` is set, and keeps `recipe.md` unchanged. |
+| `save_recipe` | Push a validated local recipe folder into rolv Desktop's Local Library without overwriting protected cloud, validated, or team recipes. |
+| `run_recipe` | Materialize the recipe into `working_dir`, write `input.json` (or run `test_setup` when `use_test_data: true`), and run scripts, Research nodes, Decision branching, bounded loops, and iteration loop feedback. Streams logs and returns `output.json` plus `*_report.md` paths. Pauses at checkpoints (`paused: true`) and resumes with `approved_checkpoints` and `skip_node_ids`. Smoke tests (`use_test_data: true`) skip checkpoints. |
+
+After an external agent creates or patches a recipe, open the recipe in rolv Desktop to inspect visual diffs, run **Sync docs with pipeline**, or submit updates to the Cloud Library.
+
+## Recipe Sharing
+
+When AI improves a cloud-origin recipe locally, rolv can submit those changes upstream. Set this behavior in [Settings](https://rolv.io/docs/settings.html):
+
+- **Ask every time:** Ask before submitting changes.
+- **Never ask:** Skip sharing prompts.
+- **Auto broadcast:** Submit recipe improvements automatically.
+
+---
+
+**Next:** [Reviews →](https://rolv.io/docs/reviews.html)
+
+---
+
+Source: https://rolv.io/docs/reviews.html
+
+# Reviews
+
+Use **Reviews** to manage **Change Requests** submitted by users for cloud recipes you maintain.
+
+## Accessing Reviews
+
+Click **Reviews** in the sidebar. A numeric badge shows pending change requests.
+
+## Change Request Lifecycle
+
+```
+pending → ai_reviewed → approved → merged
+                      ↘ rejected
+                      ↘ stale
+                      ↘ conflict
+```
+
+| Status | Meaning |
+|--------|---------|
+| **Pending** | Newly submitted and waiting for review. |
+| **AI Reviewed** | Summarized and prioritized by AI triage. |
+| **Approved** | Approved by a maintainer or admin; ready to merge. |
+| **Rejected** | Declined by a reviewer. |
+| **Merged** | Applied to the cloud recipe. |
+| **Stale** | Target recipe changed after the request was submitted. |
+| **Conflict** | Proposed edits conflict with the current recipe version. |
+
+## Maintainer Permissions
+
+- **Admins:** Review, approve, reject, and merge change requests across all cloud recipes.
+- **Maintainers:** Authors of approved cloud recipes gain maintainer permission on their recipes to review and merge community change requests.
+
+## AI Triage and Auto-Merge
+
+When a user submits a change request, rolv runs automated AI triage to produce:
+
+- **Summary:** Plain-language overview of the proposed change.
+- **Priority:** `High`, `Medium`, or `Low` urgency based on bug severity, data correctness, or documentation impact.
+- **Duplicate Check:** Flags requests that repeat earlier change requests on the same recipe.
+- **Reasoning:** Short note explaining the assessment.
+
+*(Security risk scanning and automatic quarantine run on recipe submissions and updates, described in [Recipes](https://rolv.io/docs/recipes.html#publishing-security-checks-and-quarantine).)*
+
+## Reviewing a Change Request
+
+1. Click a change request to expand it.
+2. Read the AI assessment and inspect the diff view.
+3. Add an optional review comment.
+4. Select an action:
+
+| Action | Use When |
+|--------|----------|
+| **Approve** | The proposed changes are valid. |
+| **Reject** | The request should not be applied. |
+| **Merge** | Apply an approved request to the cloud recipe. |
+| **Auto-merge** | Let AI merge a stale change request against the newer recipe version. |
+
+## Contribution Types
+
+- **Troubleshooting only:** Updates `troubleshooting.md` with observed errors and fixes.
+- **Full recipe:** Updates workflow scripts, graph structure, environment files, or documentation.
+
+---
+
+**Next:** [Settings →](https://rolv.io/docs/settings.html)
+
+---
+
+Source: https://rolv.io/docs/settings.html
+
+# Settings
+
+Click **⚙️ Settings** at the bottom of the sidebar to open Preferences. The window contains four tabs: **Token Usage**, **Walkthroughs**, **Execution Tools**, and **API Hub**.
+
+## Token Usage
+
+View your account status, credit balance, and quota consumption:
+
+- **Account Tier:** Displays whether you are on a **Free** or **Academic (🎓)** account.
+- **Compute Credits:** Shows your remaining cloud credit balance.
+- **Daily Quota:** Displays token usage today against your daily limit (resets at midnight UTC).
+- **Monthly Quota:** Displays token usage this month against your monthly limit.
+- **Historical Total:** Shows all-time token consumption.
+
+### Credit Estimates
+
+With 10,000 credits, you can run approximately:
+
+- **Light Tasks:** ~25 million input tokens (over 1,500 dense PDF papers).
+- **Medium Tasks:** ~6.6 million tokens of complex coding or multi-step reasoning.
+
+For additional compute credits or lab licensing, contact [hello@rolv.io](mailto:hello@rolv.io).
+
+## Walkthroughs
+
+Manage built-in interactive product tours:
+
+- **Enable Guided Tours:** Turn onboarding hints on or off.
+- **Welcome & Chat Tour / Graph Builder Tour:** Replay either guided tour at any time.
+- **Reset All Tours:** Clear tour history so tours start again on your next visit.
+
+## Execution Tools
+
+Configure Python/R runtimes, Mamba, remote compute targets, sharing, and AI instructions.
+
+![Runtime Environment Setup](/docs/settings-environments.png)
+
+### Python Version
+
+Select the default Python version (`3.10`–`3.14`) for new compute sandboxes when a project does not set its own override. rolv creates a template kernel on first use. To pin a version for one project, use the **Runtime** menu in [Chat View](https://rolv.io/docs/chat-view.html#runtime-settings) or [Graph View](https://rolv.io/docs/graph-view.html#runtime-settings).
+
+### R Version
+
+Select the default R version (`4.2.3`–`4.6.1`, default `4.4.1`) managed via Mamba. After changing the R version, start a new session or remove old `~/.rolv/envs/_template_r*` caches so new environments use the selected version. To pin a version for one project, use the **Runtime** menu in [Chat View](https://rolv.io/docs/chat-view.html#runtime-settings) or [Graph View](https://rolv.io/docs/graph-view.html#runtime-settings).
+
+### Mamba Path
+
+By default, rolv installs and uses a pinned `micromamba` (`2.3.0`) binary in `~/.rolv/bin/`. This prevents version conflicts across operating systems.
+
+To use a different `mamba` or `micromamba` binary, enter its full path in **Mamba Path**. Leave this field empty to use the rolv-managed binary.
+
+### Remote Compute
+
+Add SSH targets to run compute nodes on remote servers. Your account includes a remote compute slot cap (**Free: 1**, **Academic: 3**).
+
+To add an SSH target:
+
+1. Click **Add Target** (disabled when your slot cap is full).
+2. Select **SSH** and enter **Name**, **Host**, **Port**, and **Username**.
+3. Choose **Key Pair** (provide private key path, such as `~/.ssh/id_rsa`) or **Password** (entered when connecting).
+4. Set the remote work directory and remote Python command.
+5. Click **Test** to verify the connection, then click **Save Changes**.
+
+Saved SSH targets appear in each compute node's **Execution Target** menu in Graph View.
+
+![Global AI Instructions & Recipe Sharing](/docs/settings-global-instructions.png)
+
+### Recipe Sharing
+
+Control whether rolv shares fixes when AI updates a cloud-origin recipe:
+
+- **Ask every time:** Show a sharing prompt after saving.
+- **Never ask:** Do not prompt to share recipe fixes.
+- **Auto broadcast:** Submit recipe fixes automatically.
+
+### rolv Improvement Reports
+
+When rolv observes repeated workflow failures, environment setup errors, or loop retries (at least 5 weighted points stored locally), it can prepare an anonymized diagnostic report to help evolve the agent for more efficient token usage and fewer failed tasks.
+
+Select how rolv handles these reports:
+
+- **Ask when threshold is reached** *(default)*: Shows a banner in Chat View (or a floating toast outside Chat View) so you can review, edit, add notes, or cancel before sending.
+- **Turn off (never ask):** Stops collecting prompt triggers.
+- **Auto-send in the background:** Submits redacted batch reports automatically without prompting.
+
+File paths, email addresses, and tokens are removed automatically. Private or local recipes never include recipe names, identifiers, or code diffs.
+
+### Usage Telemetry
+
+When you are signed in, rolv records your active app usage duration (total and monthly active hours) to measure product engagement. rolv counts time only while the window is focused and you are active.
+
+rolv does not send your project files, prompts, scripts, or analytical data with usage telemetry.
+
+To turn off usage telemetry:
+
+1. Open **Settings → Execution Tools**.
+2. Clear the **Usage Telemetry** checkbox.
+3. Click **Save Changes**.
+
+### Global AI Instructions
+
+Enter directives appended to every AI request (for example, `Always use Python instead of R` or `Set random seeds for reproducibility`).
+
+### MCP Server (Claude Code, Cursor, and Other Agents)
+
+Connect external MCP-compatible coding agents to rolv's local recipe engine. Supported clients include Antigravity, Claude Code, Cursor, Claude Desktop, Windsurf, VS Code, Codex CLI, and Gemini CLI.
+
+To connect an external agent:
+
+1. Sign in to rolv Desktop.
+2. Open **Settings → Execution Tools**.
+3. Under **MCP Server**, click **Install for Claude Code**, **Install for Cursor**, **Install for Claude Desktop**, or **Install for Antigravity**.
+4. For any other MCP client, click **Copy MCP Config JSON** and paste the block into your client's MCP configuration file.
+5. Restart your external coding agent.
+
+External agents run recipes locally using your computer's rolv environments and pay for their own LLM tokens. Local recipe tools are free on all tiers. Cloud Recipe Library search requires a rolv Academic or Pro account.
+
+See [Recipes — Using Recipes from External Agents (MCP)](https://rolv.io/docs/recipes.html#using-recipes-from-external-agents-mcp) for the full list of MCP tools.
+
+## API Hub
+
+Use **API Hub** to connect your own LLM or local embedding model.
+
+### Custom LLM Provider
+
+Configure any OpenAI-compatible API endpoint:
+
+- Built-in presets fill the base URL and model name for **OpenAI**, **Groq** (`https://api.groq.com/openai/v1`), **Ollama** (`http://localhost:11434/v1`, no API key needed), and **OpenRouter** (including `:free` models).
+- Set **Usage Mode** to **Never Use**, **Use as Fallback** (used after reaching rolv quotas), or **Always Use**.
+
+### Embedding Model
+
+Semantic search indexes your local recipes and node snippets:
+
+- **Cloud Default:** Uses Google `text-embedding-004` while signed in. If unavailable, local search falls back to text and keyword search.
+- **Custom Model:** Connect local Ollama (`embeddinggemma:300m` or `nomic-embed-text`), LM Studio, vLLM, or OpenAI endpoints so all indexing stays local.
+
+Click **Test Connection**, then click **Save Changes**. When you change embedding modes or models, rolv re-indexes your local recipe catalog automatically.
+
+---
+
+**Next:** [Troubleshooting →](https://rolv.io/docs/troubleshooting.html)
+
+---
+
+Source: https://rolv.io/docs/troubleshooting.html
+
+# Troubleshooting
+
+## Sign-In and Email
+
+### Verification or password-reset email does not arrive
+
+rolv sends verification and password-reset messages from **noreply@rolv.io**.
+
+1. Wait 1–2 minutes and check your spam or junk folder.
+2. On the verification screen, click **Resend verification email**, open the link, then click **I’ve verified**.
+3. On the sign-in screen, click **Forgot password?** and confirm the exact registered email address.
+
+Google sign-in does not require email verification.
+
+## Environment Setup
+
+### Mamba/Micromamba Not Found
+
+rolv downloads Micromamba automatically to `~/.rolv/bin/micromamba` (`%USERPROFILE%\.rolv\bin\micromamba.exe` on Windows) if no Mamba binary exists on your computer.
+
+This error appears only if the automatic download fails (for example, no internet access or a firewall blocks `micro.mamba.pm`) or if a custom **Mamba Path** points to a missing file.
+
+To fix this error:
+
+1. Open **Settings → Execution Tools**.
+2. Clear **Mamba Path** so rolv detects or downloads Micromamba automatically, or enter the full path to an existing `mamba` or `micromamba` executable (for example, `/opt/homebrew/bin/micromamba`).
+3. Click **Save Changes**.
+
+If the automatic download still fails, install Micromamba manually:
+
+- **macOS / Linux (Terminal):**
+  ```bash
+  "${SHELL}" <(curl -L micro.mamba.pm/install.sh)
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  Invoke-Expression ((Invoke-WebRequest -Uri https://micro.mamba.pm/install.ps1).Content)
+  ```
+
+### Python or R Environment Creation Fails
+
+- Verify internet access so Mamba can download packages on first run.
+- Select another Python or R version in **Settings → Execution Tools**.
+- After changing the **R Version**, start a **new** session or clear old `_template_r*` folders so Mamba builds a fresh template.
+
+### Cached Environment Spec Errors (`_template_`)
+
+If you see `libmamba Could not solve for environment specs` referencing `_template_`:
+
+1. Close active runs and remove cached templates in Terminal:
+   ```bash
+   rm -rf ~/.rolv/envs/_template_*
+   ```
+2. Re-run the node or workflow so rolv creates a clean environment.
+
+### Reset or Create a Fresh Environment
+
+rolv stores Python and R runtime files in three locations under your home folder:
+
+- **Template (`~/.rolv/envs/_template_*`):** A reusable base environment and its `.spec.txt` package list. rolv builds one template for each Python or R version and copies it to make new session environments quickly.
+- **Session environment (`~/.rolv/envs/<hash>_python` and `<hash>_r`):** An isolated Python or R environment for one working directory. rolv installs project-specific packages into this folder.
+- **Package cache (`~/.rolv/mamba`):** Downloaded Micromamba package archives. Micromamba reuses these files to install packages faster.
+
+**Note:** You can safely delete these folders. This action does not delete your working directory files, recipes, sessions, or settings (`executor-config.json`).
+
+#### Reset templates only
+
+Use this procedure if template creation fails or you want fresh base templates for new workspaces. This procedure does not change existing session environments.
+
+1. Stop all active runs in rolv.
+2. Delete the template folders and `.spec.txt` files:
+   - **macOS / Linux (Terminal):**
+     ```bash
+     rm -rf ~/.rolv/envs/_template_*
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     Remove-Item -Recurse -Force "$env:USERPROFILE\.rolv\envs\_template_*"
+     ```
+3. Run a script or workflow in rolv. rolv builds new templates automatically.
+
+#### Reset all environments
+
+Use this procedure if a session environment fails or you want a clean environment for every project.
+
+1. Stop all active runs in rolv.
+2. Delete the `envs` folder:
+   - **macOS / Linux (Terminal):**
+     ```bash
+     rm -rf ~/.rolv/envs
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     Remove-Item -Recurse -Force "$env:USERPROFILE\.rolv\envs"
+     ```
+3. Run your script or workflow again. rolv builds a new template and a new session environment automatically.
+
+#### Clear the package cache
+
+Use this procedure if Micromamba reports file-lock, extraction, or corrupted archive errors.
+
+1. Stop all active runs in rolv.
+2. Delete the `envs` folder and the `mamba` package cache:
+   - **macOS / Linux (Terminal):**
+     ```bash
+     rm -rf ~/.rolv/envs ~/.rolv/mamba
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     Remove-Item -Recurse -Force "$env:USERPROFILE\.rolv\envs", "$env:USERPROFILE\.rolv\mamba"
+     ```
+3. Run your script or workflow again. Micromamba downloads fresh packages and builds a clean environment.
+
+## Code Execution
+
+### Scripts Do Not Run
+
+- Ensure a working directory is selected (click the folder icon in the chat or graph header).
+- Check that **Auto-Run** is enabled in Chat View if you expect automatic execution.
+- Inspect the **Logs** tab in the Node Inspector for runtime errors.
+- Click **Stop** to cancel a running script.
+
+### Generate Data Fails or Leaves Inputs Empty
+
+Open the **Data Input** node and expand **Test data**:
+
+- **Editor is empty:** Choose **R**, **Python**, or **Bash**, then click **AI Synthetic** (signed in) or **Template** (offline).
+- **Generation failed:** Confirm the language selector matches the script language, fix errors shown in the alert, and click **Generate Data** again.
+- **Inputs stay empty:** Confirm the script finishes by writing `test_input.json` in the working directory with keys matching your Data Input fields.
+- **Run with Test Data reports missing script:** Click **AI Synthetic** or **Template** on the Data Input node first.
+
+### Old Recipe Data Input Appears as a Compute Node
+
+Re-open the source graph and click **Save as Recipe** again so Data Input and Data Output save as I/O nodes instead of compute nodes.
+
+### Use Recipe Started a Different Session
+
+Clicking **Use Recipe** on a card or **Run Recipe** in the library always creates a **new graph session**. Type the recipe name or `run it` inside an existing chat to replace that chat's graph instead.
+
+### Missing Python or R Packages
+
+- rolv maps common Python imports (for example, `cv2` to `opencv-python`, `sklearn` to `scikit-learn`) and tries `pip` if Conda cannot find a package.
+- Add missing packages to `python-requirements.txt` or `r-packages.txt` in the recipe's **Environment** tab so future runs install them automatically.
+
+### SSH Execution Fails
+
+1. Open **Settings → Execution Tools → Remote Compute**.
+2. Click **Test** to verify host, port, username, and key or password authentication.
+3. Confirm the remote work directory exists and your remote Python command works.
+
+If **Add Target** is disabled, you reached your account's remote compute slot cap (**Free: 1**, **Academic: 3**).
+
+## Search and Embeddings
+
+### Poor Semantic Search Results
+
+- Open **Settings → API Hub → Embedding Model** and click **Test Connection**.
+- Save changes and allow local recipe re-indexing to finish. Re-indexing large libraries takes a few minutes.
+
+## Cloud Sync and Updates
+
+### Recipe "No Longer on Cloud"
+
+If an author removes a cloud recipe, your local copy continues to work with a **No Longer on Cloud** badge, without future cloud updates.
+
+### Improvement Report Prompts
+
+- To hide prompts temporarily, click **Snooze 14d**.
+- To disable prompts permanently, click **Turn off** or set **rolv Improvement Reports** to **Turn off (never ask)** in **Settings → Execution Tools**.
+- If you dismiss the floating toast outside Chat View, the report prompt stays available in Chat View until sent, snoozed, or turned off.
+
+## Token Quotas
+
+When you reach your daily or monthly token limit:
+
+- Wait for the daily reset at midnight UTC, or
+- Configure a custom LLM (OpenAI, Groq, OpenRouter, or local Ollama) in **Settings → API Hub** and set **Usage Mode** to **Use as Fallback** or **Always Use**.
+
+## Research Nodes
+
+### Research Report Cuts Off Mid-Table
+
+Use **Structured output** with explicit column names so rolv writes `{label}_node_output.json` instead of a long prose essay.
+
+### Structured Output Summarized Only One Item
+
+Enable **Batch iteration across items (ForEach)** on the research node to process rows across a table in parallel (up to 100 items).
+
+### Research Failed with `fetch failed`
+
+Verify your internet connection, VPN or proxy settings, and confirm you are signed in to rolv.
+
+### Connected Node Cannot Read Upstream File
+
+Arrows enforce execution order only. Compute node A must write a named file in the working directory, and node B must open that exact filename.
+
+### Workflow Paused at a Checkpoint
+
+If a workflow stops with an amber **Checkpoint Paused** banner or a **Review** badge (`Awaiting Approval`):
+
+1. Inspect the node logs, output tables, or figures before you continue.
+2. In **Graph View**, click **Continue Workflow** in the banner. rolv skips finished upstream steps and runs downstream nodes.
+3. In **Chat View**, reply **`yes`** or **`continue`** to continue, or **`no`** to cancel. To make changes first, tell chat which parameter or node to edit.
+4. In **MCP (`run_recipe`)**, confirm with the user. Then call `run_recipe` again with `approved_checkpoints` and `skip_node_ids`.
+
+### Auto-Correct Stopped Without Editing Code
+
+Auto-Correct stops immediately and keeps your script unchanged when it detects a non-healable failure:
+
+- **Environment or infrastructure error** (for example, `Rscript: command not found`, SSH refusal, or Docker error): Fix the runtime or remote connection in **Settings → Execution Tools**, then run again.
+- **Incompatible input data** (for example, missing required measurement columns): Verify the file bound in **Data Input**, reformat it, or provide the correct file.
+- **Protected (`touch_last`) node:** Auto-Correct edits upstream nodes first and avoids changing protected core logic unless necessary.
+
+## Composite Recipes
+
+### Single-Node Run Inside a Sub-Recipe Fails with Missing Files
+
+Before the first composite run, rolv does not write bundled helper scripts or wired `input.json` files into `runs/<nodeId>/`.
+
+1. Click **Run Workflow** on the composite graph at least once so rolv populates `runs/<nodeId>/`.
+2. Step into the recipe node and run individual inner nodes to debug or test changes.
+
+### Cannot Add, Remove, or Reconnect Nodes Inside a Sub-Recipe
+
+You can edit existing inner nodes inside a composite session, but the inner graph structure stays locked.
+
+- To add data conversion or follow-up steps, return to **Composite Graph** and add compute or research nodes on the outer canvas.
+- To add, remove, or reconnect steps inside the recipe itself, open that recipe in its own standalone session and save it.
+
+### Submit to Cloud Library Is Disabled on a Composite Recipe
+
+The **Cloud Library** accepts single atomic recipes only.
+
+- Save composite workflows to your **Local Library**.
+- To publish improvements made to an inner recipe, click **Save as Single Recipe**. Then open that single recipe in Recipe Designer and click **Submit**.
+
+## App Updates
+
+When a new version downloads in the background, an update bar appears at the bottom of the window:
+
+- **macOS (unsigned builds):** Click **Show in Finder** to install manually, or click **Download from Releases**.
+- **Windows and Linux:** Click **Restart Now** to apply the update immediately, or click **Download manually**.
+
+---
+
+**← Back to:** [Welcome to rolv](https://rolv.io/docs/index.html)

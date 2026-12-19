@@ -460,6 +460,11 @@ def generate_index_html(posts):
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://rolv.io/blog/index.html">
     <meta property="og:url" content="https://rolv.io/blog/index.html">
+    <meta property="og:image" content="https://rolv.io/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="rolv Blog - AI-assisted data analysis for science">
+    <meta name="twitter:description" content="Articles, guides, and workflows for reproducible AI-assisted biomedical data science.">
+    <meta name="twitter:image" content="https://rolv.io/og-image.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -524,8 +529,10 @@ def generate_index_html(posts):
 def generate_post_html(post):
     """Generate individual article website/blog/{slug}.html."""
     slug = post.get("slug", "")
-    title = html.escape(post.get("title", "Untitled"))
-    subtitle = html.escape(post.get("subtitle") or post.get("description") or "")
+    raw_title = post.get("title", "Untitled")
+    raw_subtitle = post.get("subtitle") or post.get("description") or ""
+    title = html.escape(raw_title)
+    subtitle = html.escape(raw_subtitle)
     date_formatted = format_date(post.get("post_date", ""), long_format=True)
     canonical_url = post.get("canonical_url") or f"https://biodatahacks.substack.com/p/{slug}"
     cover_image = post.get("cover_image")
@@ -562,6 +569,34 @@ def generate_post_html(post):
     if subtitle:
         subtitle_html = f'''            <p class="post-subtitle">{subtitle}</p>'''
 
+    post_url = f"https://rolv.io/blog/{slug}.html"
+    ld_json = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": raw_title,
+        "description": raw_subtitle,
+        "url": post_url,
+        "mainEntityOfPage": canonical_url,
+        "author": {
+            "@type": "Person",
+            "name": author_name,
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "rolv",
+            "url": "https://rolv.io/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://rolv.io/icon.png",
+            },
+        },
+    }
+    if post.get("post_date"):
+        ld_json["datePublished"] = post.get("post_date")
+    if cover_image:
+        ld_json["image"] = cover_image
+    ld_json_script = json.dumps(ld_json, ensure_ascii=False).replace("</", "<\\/")
+
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -575,12 +610,13 @@ def generate_post_html(post):
     <meta property="og:type" content="article">
     <meta property="og:title" content="{title}">
     <meta property="og:description" content="{subtitle}">
-    <meta property="og:url" content="https://rolv.io/blog/{slug}.html">
+    <meta property="og:url" content="{post_url}">
     {f'<meta property="og:image" content="{html.escape(cover_image)}">' if cover_image else ''}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{subtitle}">
     {f'<meta name="twitter:image" content="{html.escape(cover_image)}">' if cover_image else ''}
+    <script type="application/ld+json">{ld_json_script}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

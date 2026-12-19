@@ -1,0 +1,35 @@
+# rolv
+
+> rolv is a desktop workspace and MCP-enabled platform for reproducible scientific data analysis built on visual DAG graphs, versioned recipes, and transparent local or HPC compute.
+
+## Core Capabilities
+
+- **Chat View:** Run conversational scientific analyses with file attachments, Python/R code execution, and explicit user approval before running generated code.
+- **Graph View:** Build, inspect, and execute directed acyclic graph (DAG) pipelines combining compute, AI research, and data input/output nodes.
+- **Versioned Recipes:** Reusable workflow templates with pinned code, environment manifests, and documentation that evolve cleanly without drifting.
+- **Local & HPC Execution:** Run workflows locally or dispatch jobs remotely over SSH/SLURM without giving up control over code or data.
+- **MCP Integration:** Expose validated recipes and workflow specifications to AI coding agents over the Model Context Protocol (MCP).
+
+## For Teams & Enterprise
+
+- [rolv for Teams & Enterprise](https://rolv.io/teams.html): Share validated analysis workflows across your team or organization using private GitHub/GitLab recipe repositories and your own servers or HPC clusters.
+
+## Documentation
+
+- [Documentation Overview](https://rolv.io/docs/index.html): Introduction, core terms, and navigation for rolv.
+- [Getting Started](https://rolv.io/docs/getting-started.html): Sign in, choose a working folder, and start your first session.
+- [Chat View](https://rolv.io/docs/chat-view.html): Run analyses in chat, attach files, and approve code execution.
+- [Graph View](https://rolv.io/docs/graph-view.html): Build and execute visual DAG pipelines with compute, research, and data nodes.
+- [Recipes & Workflows](https://rolv.io/docs/recipes.html): Browse, run, edit, import, and publish reusable workflow templates.
+- [Community Reviews](https://rolv.io/docs/reviews.html): Review community contributions and improvements to recipes.
+- [Settings & Compute](https://rolv.io/docs/settings.html): Configure token usage, SSH/SLURM remote compute, execution tools, and custom API providers.
+- [Troubleshooting & Diagnostics](https://rolv.io/docs/troubleshooting.html): Resolve common sign-in, environment, execution, and search issues.
+- [Complete Documentation (Markdown)](https://rolv.io/llms-full.txt): Full concatenated markdown reference for all rolv documentation pages in a single file.
+
+## Blog & Resources
+
+- [rolv Blog](https://rolv.io/blog/index.html): Articles, guides, and recipes for reproducible AI-assisted scientific data analysis.
+- [Contact](https://rolv.io/contact.html): Product questions, enterprise inquiries, technical support, and feedback (`hello@rolv.io`).
+- [GitHub Organization](https://github.com/rolv-io): Public repositories and issue trackers.
+- [Latest Desktop Releases](https://github.com/rolv-io/rolv-releases/releases/latest): Installers for macOS, Windows, and Linux.
+- [Sitemap](https://rolv.io/sitemap.xml): XML sitemap of indexed rolv.io pages.

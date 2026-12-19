@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -235,9 +236,39 @@ class TestSeoAndSitemap(unittest.TestCase):
         index_html = sync_substack.generate_index_html([])
         self.assertIn('<link rel="canonical" href="https://rolv.io/blog/index.html">', index_html)
         self.assertIn('<meta property="og:url" content="https://rolv.io/blog/index.html">', index_html)
+        self.assertIn('<meta property="og:image" content="https://rolv.io/og-image.png">', index_html)
 
         redirect_html = sync_substack.generate_blog_redirect()
         self.assertIn('<link rel="canonical" href="https://rolv.io/blog/index.html">', redirect_html)
+
+    def test_blog_post_json_ld_valid_and_escapes_script_close(self):
+        post = {
+            "slug": "json-ld-test",
+            "title": 'Test </script><script>alert(1)</script> & "Quotes"',
+            "subtitle": "A short summary for structured data.",
+            "canonical_url": "https://biodatahacks.substack.com/p/json-ld-test",
+            "post_date": "2026-12-01T10:00:00.000Z",
+            "cover_image": "https://cdn.example.com/cover.png",
+            "publishedBylines": [{"name": "Jane Doe"}],
+            "body_html": "<p>Hello world</p>",
+        }
+        rendered = sync_substack.generate_post_html(post)
+        match = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            rendered,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match)
+        raw_json = match.group(1)
+        self.assertNotIn("</script>", raw_json)
+        data = json.loads(raw_json)
+        self.assertEqual(data["@type"], "BlogPosting")
+        self.assertEqual(data["headline"], post["title"])
+        self.assertEqual(data["author"], {"@type": "Person", "name": "Jane Doe"})
+        self.assertEqual(data["publisher"]["name"], "rolv")
+        self.assertEqual(data["datePublished"], post["post_date"])
+        self.assertEqual(data["mainEntityOfPage"], post["canonical_url"])
+        self.assertEqual(data["image"], post["cover_image"])
 
     def test_build_sitemap_filters_external_canonicals_and_redirects(self):
         with tempfile.TemporaryDirectory() as tmpdir:
