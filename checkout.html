@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>rolv Checkout</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-color: #0B111E;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background-color: #0E1017;
+      border: 1px solid #1E2230;
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #F8FAFC;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+    p {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #94A3B8;
+    }
+    .actions {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.1rem;
+      border-radius: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #263044;
+      background-color: #131B2E;
+      color: #F8FAFC;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background-color: #18223A; border-color: #3B82F6; }
+    .btn-primary {
+      background-color: #3B82F6;
+      border-color: #3B82F6;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: #2563EB; border-color: #2563EB; }
+    .ok { color: #34D399; }
+    .err { color: #F87171; }
+  </style>
+</head>
+
+<body>
+  <main class="card" id="status-card">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" height="24" preserveAspectRatio="xMidYMid meet">
+        <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+          <path d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z" fill="#f8fafc" fill-rule="nonzero"/>
+        </g>
+      </svg>
+      <span>rolv</span>
+    </div>
+    <h1 id="title">Opening checkout&hellip;</h1>
+    <p id="message">Loading Paddle Checkout securely in your browser.</p>
+    <div class="actions" id="actions"></div>
+  </main>
+
+  <script>
+    (function () {
+      // Public client-side tokens (safe to embed in frontend code).
+      // Set LIVE_TOKEN once Paddle live approval is complete.
+      var SANDBOX_TOKEN = "test_0cee24dbd5b1253f2de446abbc7";
+      var LIVE_TOKEN = "";
+
+      var titleEl = document.getElementById("title");
+      var msgEl = document.getElementById("message");
+      var actionsEl = document.getElementById("actions");
+      var completed = false;
+
+      function setState(heading, text, headingClass, buttons) {
+        titleEl.textContent = heading;
+        titleEl.className = headingClass || "";
+        msgEl.textContent = text;
+        actionsEl.innerHTML = "";
+        (buttons || []).forEach(function (b) {
+          var el;
+          if (b.href) {
+            el = document.createElement("a");
+            el.href = b.href;
+          } else {
+            el = document.createElement("button");
+            el.type = "button";
+            el.onclick = b.onClick;
+          }
+          el.className = b.primary ? "btn btn-primary" : "btn";
+          el.textContent = b.label;
+          actionsEl.appendChild(el);
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var ptxn = params.get("_ptxn");
+
+      if (!ptxn) {
+        setState(
+          "Start checkout in rolv Desktop",
+          "To upgrade your plan or purchase credit top-ups, open rolv Desktop and go to Settings → Token Usage.",
+          "",
+          [{ label: "View Plans", href: "plans.html", primary: true }]
+        );
+        return;
+      }
+
+      var useSandbox = params.get("env") === "sandbox" || !LIVE_TOKEN;
+      var token = useSandbox ? SANDBOX_TOKEN : LIVE_TOKEN;
+
+      if (!token || typeof window.Paddle === "undefined") {
+        setState(
+          "Unable to load checkout",
+          "Please refresh the page or contact hello@rolv.io for assistance.",
+          "err",
+          [
+            { label: "Retry", onClick: function () { window.location.reload(); }, primary: true },
+            { label: "Contact Support", href: "mailto:hello@rolv.io" }
+          ]
+        );
+        return;
+      }
+
+      if (useSandbox) {
+        window.Paddle.Environment.set("sandbox");
+      }
+
+      window.Paddle.Initialize({
+        token: token,
+        checkout: {
+          settings: {
+            theme: "dark",
+            variant: "one-page",
+            allowLogout: false
+          }
+        },
+        eventCallback: function (event) {
+          if (!event) return;
+          if (event.name === "checkout.completed") {
+            completed = true;
+            setState(
+              "Payment complete",
+              "You can close this tab and return to rolv Desktop. Your plan and credits update automatically.",
+              "ok",
+              [{ label: "Back to Plans", href: "plans.html" }]
+            );
+          } else if (event.name === "checkout.closed" && !completed) {
+            setState(
+              "Checkout closed",
+              "No charge was made. You can reopen checkout or return to rolv Desktop.",
+              "",
+              [
+                { label: "Reopen checkout", onClick: function () { window.location.reload(); }, primary: true },
+                { label: "Back to Plans", href: "plans.html" }
+              ]
+            );
+          } else if (event.name === "checkout.error" || event.name === "checkout.payment.error") {
+            setState(
+              "Something went wrong",
+              "We couldn't complete checkout. Please try again or email hello@rolv.io.",
+              "err",
+              [
+                { label: "Try again", onClick: function () { window.location.reload(); }, primary: true },
+                { label: "Email hello@rolv.io", href: "mailto:hello@rolv.io" }
+              ]
+            );
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
