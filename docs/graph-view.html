@@ -343,7 +343,6 @@
 <p><img src="graph-actions-settings.png" alt="Graph Statistics &amp; Directives Settings"></p>
 <ul>
 <li><strong>Graph Statistics:</strong> Total nodes and connection count.</li>
-<li><strong>Strict Fact-Checking:</strong> Adds a second LLM verification pass during code generation.</li>
 <li><strong>Auto-Correct Failures:</strong> Enables or disables automatic retry fixes for failing nodes.</li>
 <li><strong>Session AI Directives:</strong> Session-level instructions appended after your global instructions.</li>
 </ul>
@@ -351,7 +350,7 @@
 <p><img src="graph-workflow-actions.png" alt="Workflow Actions &amp; Save as Recipe"></p>
 <p>At the bottom of <strong>Graph Actions</strong>, export or package your graph:</p>
 <ul>
-<li><strong>Build Report:</strong> Combine node outputs into a structured Markdown report.</li>
+<li><strong>Build Report:</strong> Synthesize <code>output.json</code> artifacts (or chat history), logs, and figures into an editable Markdown report with optional strict fact-checking and MD/PDF/DOCX export.</li>
 <li><strong>Create Code Repo:</strong> Export compute scripts into a standalone code folder.</li>
 <li><strong>Write <code>rolv_manifest.json</code>:</strong> Save lineage, node contracts, and parameters to the working directory.</li>
 <li><strong>Dump Recipe Snapshot:</strong> Export a full reproducible bundle snapshot.</li>

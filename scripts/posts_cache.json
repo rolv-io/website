@@ -3,6 +3,214 @@
     {
       "audience": "everyone",
       "audience_before_archived": null,
+      "canonical_url": "https://biodatahacks.substack.com/p/practical-guide-for-reviewing-third",
+      "default_comment_sort": null,
+      "editor_v2": false,
+      "exempt_from_archive_paywall": false,
+      "free_unlock_required": false,
+      "id": 229871510,
+      "podcast_art_url": null,
+      "podcast_duration": null,
+      "podcast_preview_upload_id": null,
+      "podcast_upload_id": null,
+      "podcast_url": null,
+      "post_date": "2026-12-20T21:56:48.939Z",
+      "updated_at": "2026-12-20T21:56:48.630Z",
+      "publication_id": 10168527,
+      "search_engine_description": null,
+      "search_engine_title": null,
+      "section_id": 490538,
+      "should_send_free_preview": false,
+      "show_guest_bios": true,
+      "slug": "practical-guide-for-reviewing-third",
+      "social_title": null,
+      "subtitle": "",
+      "teaser_post_eligible": true,
+      "title": "Practical guide for reviewing third-party (AI or human) scientific analysis: For biology, medicine, and data science ",
+      "type": "newsletter",
+      "video_upload_id": null,
+      "write_comment_permissions": "everyone",
+      "meter_type": "none",
+      "live_stream_id": null,
+      "is_published": true,
+      "restacks": 0,
+      "reactions": {
+        "\u2764": 0
+      },
+      "top_exclusions": [],
+      "pins": [],
+      "section_pins": [],
+      "has_shareable_clips": false,
+      "previous_post_slug": "why-we-must-develop-and-practice",
+      "next_post_slug": null,
+      "cover_image": "https://substackcdn.com/image/fetch/$s_!4WH4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png",
+      "cover_image_is_square": false,
+      "cover_image_is_explicit": false,
+      "videoUpload": null,
+      "podcastFields": {
+        "post_id": 229871510,
+        "podcast_episode_number": null,
+        "podcast_season_number": null,
+        "podcast_episode_type": null,
+        "should_syndicate_to_other_feed": null,
+        "syndicate_to_section_id": null,
+        "hide_from_feed": false,
+        "free_podcast_url": null,
+        "free_podcast_duration": null,
+        "preview_contains_ad": false,
+        "was_imported_self_serve_sync": false,
+        "draft_free_podcast_url": null,
+        "draft_free_podcast_duration": null
+      },
+      "podcastUpload": null,
+      "podcastPreviewUpload": null,
+      "voiceover_upload_id": null,
+      "voiceoverUpload": null,
+      "has_voiceover": false,
+      "description": "In multi-disciplinary scientific domains, major decisions are increasingly relying on complex analyses from outside specialists or now ubiquitous AI agents.",
+      "body_html": "<div class=\"captioned-image-container\"><figure><a class=\"image-link image2 is-viewable-img\" target=\"_blank\" href=\"https://substackcdn.com/image/fetch/$s_!4WH4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png\" data-component-name=\"Image2ToDOM\"><div class=\"image2-inset\"><picture><source type=\"image/webp\" srcset=\"https://substackcdn.com/image/fetch/$s_!4WH4!,w_424,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 424w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_848,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 848w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_1272,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 1272w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_1456,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 1456w\" sizes=\"100vw\"><img src=\"https://substackcdn.com/image/fetch/$s_!4WH4!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png\" width=\"1344\" height=\"452\" data-attrs=\"{&quot;src&quot;:&quot;https://substack-post-media.s3.amazonaws.com/public/images/e7389347-9bd1-472a-abd4-80212bb37623_1344x452.png&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&quot;imageSize&quot;:null,&quot;height&quot;:452,&quot;width&quot;:1344,&quot;resizeWidth&quot;:null,&quot;bytes&quot;:817950,&quot;alt&quot;:null,&quot;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quot;:null,&quot;belowTheFold&quot;:false,&quot;topImage&quot;:true,&quot;internalRedirect&quot;:&quot;https://biodatahacks.substack.com/i/229871510?img=https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feefd9030-0ee1-4d45-a785-36c88f7665c6_1344x756.png&quot;,&quot;isProcessing&quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}\" class=\"sizing-normal\" alt=\"\" srcset=\"https://substackcdn.com/image/fetch/$s_!4WH4!,w_424,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 424w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_848,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 848w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_1272,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 1272w, https://substackcdn.com/image/fetch/$s_!4WH4!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe7389347-9bd1-472a-abd4-80212bb37623_1344x452.png 1456w\" sizes=\"100vw\" fetchpriority=\"high\"></picture><div class=\"image-link-expand\"><div class=\"pencraft pc-display-flex pc-gap-8 pc-reset\"><button class=\"pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw\" tabindex=\"0\" type=\"button\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke-width=\"1.5\" stroke=\"var(--color-fg-primary)\" stroke-linecap=\"round\" stroke-linejoin=\"round\" xmlns=\"http://www.w3.org/2000/svg\" class=\"icon-noB79L\"><g><path d=\"M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882\"></path></g></svg></button><button class=\"pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw\" tabindex=\"0\" type=\"button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-maximize2 lucide-maximize-2 icon-noB79L\"><polyline points=\"15 3 21 3 21 9\"></polyline><polyline points=\"9 21 3 21 3 15\"></polyline><line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\"></line><line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\"></line></svg></button></div></div></div></a></figure></div><p>In multi-disciplinary scientific domains, major decisions are increasingly relying on complex analyses from outside specialists or now ubiquitous AI agents. And often, the decision-maker lacks the technical background to reproduce the work. These days, AI can generate fluent reports and polished charts in seconds. However, persuasive presentation can easily mask hidden assumptions, or confounded data that travel downstream and taint conclusions.<br><br>We have created this guide to provide scientists and users of agentic systems (such as rolv.io) a way to assess the output they receive. The guide gives reviewers a clear, five-step framework to evaluate any data analysis carried out by a 3rd party (AI or human).   The guideline helps reviewers distinguish what the data directly show from confident-sounding interpretation. This way even you don\u2019t have the deep domain knowledge on data science, you will have a framework to deploy when deciding a result is solid enough to act on or when to push back or when to seek help from human experts.</p><h3><br>5 step framework</h3><p>Here is a short summary of the framework.</p><p><strong>Step 1 | Define the question and your expectation: </strong>Start the review with a clear and specific question. Write down the result that you expect before you look at the report. </p><p><strong>Step 2 | Understand the data and their journey: </strong>Find the exact source of all internal and external data in the analysis. Trace each step that changes, filters, or combines the raw data. Check if any data exclusion or technical difference can change the final result.</p><p><strong>Step 3 | Challenge the analytical method: </strong>Ask why the analyst selected this specific method for the analysis. Identify the main assumptions and parameters that control the calculation. Make sure the analyst selected these settings before they saw the results.</p><p><strong>Step 4 | Test the result and its interpretation: </strong>Check if the main conclusion stays the same when you use other valid settings/parameters/choices. Confirm that the scientific explanation makes sense and fits other evidence. Separate what the data directly show from what the analyst infers.</p><p><strong>Step 5 | Decide what to do: </strong>Choose one of the four actions: 1) accept, 2)accept provisionally, 3) ask for new analysis or clarification, or 4) ask an independent expert. Do not rely on a conclusion if there is high uncertainty and risk.<br><br>Here is the full guideline with a checklist and a run through of a realistic data analyses: </p><div class=\"file-embed-wrapper\" data-component-name=\"FileToDOM\"><div class=\"file-embed-container-reader\"><div class=\"file-embed-container-top\"><image class=\"file-embed-thumbnail-default\" src=\"https://substackcdn.com/image/fetch/$s_!0Cy0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Fimg%2Fattachment_icon.svg\"></image><div class=\"file-embed-details\"><div class=\"file-embed-details-h1\">Practical Guide For Reviewing Third Party Scientific Analysis</div><div class=\"file-embed-details-h2\">1000KB \u2219 PDF file</div></div><a class=\"file-embed-button wide\" href=\"https://biodatahacks.substack.com/api/v1/file/464c3a4c-5f6b-4a6a-8f61-98909c175243.pdf\"><span class=\"file-embed-button-text\">Download</span></a></div><a class=\"file-embed-button narrow\" href=\"https://biodatahacks.substack.com/api/v1/file/464c3a4c-5f6b-4a6a-8f61-98909c175243.pdf\"><span class=\"file-embed-button-text\">Download</span></a></div></div>",
+      "has_dynamic_content": false,
+      "truncated_body_text": "In multi-disciplinary scientific domains, major decisions are increasingly relying on complex analyses from outside specialists or now ubiquitous AI agents. And often, the decision-maker lacks the technical background to reproduce the work. These days, AI can generate fluent reports and polished charts in seconds. However, persuasive presentation can ea\u2026",
+      "wordcount": 398,
+      "post_preview_limit": null,
+      "language": "en",
+      "postTags": [
+        {
+          "id": "1c4519c4-eca1-48f9-b08e-ce3a550b72d6",
+          "publication_id": 10168527,
+          "name": "AI",
+          "slug": "ai",
+          "hidden": false
+        },
+        {
+          "id": "c5c39101-4835-47c6-8eee-d2caaf8e3216",
+          "publication_id": 10168527,
+          "name": "rolv",
+          "slug": "rolv",
+          "hidden": false
+        }
+      ],
+      "postCountryBlocks": [],
+      "disable_drop_cap": false,
+      "cover_image_crop": null,
+      "headlineTest": null,
+      "coverImagePalette": {
+        "Vibrant": {
+          "rgb": [
+            54.64285714285703,
+            200.35714285714297,
+            54.64285714285703
+          ],
+          "population": 0
+        },
+        "DarkVibrant": {
+          "rgb": [
+            28.414285714285658,
+            104.18571428571434,
+            28.414285714285658
+          ],
+          "population": 0
+        },
+        "LightVibrant": {
+          "rgb": [
+            244,
+            252,
+            244
+          ],
+          "population": 5
+        },
+        "Muted": {
+          "rgb": [
+            111,
+            123,
+            135
+          ],
+          "population": 105
+        },
+        "DarkMuted": {
+          "rgb": [
+            61,
+            78,
+            95
+          ],
+          "population": 9
+        },
+        "LightMuted": {
+          "rgb": [
+            178,
+            204,
+            188
+          ],
+          "population": 4
+        }
+      },
+      "publishedBylines": [
+        {
+          "id": 250611392,
+          "name": "Altuna Akalin",
+          "handle": "al2na",
+          "photo_url": "https://substack-post-media.s3.amazonaws.com/public/images/fecb6223-7917-4173-928d-cc17a9491984_914x914.png",
+          "bio": "Staring at data and slowly losing eyesight... Otherwise, trying to understand biology and medicine through code, statistics, and machine learning. Notes on science, data, AI, and whatever survives contact with reality.",
+          "profile_set_up_at": "2024-07-03T20:41:56.488Z",
+          "reader_installed_at": "2024-08-06T16:07:26.572Z",
+          "publicationUsers": [
+            {
+              "id": 10438901,
+              "user_id": 250611392,
+              "publication_id": 10168527,
+              "role": "admin",
+              "public": true,
+              "is_primary": false,
+              "publication": {
+                "id": 10168527,
+                "name": ">_ Hacks & Recipes",
+                "subdomain": "biodatahacks",
+                "custom_domain": null,
+                "custom_domain_optional": false,
+                "hero_text": "Hacks, recipes, and AI workflows powering biomedical data science and precision medicine ",
+                "logo_url": "https://substack-post-media.s3.amazonaws.com/public/images/4f970eb4-e91a-4835-b915-89f94231caec_268x268.png",
+                "author_id": 250611392,
+                "primary_user_id": null,
+                "theme_var_background_pop": "#FF6719",
+                "created_at": "2026-07-23T18:27:05.395Z",
+                "email_from_name": null,
+                "copyright": "al2na",
+                "founding_plan_name": null,
+                "community_enabled": true,
+                "invite_only": false,
+                "payments_state": "disabled",
+                "language": "en",
+                "explicit": false,
+                "homepage_type": "newspaper",
+                "is_personal_mode": false,
+                "logo_url_wide": null
+              }
+            }
+          ],
+          "is_guest": false,
+          "bestseller_tier": null,
+          "status": {
+            "bestsellerTier": null,
+            "subscriberTier": null,
+            "leaderboard": null,
+            "vip": false,
+            "badge": null,
+            "subscriber": null
+          }
+        }
+      ],
+      "reaction": null,
+      "reaction_count": 0,
+      "comment_count": 0,
+      "child_comment_count": 0,
+      "tts_on_demand": false,
+      "is_geoblocked": false,
+      "is_editor_preview": false,
+      "hasCashtag": false
+    },
+    {
+      "audience": "everyone",
+      "audience_before_archived": null,
       "canonical_url": "https://biodatahacks.substack.com/p/every-approved-drug-vs-every-protein",
       "default_comment_sort": null,
       "editor_v2": false,
@@ -257,7 +465,7 @@
       "section_pins": [],
       "has_shareable_clips": false,
       "previous_post_slug": null,
-      "next_post_slug": null,
+      "next_post_slug": "practical-guide-for-reviewing-third",
       "cover_image": "https://substackcdn.com/image/fetch/$s_!gFCh!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4140d44d-3ab2-4a0b-85e6-7bee06c692f8_1224x556.png",
       "cover_image_is_square": false,
       "cover_image_is_explicit": false,

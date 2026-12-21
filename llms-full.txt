@@ -583,7 +583,6 @@ Click the **Sliders icon** in the graph header to open **Graph Actions**:
 ![Graph Statistics & Directives Settings](/docs/graph-actions-settings.png)
 
 - **Graph Statistics:** Total nodes and connection count.
-- **Strict Fact-Checking:** Adds a second LLM verification pass during code generation.
 - **Auto-Correct Failures:** Enables or disables automatic retry fixes for failing nodes.
 - **Session AI Directives:** Session-level instructions appended after your global instructions.
 
@@ -593,7 +592,7 @@ Click the **Sliders icon** in the graph header to open **Graph Actions**:
 
 At the bottom of **Graph Actions**, export or package your graph:
 
-- **Build Report:** Combine node outputs into a structured Markdown report.
+- **Build Report:** Synthesize `output.json` artifacts (or chat history), logs, and figures into an editable Markdown report with optional strict fact-checking and MD/PDF/DOCX export.
 - **Create Code Repo:** Export compute scripts into a standalone code folder.
 - **Write `rolv_manifest.json`:** Save lineage, node contracts, and parameters to the working directory.
 - **Dump Recipe Snapshot:** Export a full reproducible bundle snapshot.
@@ -626,7 +625,7 @@ Unlike prompt-only agent skills—where an LLM re-interprets instructions and re
 
 Use two stages to build reliable recipes in rolv:
 
-1. **Build and test in Graph View:** Create a DAG pipeline, set inputs and outputs, and verify execution locally or over SSH. Enable **Auto-Correct Failures** and **Strict Fact-Checking** in Graph Actions while testing.
+1. **Build and test in Graph View:** Create a DAG pipeline, set inputs and outputs, and verify execution locally or over SSH. Enable **Auto-Correct Failures** in Graph Actions while testing.
 2. **Export as a Recipe:** Open **Graph Actions** (sliders icon) and click **Save as Recipe**. rolv packages your graph structure, scripts, environment specs, and non-path input parameters into a bundle.
 
 ![Workflow Actions & Save as Recipe](/docs/graph-workflow-actions.png)
