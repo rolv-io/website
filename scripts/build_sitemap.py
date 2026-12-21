@@ -56,9 +56,11 @@ def collect_sitemap_entries(website_dir=WEBSITE_DIR):
 
     core_pages = [
         ("index.html", f"{SITE_ORIGIN}/", "1.0"),
+        ("plans.html", f"{SITE_ORIGIN}/plans.html", "0.9"),
         ("teams.html", f"{SITE_ORIGIN}/teams.html", "0.9"),
         (os.path.join("docs", "index.html"), f"{SITE_ORIGIN}/docs/index.html", "0.9"),
         (os.path.join("blog", "index.html"), f"{SITE_ORIGIN}/blog/index.html", "0.8"),
+        ("about.html", f"{SITE_ORIGIN}/about.html", "0.7"),
         ("contact.html", f"{SITE_ORIGIN}/contact.html", "0.6"),
     ]
     for rel_path, url, priority in core_pages:

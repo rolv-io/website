@@ -10,8 +10,9 @@
 - **Local & HPC Execution:** Run workflows locally or dispatch jobs remotely over SSH/SLURM without giving up control over code or data.
 - **MCP Integration:** Expose validated recipes and workflow specifications to AI coding agents over the Model Context Protocol (MCP).
 
-## For Teams & Enterprise
+## Plans & For Teams
 
+- [Plans & Subscriptions](https://rolv.io/plans.html): Compare Free (local & BYOK forever), Academic ($0 with verified email), Pro ($9.99/mo), Pro+ ($19.99/mo), and one-time Credit Top-Ups ($10, $20, $50).
 - [rolv for Teams & Enterprise](https://rolv.io/teams.html): Share validated analysis workflows across your team or organization using private GitHub/GitLab recipe repositories and your own servers or HPC clusters.
 
 ## Documentation
@@ -29,6 +30,7 @@
 ## Blog & Resources
 
 - [rolv Blog](https://rolv.io/blog/index.html): Articles, guides, and recipes for reproducible AI-assisted scientific data analysis.
+- [About rolv](https://rolv.io/about.html): Our guiding principles—transparent, local-first, evolving recipes built for research.
 - [Contact](https://rolv.io/contact.html): Product questions, enterprise inquiries, technical support, and feedback (`hello@rolv.io`).
 - [GitHub Organization](https://github.com/rolv-io): Public repositories and issue trackers.
 - [Latest Desktop Releases](https://github.com/rolv-io/rolv-releases/releases/latest): Installers for macOS, Windows, and Linux.

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rolv Plans — Free, Academic, Pro &amp; Pro+</title>
+  <meta name="description" content="rolv is free to run locally with your own API key or offline Ollama. Optional plans add managed Sovereign AI credits and unlimited cloud workflows.">
+  <link rel="canonical" href="https://rolv.io/plans.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rolv">
+  <meta property="og:title" content="rolv Plans — Free, Academic, Pro &amp; Pro+">
+  <meta property="og:description" content="rolv is free to run locally with your own API key or offline Ollama. Optional plans add managed Sovereign AI credits and unlimited cloud workflows.">
+  <meta property="og:url" content="https://rolv.io/plans.html">
+  <meta property="og:image" content="https://rolv.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="rolv Plans — Free, Academic, Pro &amp; Pro+">
+  <meta name="twitter:description" content="rolv is free to run locally with your own API key or offline Ollama. Optional plans add managed Sovereign AI credits and unlimited cloud workflows.">
+  <meta name="twitter:image" content="https://rolv.io/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://rolv.io/#organization",
+        "name": "rolv",
+        "legalName": "rolv technologies LLC",
+        "url": "https://rolv.io/",
+        "logo": "https://rolv.io/icon.png",
+        "email": "hello@rolv.io",
+        "sameAs": [
+          "https://github.com/rolv-io",
+          "https://biodatahacks.substack.com/t/rolv"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "rolv",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Windows, Linux",
+        "url": "https://rolv.io/plans.html",
+        "image": "https://rolv.io/og-image.png",
+        "description": "rolv is an agentic scientific data analysis workspace built on reproducible recipes, inspectable graphs, and transparent execution — without the black box.",
+        "publisher": {
+          "@id": "https://rolv.io/#organization"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Desktop app, local Python/R/Bash execution, BYOK & offline Ollama, local MCP server, 1 SSH target, and a 7-day trial with 10,000 credits."
+          },
+          {
+            "@type": "Offer",
+            "name": "Academic",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Free for verified university and research institute emails. Includes 10,000 starter Sovereign AI credits (3 months), 5 Cloud Recipe slots, 200 daily Cloud RAG searches, and 3 SSH targets."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription with 10,000 monthly Sovereign AI credits (10M token cap), unlimited Cloud Recipe slots and RAG searches, unlimited SSH targets, Cloud semantic embeddings, Smart Merge, and access to one-time Credit Top-Ups.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "9.99",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro+",
+            "price": "19.99",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription with everything in Pro, plus 25,000 monthly Sovereign AI credits (20M token cap) and 1 monthly in-app recipe review and support check.",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "19.99",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "unitCode": "MON"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B111E;
+      color: #F8FAFC;
+    }
+
+    .btn-primary-glow {
+      background-color: #3B82F6;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.28);
+      transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary-glow:hover {
+      background-color: #2563EB;
+      box-shadow: 0 0 32px rgba(59, 130, 246, 0.45);
+      transform: translateY(-1px);
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-color: #232738 #0E1017;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0E1017;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #232738;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #333952;
+    }
+
+    /* Unified Navbar & Footer matching index.html, teams.html, Docs, Blog and Contact */
+    header.site-header,
+    footer.site-footer {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    header.site-header nav {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header.site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    header.site-header .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    header.site-header .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: color 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.site-header .nav-links a:hover,
+    header.site-header .nav-links a.active {
+      color: #f8fafc;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #60A5FA;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    /* Collapsible FAQ (Obsidian-style hairline dividers) */
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item .faq-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    @media (max-width: 768px) {
+      header.site-header,
+      footer.site-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header.site-header nav {
+        padding: 1rem 0;
+      }
+
+      header.site-header .logo {
+        font-size: 1.3rem;
+        gap: 0.5rem;
+      }
+
+      header.site-header .logo svg {
+        height: 26px;
+      }
+
+      header.site-header .nav-links {
+        gap: 0.75rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header.site-header nav {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      header.site-header .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.65rem 0.9rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased bg-[#0B111E] text-[#F8FAFC] selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="site-header w-full">
+    <nav aria-label="Primary">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="32" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(1.6794,0,0,2.27631,188.384,-1051.21)">
+            <ellipse cx="192.698" cy="686.728" rx="304.871" ry="224.925" fill="none" />
+          </g>
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="plans.html" class="active">Plans</a>
+        <a href="teams.html">For Teams</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20">
+
+    <!-- HERO -->
+    <section class="text-center max-w-2xl mx-auto">
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+        <span class="border-b-4 border-emerald-400 pb-1 inline-block">Local is free. Forever.</span>
+      </h1>
+      <p class="font-display text-xl sm:text-2xl font-semibold text-slate-100 mt-7 leading-snug">
+        Your data stays yours.<br />
+        No strings attached.
+      </p>
+
+      <p class="text-sm sm:text-base text-slate-400 mt-12">
+        Starts with free trial credits. Optional plans cover managed Sovereign AI and cloud workflows.
+      </p>
+    </section>
+
+    <!-- 4 CLEAN PLAN CARDS -->
+    <section aria-label="Plans" class="max-w-6xl mx-auto mt-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- FREE -->
+        <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display text-lg font-semibold text-white">Free</h2>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="font-display text-4xl font-bold text-white">$0</span>
+              <span class="text-xs font-medium text-slate-400">USD</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Free forever</p>
+
+            <a href="index.html"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-700/80 hover:border-slate-600 text-sm font-medium text-white transition-colors">
+              <span>Download Free</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>Local Python, R &amp; Bash execution</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>BYOK &amp; offline Ollama support</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>Local recipe database &amp; MCP server</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>1 remote SSH target</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>Starts with 7-day Pro trial (10,000 credits)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ACADEMIC -->
+        <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display text-lg font-semibold text-white">Academic</h2>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="font-display text-4xl font-bold text-white">$0</span>
+              <span class="text-xs font-medium text-slate-400">USD</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Verified .edu &amp; research emails</p>
+
+            <a href="index.html"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-700/80 hover:border-slate-600 text-sm font-medium text-white transition-colors">
+              <span>Download Free</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>Everything in Free</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>Starts with 10,000 starter credits (3 months)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>5 active Cloud Recipe slots (+ contribution bonuses)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>200 daily Cloud RAG searches &amp; publishing</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-400 font-semibold">&#10003;</span><span>3 remote SSH targets &amp; Clean Overwrite</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRO -->
+        <div class="bg-[#0E1017] rounded-2xl border border-blue-500/45 p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display text-lg font-semibold text-white">Pro</h2>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="font-display text-4xl font-bold text-white">$9.99</span>
+              <span class="text-xs font-medium text-slate-400">USD</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Per month, billed monthly</p>
+
+            <a href="index.html"
+              class="btn-primary-glow mt-6 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white">
+              <span>Download rolv to Upgrade</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>10,000 monthly Sovereign AI credits (10M cap)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Unlimited Cloud Recipe slots &amp; daily Cloud RAG</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Unlimited remote SSH targets</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Cloud semantic embeddings &amp; Smart Merge</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Access to one-time Credit Top-Ups</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PRO+ -->
+        <div class="bg-[#0E1017] rounded-2xl border border-[#1E2230] p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display text-lg font-semibold text-white">Pro+</h2>
+            <div class="mt-3 flex items-baseline gap-1.5">
+              <span class="font-display text-4xl font-bold text-white">$19.99</span>
+              <span class="text-xs font-medium text-slate-400">USD</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Per month, billed monthly</p>
+
+            <a href="index.html"
+              class="mt-6 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-blue-500/35 hover:border-blue-400/60 text-sm font-medium text-white transition-colors">
+              <span>Download rolv to Upgrade</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Everything in Pro</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>25,000 monthly Sovereign AI credits (20M cap)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>1 monthly in-app recipe review &amp; support check</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-blue-400 font-semibold">&#10003;</span><span>Access to one-time Credit Top-Ups</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="text-xs text-slate-500 text-center mt-5">
+        Upgrade or buy top-ups inside rolv Desktop &rarr; Settings &rarr; Token Usage.
+      </p>
+    </section>
+
+    <!-- COMPACT CREDIT TOP-UPS -->
+    <section aria-labelledby="topups-heading" class="max-w-5xl mx-auto mt-16 pt-12 border-t border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-md">
+          <h2 id="topups-heading" class="font-display text-lg font-semibold text-white">Credit Top-Ups</h2>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            One-time packs for Pro &amp; Pro+ subscribers. Valid for 6 months; never reset monthly.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 shrink-0 w-full md:w-auto">
+          <div class="rounded-xl bg-[#0E1017] border border-[#1E2230] px-5 py-3.5 text-center">
+            <div class="font-display text-xl font-bold text-white">$10</div>
+            <div class="text-xs text-slate-400 mt-0.5">10,000 credits</div>
+          </div>
+          <div class="rounded-xl bg-[#0E1017] border border-[#1E2230] px-5 py-3.5 text-center">
+            <div class="font-display text-xl font-bold text-white">$20</div>
+            <div class="text-xs text-slate-400 mt-0.5">20,000 credits</div>
+          </div>
+          <div class="rounded-xl bg-[#0E1017] border border-[#1E2230] px-5 py-3.5 text-center">
+            <div class="font-display text-xl font-bold text-white">$50</div>
+            <div class="text-xs text-slate-400 mt-0.5">50,000 credits</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINIMAL TEAMS CALLOUT -->
+    <section aria-labelledby="teams-heading" class="max-w-5xl mx-auto mt-10 pt-10 border-t border-slate-800/80">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 id="teams-heading" class="font-display text-lg font-semibold text-white">
+            rolv for Teams &amp; Enterprise <span class="text-xs font-normal text-slate-500 ml-2">Early Access</span>
+          </h2>
+          <p class="text-sm text-slate-400">
+            Shared recipe workspaces, team seats, private GitLab/GitHub Enterprise, and Slurm HPC.
+          </p>
+        </div>
+        <a href="teams.html"
+          class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#131B2E] hover:bg-[#18223A] border border-slate-800 hover:border-slate-600 text-xs font-medium text-white transition-colors">
+          <span>Request Access</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COLLAPSIBLE FAQ -->
+    <section aria-labelledby="faq-heading" class="max-w-3xl mx-auto mt-24">
+      <h2 id="faq-heading" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">FAQ</h2>
+      <p class="text-sm sm:text-base text-slate-400 mt-2 mb-8">Frequently asked questions about plans</p>
+
+      <div class="divide-y divide-slate-800/80 border-t border-b border-slate-800/80">
+
+        <details class="faq-item py-5">
+          <summary class="flex items-center justify-between gap-4 text-left text-base font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Do I have to pay to use rolv?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            No. Everything that runs on your machine&mdash;the desktop harness, local recipe database, local Python/R/Bash execution, local MCP server, and BYOK / offline Ollama&mdash;is completely free forever.
+          </p>
+        </details>
+
+        <details class="faq-item py-5">
+          <summary class="flex items-center justify-between gap-4 text-left text-base font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Why do you charge for Pro and Pro+?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            Everything in Pro and Pro+ incurs ongoing cloud and AI provider costs (managed Sovereign AI inference, cloud semantic embeddings, and hosted Cloud Recipe Library storage and Smart Merge). Someone has to pick up the cloud bill&mdash;subscriptions cover those costs so we can keep the local app free and move fast without waiting on multi-year grant cycles.
+            <a href="about.html" class="text-blue-400 hover:underline ml-1">Read our principles</a>
+          </p>
+        </details>
+
+        <details class="faq-item py-5">
+          <summary class="flex items-center justify-between gap-4 text-left text-base font-medium text-slate-100 hover:text-white transition-colors">
+            <span>What do academic users get for free?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            Verified university and research institute emails automatically unlock 5 active Cloud Recipe slots (+ bonus slots for approved contributions), 200 daily Cloud RAG searches, 3 remote SSH targets, and 10,000 starter Sovereign AI credits valid for 3 months.
+          </p>
+        </details>
+
+        <details class="faq-item py-5">
+          <summary class="flex items-center justify-between gap-4 text-left text-base font-medium text-slate-100 hover:text-white transition-colors">
+            <span>What is your refund policy? Can I cancel anytime?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            Yes. You can cancel anytime before your next renewal date and keep access through the end of your current paid period. We also offer a 14-day refund window through Paddle, our Merchant of Record.
+            <a href="page.html?md=refund" class="text-blue-400 hover:underline ml-1">Read Refund Policy</a>
+          </p>
+        </details>
+
+        <details class="faq-item py-5">
+          <summary class="flex items-center justify-between gap-4 text-left text-base font-medium text-slate-100 hover:text-white transition-colors">
+            <span>Do you store or train on my datasets or code?</span>
+            <svg class="faq-chevron w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+            No. Datasets never leave your machine, code runs locally or on your own SSH servers, and we never train AI models on your prompts or data.
+            <a href="page.html?md=privacy" class="text-blue-400 hover:underline ml-1">Read Privacy Policy</a>
+          </p>
+        </details>
+
+      </div>
+
+      <p class="text-xs text-slate-500 mt-10 leading-relaxed">
+        Payments, invoicing, and applicable VAT/sales taxes are handled by Paddle.com (Merchant of Record). Prices are in USD and exclude applicable local taxes.
+        <a href="page.html?md=refund" class="text-slate-400 hover:text-white underline ml-1">Refund Policy</a> &middot;
+        <a href="page.html?md=terms" class="text-slate-400 hover:text-white underline">Terms of Service</a> &middot;
+        <a href="page.html?md=privacy" class="text-slate-400 hover:text-white underline">Privacy Policy</a>
+      </p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer w-full border-t border-slate-800/80 mt-16 sm:mt-24 pt-12 pb-16">
+    <div class="footer-content flex flex-col sm:flex-row justify-between items-start gap-8">
+      <div class="logo flex items-center gap-3 text-xl font-bold tracking-tight text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="24" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </div>
+
+      <div class="footer-links flex gap-12 sm:gap-16">
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Resources</h4>
+          <a href="about.html" class="text-sm text-slate-400 hover:text-white transition-colors">About</a>
+          <a href="plans.html" class="text-sm text-slate-400 hover:text-white transition-colors">Plans</a>
+          <a href="teams.html" class="text-sm text-slate-400 hover:text-white transition-colors">For Teams</a>
+          <a href="docs/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Docs</a>
+          <a href="blog/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Blog</a>
+          <a href="contact.html" class="text-sm text-slate-400 hover:text-white transition-colors">Contact Us</a>
+          <span class="text-xs text-slate-500 mt-2">hello@rolv.io</span>
+        </div>
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Legal</h4>
+          <a href="page.html?md=privacy" class="text-sm text-slate-400 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="page.html?md=terms" class="text-sm text-slate-400 hover:text-white transition-colors">Terms of Service</a>
+          <a href="page.html?md=refund" class="text-sm text-slate-400 hover:text-white transition-colors">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-12 text-xs text-slate-500">
+      &copy; 2026 rolv technologies LLC
+    </p>
+  </footer>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "22956b3c44774125b79b1c456a44252e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

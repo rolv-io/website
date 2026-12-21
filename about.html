@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About rolv — Our Guiding Principles</title>
+  <meta name="description"
+    content="Why rolv exists: transparent, local-first, evolving scientific recipes built for researchers—without big-tech lock-in or waiting on multi-year grant cycles.">
+  <link rel="canonical" href="https://rolv.io/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="rolv">
+  <meta property="og:title" content="About rolv — Our Guiding Principles">
+  <meta property="og:description"
+    content="Why rolv exists: transparent, local-first, evolving scientific recipes built for researchers—without big-tech lock-in or waiting on multi-year grant cycles.">
+  <meta property="og:url" content="https://rolv.io/about.html">
+  <meta property="og:image" content="https://rolv.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About rolv — Our Guiding Principles">
+  <meta name="twitter:description"
+    content="Why rolv exists: transparent, local-first, evolving scientific recipes built for researchers—without big-tech lock-in or waiting on multi-year grant cycles.">
+  <meta name="twitter:image" content="https://rolv.io/og-image.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://rolv.io/#organization",
+        "name": "rolv",
+        "legalName": "rolv technologies LLC",
+        "url": "https://rolv.io/",
+        "logo": "https://rolv.io/icon.png",
+        "email": "hello@rolv.io",
+        "sameAs": [
+          "https://github.com/rolv-io",
+          "https://biodatahacks.substack.com/t/rolv"
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "name": "About rolv",
+        "url": "https://rolv.io/about.html",
+        "description": "Our guiding principles: transparent, local-first, evolving scientific recipes built for research and sustained by users.",
+        "mainEntity": {
+          "@id": "https://rolv.io/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0B111E;
+      color: #F8FAFC;
+    }
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-color: #232738 #0E1017;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0E1017;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #232738;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #333952;
+    }
+
+    /* Unified Navbar & Footer matching index.html, plans.html, teams.html, Docs, Blog and Contact */
+    header.site-header,
+    footer.site-footer {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    header.site-header nav {
+      padding: 1.5rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header.site-header .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    header.site-header .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    header.site-header .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #94a3b8;
+      transition: color 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    header.site-header .nav-links a:hover,
+    header.site-header .nav-links a.active {
+      color: #f8fafc;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #60A5FA;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    @media (max-width: 768px) {
+
+      header.site-header,
+      footer.site-footer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      header.site-header nav {
+        padding: 1rem 0;
+      }
+
+      header.site-header .logo {
+        font-size: 1.3rem;
+        gap: 0.5rem;
+      }
+
+      header.site-header .logo svg {
+        height: 26px;
+      }
+
+      header.site-header .nav-links {
+        gap: 0.75rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header.site-header nav {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      header.site-header .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.65rem 0.9rem;
+      }
+
+      header.site-header .nav-links a {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen antialiased bg-[#0B111E] text-[#F8FAFC] selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="site-header w-full">
+    <nav aria-label="Primary">
+      <a href="index.html" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="32" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(1.6794,0,0,2.27631,188.384,-1051.21)">
+            <ellipse cx="192.698" cy="686.728" rx="304.871" ry="224.925" fill="none" />
+          </g>
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="docs/index.html">Docs</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="plans.html">Plans</a>
+        <a href="teams.html">For Teams</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-20">
+
+    <header class="mb-14">
+      <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+        About rolv
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-400 mt-4">
+        Our guiding principles.
+      </p>
+    </header>
+
+    <div class="space-y-11">
+      <section aria-labelledby="principle-transparent">
+        <h2 id="principle-transparent" class="font-display text-xl sm:text-2xl font-bold text-white">
+          Transparent
+        </h2>
+        <p class="text-base text-slate-300 mt-2.5 leading-relaxed">
+          Science shouldn't run inside a black box. Every analysis is an inspectable workflow with readable code, pinned
+          environments, and reproducible outputs.
+        </p>
+      </section>
+
+      <section aria-labelledby="principle-yours">
+        <h2 id="principle-yours" class="font-display text-xl sm:text-2xl font-bold text-white">
+          Yours
+        </h2>
+        <p class="text-base text-slate-300 mt-2.5 leading-relaxed">
+          Your datasets stay on your machine, and your workflows belong to you. Bring your own API keys, run offline
+          with Ollama, or use external agents via MCP, no big-tech or model lock-in.
+        </p>
+      </section>
+
+      <section aria-labelledby="principle-evolving">
+        <h2 id="principle-evolving" class="font-display text-xl sm:text-2xl font-bold text-white">
+          Evolving
+        </h2>
+        <p class="text-base text-slate-300 mt-2.5 leading-relaxed">
+          Good analysis methods get better with use. rolv is built around human-verified recipes that version cleanly
+          and improve with real-world usage instead of drifting.
+        </p>
+      </section>
+
+      <section aria-labelledby="principle-research">
+        <h2 id="principle-research" class="font-display text-xl sm:text-2xl font-bold text-white">
+          Built for Research
+        </h2>
+        <p class="text-base text-slate-300 mt-2.5 leading-relaxed">
+          The local workspace is free forever, and verified academic researchers receive free Cloud Recipe Library
+          access and starter credits so science benefits first.
+        </p>
+      </section>
+
+      <section aria-labelledby="principle-sustainable">
+        <h2 id="principle-sustainable" class="font-display text-xl sm:text-2xl font-bold text-white">
+          Sustainable
+        </h2>
+        <p class="text-base text-slate-300 mt-2.5 leading-relaxed">
+          Scientific software too often stalls waiting on grant cycles, or goes unmaintained when a grant ends.
+          Optional paid plans cover our cloud infrastructure so rolv can move fast and stay maintained for the long
+          haul.
+        </p>
+      </section>
+    </div>
+
+    <div
+      class="mt-16 pt-8 border-t border-slate-800/80 text-sm text-slate-400 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <p>rolv is built and operated by <span class="text-slate-200 font-medium">rolv technologies LLC</span>.</p>
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Download rolv</a>
+        <a href="plans.html" class="text-slate-300 hover:text-white transition-colors">Plans</a>
+        <a href="contact.html" class="text-slate-300 hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer w-full border-t border-slate-800/80 mt-16 sm:mt-24 pt-12 pb-16">
+    <div class="footer-content flex flex-col sm:flex-row justify-between items-start gap-8">
+      <div class="logo flex items-center gap-3 text-xl font-bold tracking-tight text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill-rule="evenodd" clip-rule="evenodd"
+          stroke-linejoin="round" stroke-miterlimit="2" height="24" preserveAspectRatio="xMidYMid meet">
+          <g transform="matrix(7.99889,0,0,7.99889,112,64.3929)">
+            <path
+              d="M99.7,76.4L59.9,7.5C59.5,6.8 58.7,6.4 57.9,6.4L42,6.4C41.2,6.4 40.4,6.8 40,7.5L0.3,76.4C-0.1,77.1 -0.1,78 0.3,78.7L8.3,92.5C8.7,93.2 9.5,93.6 10.3,93.6L89.8,93.6C90.6,93.6 91.4,93.2 91.8,92.5L99.8,78.7C100.1,78 100.1,77.1 99.7,76.4ZM43.4,11L54,11L24.2,62.6C23.8,63.3 23.8,64.2 24.2,64.9C24.6,65.6 25.4,66 26.2,66L56.7,66L62,75.2L6.3,75.2L43.4,11ZM50,54.6L54,61.5L46,61.5L50,54.6ZM6.3,79.8L65.9,79.8C66.7,79.8 67.5,79.4 67.9,78.7C68.3,78 68.3,77.1 67.9,76.4L52.7,50L58,40.8L85.8,89L11.6,89L6.3,79.8ZM89.8,86.7L59.9,35.1C59.5,34.4 58.7,34 57.9,34C57.1,34 56.3,34.4 55.9,35.1L40.7,61.5L30.1,61.5L58,13.3L95.1,77.6L89.8,86.7Z"
+              fill="#f8fafc" fill-rule="nonzero" />
+          </g>
+        </svg>
+        <span>rolv</span>
+      </div>
+
+      <div class="footer-links flex gap-12 sm:gap-16">
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Resources</h4>
+          <a href="about.html" class="text-sm text-slate-400 hover:text-white transition-colors">About</a>
+          <a href="plans.html" class="text-sm text-slate-400 hover:text-white transition-colors">Plans</a>
+          <a href="teams.html" class="text-sm text-slate-400 hover:text-white transition-colors">For Teams</a>
+          <a href="docs/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Docs</a>
+          <a href="blog/index.html" class="text-sm text-slate-400 hover:text-white transition-colors">Blog</a>
+          <a href="contact.html" class="text-sm text-slate-400 hover:text-white transition-colors">Contact Us</a>
+          <span class="text-xs text-slate-500 mt-2">hello@rolv.io</span>
+        </div>
+        <div class="footer-col flex flex-col gap-2.5">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-1">Legal</h4>
+          <a href="page.html?md=privacy" class="text-sm text-slate-400 hover:text-white transition-colors">Privacy
+            Policy</a>
+          <a href="page.html?md=terms" class="text-sm text-slate-400 hover:text-white transition-colors">Terms of
+            Service</a>
+          <a href="page.html?md=refund" class="text-sm text-slate-400 hover:text-white transition-colors">Refund
+            Policy</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center mt-12 text-xs text-slate-500">
+      &copy; 2026 rolv technologies LLC
+    </p>
+  </footer>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+    data-cf-beacon='{"token": "22956b3c44774125b79b1c456a44252e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+
+</html>

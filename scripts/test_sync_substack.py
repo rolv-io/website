@@ -412,7 +412,7 @@ class TestSeoAndSitemap(unittest.TestCase):
             os.makedirs(os.path.join(tmpdir, "docs"))
             os.makedirs(os.path.join(tmpdir, "blog"))
 
-            for name in ("index.html", "teams.html", "contact.html", "blog.html", "docs.html", "page.html"):
+            for name in ("index.html", "plans.html", "teams.html", "about.html", "contact.html", "blog.html", "docs.html", "page.html"):
                 with open(os.path.join(tmpdir, name), "w", encoding="utf-8") as f:
                     f.write("<html><head></head><body></body></html>")
 
@@ -441,9 +441,11 @@ class TestSeoAndSitemap(unittest.TestCase):
                 locs,
                 [
                     "https://rolv.io/",
+                    "https://rolv.io/plans.html",
                     "https://rolv.io/teams.html",
                     "https://rolv.io/docs/index.html",
                     "https://rolv.io/blog/index.html",
+                    "https://rolv.io/about.html",
                     "https://rolv.io/contact.html",
                     "https://rolv.io/docs/alpha.html",
                     "https://rolv.io/docs/zeta.html",

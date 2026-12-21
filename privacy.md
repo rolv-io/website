@@ -1,8 +1,8 @@
 # Privacy Policy
 
-Last updated: November 28, 2026
+Last updated: December 21, 2026
 
-**the rolv project** ("we", "our", or "us") operates the rolv desktop application and website. This Privacy Policy explains what data we collect when you use rolv and how you control it.
+**rolv technologies LLC** ("we", "our", or "us") operates the rolv desktop application and website. This Privacy Policy explains what data we collect when you use rolv and how you control it.
 
 ## 1. Local-First Architecture
 
@@ -11,7 +11,7 @@ rolv processes your project files, scripts, and analytical data locally on your 
 ## 2. Information We Collect
 
 ### A. Account Information
-When you create an account or sign in (via email or Google Sign-In using Firebase Authentication), we store your email address and account identifier to authenticate you, manage cloud recipes, and enforce free-tier usage quotas.
+When you create an account or sign in (via email or Google Sign-In using Firebase Authentication), we store your email address and account identifier to authenticate you, manage cloud recipes, and enforce plan limits and usage quotas.
 
 ### B. Usage Metrics and Diagnostics
 - **Active Usage Duration:** When you are signed in, rolv records aggregated active app usage duration (total and monthly hours) for your account so we can understand engagement and improve the app. This metric does not include file names, prompts, scripts, or analytical data. You can turn it off at any time in **Settings → Execution Tools → Usage Telemetry**.
@@ -20,6 +20,9 @@ When you create an account or sign in (via email or Google Sign-In using Firebas
 
 ### C. Cloud AI Processing (Sovereign AI)
 Datasets never leave your machine. Managed cloud inference runs on sovereign AI infrastructure, or connect your own local Ollama/API model. When you use rolv's cloud AI gateway, only the prompts and excerpts required to answer your request are sent to return your result. We do not use your prompts or analytical data to train AI models.
+
+### D. Billing and Payment Processing (Paddle)
+Paid subscriptions (Pro, Pro+) and one-time Credit Top-Ups are processed by **Paddle.com** acting as our Merchant of Record. When you make a purchase, your payment details and billing information are collected and processed directly by Paddle under [Paddle's Privacy Policy](https://www.paddle.com/legal/privacy). **rolv technologies LLC** does not receive or store your credit card numbers or bank details. We store only your Paddle customer ID, subscription ID, subscription status, plan tier, and credit balances as needed to provide the Service.
 
 ## 3. Data Retention and Deletion
 

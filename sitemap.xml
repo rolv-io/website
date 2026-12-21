@@ -5,6 +5,10 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://rolv.io/plans.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://rolv.io/teams.html</loc>
     <priority>0.9</priority>
   </url>
@@ -15,6 +19,10 @@
   <url>
     <loc>https://rolv.io/blog/index.html</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rolv.io/about.html</loc>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rolv.io/contact.html</loc>
