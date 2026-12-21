@@ -300,8 +300,70 @@ class TestSyncSubstackEmbeds(unittest.TestCase):
             'poster="https://substack-video.s3.amazonaws.com/',
             rendered,
         )
+        self.assertNotIn("post-featured-image", rendered)
         self.assertNotIn("VideoPlaceholder", rendered)
-        self.assertIn("../styles.css?v=6", rendered)
+        self.assertIn("../styles.css?v=7", rendered)
+
+        guide = next(
+            (p for p in posts if p.get("slug") == "practical-guide-for-reviewing-third"),
+            None,
+        )
+        if guide is not None:
+            rendered_guide = sync_substack.generate_post_html(guide)
+            self.assertNotIn("post-featured-image", rendered_guide)
+            self.assertEqual(rendered_guide.count("file-embed-button wide"), 1)
+            self.assertNotIn("file-embed-button narrow", rendered_guide)
+
+    def test_dedupes_substack_file_embed_wide_and_narrow_buttons(self):
+        raw = (
+            '<div class="file-embed-wrapper" data-component-name="FileToDOM">'
+            '<div class="file-embed-container-reader">'
+            '<div class="file-embed-container-top">'
+            '<image class="file-embed-thumbnail-default" src="https://substackcdn.com/icon.svg"></image>'
+            '<div class="file-embed-details">'
+            '<div class="file-embed-details-h1">Practical Guide</div>'
+            '<div class="file-embed-details-h2">1000KB ∙ PDF file</div>'
+            '</div>'
+            '<a class="file-embed-button wide" href="https://biodatahacks.substack.com/api/v1/file/abc.pdf">'
+            '<span class="file-embed-button-text">Download</span></a>'
+            '</div>'
+            '<a class="file-embed-button narrow" href="https://biodatahacks.substack.com/api/v1/file/abc.pdf">'
+            '<span class="file-embed-button-text">Download</span></a>'
+            '</div></div>'
+        )
+        out = sync_substack.sanitize_body_html(raw)
+        self.assertEqual(out.count("Download"), 1)
+        self.assertIn("file-embed-button wide", out)
+        self.assertNotIn("file-embed-button narrow", out)
+        self.assertIn('target="_blank"', out)
+        self.assertIn('rel="noopener"', out)
+
+    def test_cover_image_suppressed_only_when_duplicated_in_body(self):
+        uuid_key = "e7389347-9bd1-472a-abd4-80212bb37623_1344x452.png"
+        cover_url = f"https://substackcdn.com/image/fetch/f_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F{uuid_key}"
+        dup_post = {
+            "slug": "dup-cover",
+            "title": "Dup Cover",
+            "cover_image": cover_url,
+            "body_html": f'<figure><img src="https://substackcdn.com/image/fetch/w_1456/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F{uuid_key}"></figure>',
+        }
+        rendered_dup = sync_substack.generate_post_html(dup_post)
+        self.assertNotIn("post-featured-image", rendered_dup)
+        self.assertIn(f'<meta property="og:image" content="{cover_url}">', rendered_dup)
+        ld_match = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>', rendered_dup, re.DOTALL
+        )
+        self.assertIsNotNone(ld_match)
+        self.assertEqual(json.loads(ld_match.group(1))["image"], cover_url)
+
+        distinct_post = {
+            "slug": "distinct-cover",
+            "title": "Distinct Cover",
+            "cover_image": "https://cdn.example.com/11111111-2222-3333-4444-555555555555_1200x630.png",
+            "body_html": "<p>No matching image here.</p>",
+        }
+        rendered_distinct = sync_substack.generate_post_html(distinct_post)
+        self.assertIn("post-featured-image", rendered_distinct)
 
 
 class TestSeoAndSitemap(unittest.TestCase):

@@ -302,6 +302,52 @@ def _render_file_embed_html(url, title, file_type="", size_label=""):
     )
 
 
+def _cover_image_in_body(cover_image, body_html):
+    """Return True if cover_image (or its underlying Substack asset ID) is already in body_html."""
+    if not cover_image or not body_html:
+        return False
+    if cover_image in body_html:
+        return True
+    decoded_cover = unquote(cover_image)
+    match = re.search(
+        r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_[^/?\"'&\s]+)",
+        decoded_cover,
+        re.IGNORECASE,
+    )
+    if match:
+        return match.group(1).lower() in unquote(body_html).lower()
+    return False
+
+
+def _dedupe_substack_file_buttons(block_html):
+    """Drop Substack's duplicate .file-embed-button.narrow link when a .wide button is present."""
+    anchor_re = re.compile(
+        r"""<a\b(?:[^>"']|"[^"]*"|'[^']*')*>.*?</a>""",
+        re.IGNORECASE | re.DOTALL,
+    )
+    has_wide = False
+    has_narrow = False
+    for m in anchor_re.finditer(block_html):
+        open_tag = m.group(0).split(">", 1)[0] + ">"
+        classes = set(_parse_tag_attrs(open_tag).get("class", "").split())
+        if "file-embed-button" in classes:
+            if "wide" in classes:
+                has_wide = True
+            if "narrow" in classes:
+                has_narrow = True
+    if not (has_wide and has_narrow):
+        return block_html
+
+    def _drop_narrow(match):
+        open_tag = match.group(0).split(">", 1)[0] + ">"
+        classes = set(_parse_tag_attrs(open_tag).get("class", "").split())
+        if "file-embed-button" in classes and "narrow" in classes:
+            return ""
+        return match.group(0)
+
+    return anchor_re.sub(_drop_narrow, block_html)
+
+
 def _ensure_external_links_safe(block_html):
     """Ensure <a> tags inside pre-rendered attachment blocks include target=_blank and rel=noopener."""
     def _patch_anchor(match):
@@ -434,7 +480,8 @@ def sanitize_body_html(body_html, canonical_url=None, poster_resolver=None):
 
         elif is_file_embed:
             if re.search(r"<a\b[^>]*\bhref\s*=", inner_html, re.IGNORECASE):
-                replacement = _ensure_external_links_safe(body_html[match.start():close_end])
+                deduped = _dedupe_substack_file_buttons(body_html[match.start():close_end])
+                replacement = _ensure_external_links_safe(deduped)
             else:
                 file_url = (
                     data_attrs.get("url")
@@ -540,7 +587,7 @@ def generate_index_html(posts):
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../styles.css?v=6">
+    <link rel="stylesheet" href="../styles.css?v=7">
 </head>
 <body>
     <div class="container">
@@ -638,7 +685,7 @@ def generate_post_html(post, poster_resolver=None):
             author_name = first_byline.get("name")
 
     cover_image_html = ""
-    if cover_image:
+    if cover_image and not _cover_image_in_body(cover_image, body_html):
         cover_image_html = f'''            <img src="{html.escape(cover_image)}" alt="{title}" class="post-featured-image">'''
 
     subtitle_html = ""
@@ -700,7 +747,7 @@ def generate_post_html(post, poster_resolver=None):
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <link rel="stylesheet" href="../styles.css?v=6">
+    <link rel="stylesheet" href="../styles.css?v=7">
 </head>
 <body>
     <div class="container">

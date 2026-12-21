@@ -380,10 +380,11 @@ footer {
   .nav-links a { font-size: 0.825rem; }
   .footer-content { flex-direction: column; }
   .md-content { padding: 2rem; margin-top: 2rem; }
-  .post-content { padding: 1.75rem; }
+  .post-content { padding: 1.25rem; }
   .post-header h1 { font-size: 2rem; }
   .post-content .file-embed-wrapper,
-  .post-content .file-embed {
+  .post-content .file-embed,
+  .post-content .file-embed-container-top {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -552,7 +553,7 @@ footer {
 
 /* Post Reader */
 .post-wrapper {
-  max-width: 860px;
+  max-width: 920px;
   margin: 3rem auto 6rem auto;
 }
 
@@ -628,10 +629,10 @@ footer {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
-  padding: 3.5rem;
+  padding: 2.5rem 2.75rem;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   line-height: 1.8;
   color: #e2e8f0;
 }
@@ -836,6 +837,30 @@ footer {
   justify-content: center;
 }
 
+.post-content .file-embed-container-reader {
+  width: 100%;
+}
+
+.post-content .file-embed-container-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.post-content .file-embed-button.narrow {
+  display: none !important;
+}
+
+.post-content .file-embed-thumbnail-default {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: invert(0.85) brightness(1.1);
+  opacity: 0.85;
+}
+
 .post-content .file-embed-details {
   flex: 1 1 auto;
   min-width: 0;
@@ -845,7 +870,8 @@ footer {
 }
 
 .post-content .file-embed-title,
-.post-content .file-title {
+.post-content .file-title,
+.post-content .file-embed-details-h1 {
   color: var(--text-primary);
   font-weight: 600;
   font-size: 0.98rem;
@@ -854,7 +880,8 @@ footer {
 }
 
 .post-content .file-embed-meta,
-.post-content .file-meta {
+.post-content .file-meta,
+.post-content .file-embed-details-h2 {
   color: var(--text-secondary);
   font-size: 0.82rem;
   line-height: 1.3;
