@@ -75,14 +75,29 @@
             <main class="docs-main">
                 <article class="docs-content">
                     <h1>Reviews</h1>
-<p>Use <strong>Reviews</strong> to manage <strong>Change Requests</strong> submitted by users for cloud recipes you maintain.</p>
-<h2>Accessing Reviews</h2>
-<p>Click <strong>Reviews</strong> in the sidebar. A numeric badge shows pending change requests.</p>
+<p>Use <strong>Reviews</strong> to manage change requests for cloud recipes that you maintain. You can also track proposals that you submit to other cloud recipes.</p>
+<h2>Open Reviews</h2>
+<p>Click <strong>Reviews</strong> in the sidebar. A number badge shows the open change requests that wait for your review.</p>
+<ul>
+<li><strong>To Review:</strong> Lists change requests for recipes that you author or maintain.</li>
+<li><strong>My Submissions:</strong> Lists proposals that you sent to other cloud recipes, with their status and reviewer comments.</li>
+</ul>
+<p>If both lists are empty, the panel tells you that you do not maintain a recipe or have a submitted proposal yet.</p>
+<h2>Propose Changes to a Cloud Recipe</h2>
+<p>When you edit a cloud recipe that you do not maintain, the Recipe Designer button shows <strong>Propose Change</strong>:</p>
+<ol>
+<li>Edit the recipe files locally (documentation, workflow scripts, environment files, or troubleshooting notes).</li>
+<li>Click <strong>Propose Change</strong>. rolv saves unsaved edits automatically before it opens the modal.</li>
+<li>Enter a short summary title.</li>
+<li>Select <strong>Full recipe</strong> or <strong>Troubleshooting only</strong>.</li>
+<li>Inspect the redacted preview.</li>
+<li>Submit the change request.</li>
+</ol>
+<p>To make an independent personal copy instead, click <strong>Duplicate</strong> in the Recipe Library.</p>
 <h2>Change Request Lifecycle</h2>
 <pre><code>pending → ai_reviewed → approved → merged
                       ↘ rejected
-                      ↘ stale
-                      ↘ conflict
+                      ↘ stale → (3-Way Merge) → ai_reviewed / conflict
 </code></pre>
 <table>
 <thead>
@@ -93,52 +108,54 @@
 </thead>
 <tbody><tr>
 <td><strong>Pending</strong></td>
-<td>Newly submitted and waiting for review.</td>
+<td>Wait state after submission and before AI triage completes.</td>
 </tr>
 <tr>
 <td><strong>AI Reviewed</strong></td>
-<td>Summarized and prioritized by AI triage.</td>
+<td>AI triage summarized and prioritized the change request.</td>
 </tr>
 <tr>
 <td><strong>Approved</strong></td>
-<td>Approved by a maintainer or admin; ready to merge.</td>
+<td>A maintainer or admin approved the request. It stays in your queue until you merge it.</td>
 </tr>
 <tr>
 <td><strong>Rejected</strong></td>
-<td>Declined by a reviewer.</td>
+<td>A reviewer declined the request.</td>
 </tr>
 <tr>
 <td><strong>Merged</strong></td>
-<td>Applied to the cloud recipe.</td>
+<td>A reviewer applied the change request to the cloud recipe.</td>
 </tr>
 <tr>
 <td><strong>Stale</strong></td>
-<td>Target recipe changed after the request was submitted.</td>
+<td>The target cloud recipe changed after the user submitted the request.</td>
 </tr>
 <tr>
 <td><strong>Conflict</strong></td>
-<td>Proposed edits conflict with the current recipe version.</td>
+<td>The proposed edits overlap with changes in the newer recipe version.</td>
 </tr>
 </tbody></table>
-<h2>Maintainer Permissions</h2>
+<h2>Maintainer and Admin Scope</h2>
 <ul>
-<li><strong>Admins:</strong> Review, approve, reject, and merge change requests across all cloud recipes.</li>
-<li><strong>Maintainers:</strong> Authors of approved cloud recipes gain maintainer permission on their recipes to review and merge community change requests.</li>
+<li><strong>Maintainers:</strong> Authors and trusted maintainers review, approve, reject, and merge change requests for their assigned recipes in <strong>Rolv Desktop → Reviews</strong>.</li>
+<li><strong>Platform Admins:</strong> Desktop Reviews shows only recipes that the admin maintains. Admins triage all public cloud recipes in the <strong>Admin Web Dashboard</strong>.</li>
+<li><strong>Email Notifications:</strong> Maintainers receive an email after AI triage finishes on a new change request. Contributors receive an email when a reviewer merges or rejects their request.</li>
 </ul>
-<h2>AI Triage and Auto-Merge</h2>
-<p>When a user submits a change request, rolv runs automated AI triage to produce:</p>
+<h2>AI Triage and 3-Way Merge</h2>
+<p>When a user submits a change request, rolv runs AI triage on all changed files. AI triage produces these fields:</p>
 <ul>
-<li><strong>Summary:</strong> Plain-language overview of the proposed change.</li>
+<li><strong>Summary:</strong> Short plain-language overview of the proposed change.</li>
 <li><strong>Priority:</strong> <code>High</code>, <code>Medium</code>, or <code>Low</code> urgency based on bug severity, data correctness, or documentation impact.</li>
-<li><strong>Duplicate Check:</strong> Flags requests that repeat earlier change requests on the same recipe.</li>
-<li><strong>Reasoning:</strong> Short note explaining the assessment.</li>
+<li><strong>Duplicate Check:</strong> Flag for requests that repeat an earlier change request on the same recipe.</li>
+<li><strong>Assessment:</strong> Short note that explains the assessment.</li>
 </ul>
-<p><em>(Security risk scanning and automatic quarantine run on recipe submissions and updates, described in <a href="recipes.html#publishing-security-checks-and-quarantine">Recipes</a>.)</em></p>
-<h2>Reviewing a Change Request</h2>
+<p>When a cloud recipe advances ahead of an open change request, rolv marks the request <strong>Stale</strong>. Click <strong>3-Way Merge</strong> to merge it deterministically against the version snapshot from submission time without truncation. Clean merges update the preview before you merge. Overlapping edits receive the <strong>Conflict</strong> status.</p>
+<h2>Review a Change Request</h2>
 <ol>
 <li>Click a change request to expand it.</li>
-<li>Read the AI assessment and inspect the diff view.</li>
-<li>Add an optional review comment.</li>
+<li>Read the AI assessment.</li>
+<li>Inspect the node diffs and file diffs.</li>
+<li>Enter an optional review comment.</li>
 <li>Select an action:</li>
 </ol>
 <table>
@@ -149,27 +166,26 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Approve</strong></td>
-<td>The proposed changes are valid.</td>
+<td><strong>Approve &amp; Merge</strong></td>
+<td>You want to approve and apply a non-stale request in one step.</td>
 </tr>
 <tr>
-<td><strong>Reject</strong></td>
-<td>The request should not be applied.</td>
+<td><strong>Approve</strong></td>
+<td>You want to mark the request valid without merging it yet.</td>
 </tr>
 <tr>
 <td><strong>Merge</strong></td>
-<td>Apply an approved request to the cloud recipe.</td>
+<td>You want to apply an approved request to the cloud recipe.</td>
 </tr>
 <tr>
-<td><strong>Auto-merge</strong></td>
-<td>Let AI merge a stale change request against the newer recipe version.</td>
+<td><strong>Reject</strong></td>
+<td>You want to decline the request with an optional comment.</td>
+</tr>
+<tr>
+<td><strong>3-Way Merge</strong></td>
+<td>You want to reconcile a stale request with the latest recipe version before you merge it.</td>
 </tr>
 </tbody></table>
-<h2>Contribution Types</h2>
-<ul>
-<li><strong>Troubleshooting only:</strong> Updates <code>troubleshooting.md</code> with observed errors and fixes.</li>
-<li><strong>Full recipe:</strong> Updates workflow scripts, graph structure, environment files, or documentation.</li>
-</ul>
 <hr>
 <p><strong>Next:</strong> <a href="settings.html">Settings →</a></p>
 

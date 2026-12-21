@@ -17,7 +17,7 @@ rolv is a desktop app for scientific data analysis, reproducible pipelines, and 
 - **[Chat View](https://rolv.io/docs/chat-view.html)** — Run analyses in chat, attach files, and approve code execution.
 - **[Graph View](https://rolv.io/docs/graph-view.html)** — Build and run visual pipelines with compute, research, and data nodes.
 - **[Recipes](https://rolv.io/docs/recipes.html)** — Browse, run, edit, import, and publish workflow templates.
-- **[Reviews](https://rolv.io/docs/reviews.html)** — Review community change requests for recipes you maintain.
+- **[Reviews](https://rolv.io/docs/reviews.html)** — Review change requests for recipes you maintain and track your submitted proposals.
 - **[Settings](https://rolv.io/docs/settings.html)** — View token usage, manage walkthroughs, set up execution tools, and configure API providers.
 - **[Troubleshooting](https://rolv.io/docs/troubleshooting.html)** — Fix common sign-in, environment, execution, and search problems.
 
@@ -108,7 +108,7 @@ Use the sidebar to switch views, manage sessions, and open tools:
 | **Chat** | Start a new chat session. |
 | **Graph** | Start a new empty graph pipeline. |
 | **Recipes** | Open the Local Library and Cloud Library. |
-| **Reviews** | View pending change requests for recipes you maintain. |
+| **Reviews** | Review change requests for recipes you maintain and track your submitted proposals. |
 | **Search bar** | Search chats, graphs, and messages. |
 | **Pinned** | Keep important sessions at the top of the list. |
 | **Recent** | Open recent sessions, sorted newest first. |
@@ -120,11 +120,11 @@ Move the pointer over any session in the sidebar to see these icons:
 - **Pin / Unpin (📌):** Move a session to or from the Pinned list.
 - **Delete (🗑️):** Permanently delete the session from local storage.
 
-When you click a session, rolv opens the last view (**Chat** or **Graph**) you used for that session. New sessions receive a short title after the first real message or graph edit.
+When you click a session, rolv opens the last view (**Chat** or **Graph**) you used for that session. New sessions receive a short title after the first real message or graph edit. Each session displays a compact relative timestamp (for example, `now`, `5m`, or `2h`). Move the pointer over a session to see the full title and the last update time.
 
 ### Sidebar Controls and Footer
 
-- Click the panel icon at the top-right of the sidebar to collapse it. Click the floating panel icon at the top-left to expand it again.
+- Click the panel icon at the top-right of the sidebar to collapse it. Click the panel icon in the view header to open it again.
 - **Settings (⚙️):** Open token usage, walkthroughs, execution settings, and API settings.
 - **Send Feedback & Feature Requests (💬):** Open the feedback dialog to send bug reports or feature ideas directly to the rolv team.
 - **Documentation (?):** Open this manual inside rolv.
@@ -757,10 +757,12 @@ You can connect two or more recipes on one canvas to build a composite workflow.
 
 ## Publishing, Security Checks, and Quarantine
 
-1. Click **Submit** in the Recipe Designer header to upload your recipe to the Cloud Library.
-2. Submitting updates to an existing cloud listing updates that listing rather than creating a duplicate. If the original cloud listing no longer exists, rolv creates a new listing.
-3. Cloud submissions and non-admin content updates run through an automated **Security Risk Scanner**. Recipes flagged as high risk (for example, destructive shell commands or unsafe remote downloads) are set to **Quarantined** and removed from search results until reviewed.
-4. For cloud-sourced recipes, click **⋮ → Report this recipe** to flag harmful or broken recipes. Repeated reports also quarantine a recipe automatically.
+1. For your own recipe or a recipe that you maintain, click **Submit** or **Submit Update** in the Recipe Designer header. rolv saves unsaved edits automatically before it uploads the recipe.
+2. Updates to an existing cloud listing update that listing and do not create a duplicate. If the original cloud listing does not exist, rolv creates a new listing.
+3. For a downloaded cloud recipe that you do not maintain, click **Propose Change** to submit a change request for maintainer review. See [Reviews](https://rolv.io/docs/reviews.html#propose-changes-to-a-cloud-recipe).
+4. Composite recipes save to the **Local Library** only and display **Local Only**.
+5. Cloud submissions and non-admin content updates run through an automated **Security Risk Scanner**. The scanner sets high-risk recipes (for example, destructive shell commands or unsafe remote downloads) to **Quarantined** and hides them from search results until review completes.
+6. For cloud-sourced recipes, click **⋮ → Report this recipe** to flag harmful or broken recipes. Repeated reports also quarantine a recipe automatically.
 
 ## Cloud Updates
 
@@ -778,8 +780,8 @@ After you connect an external coding agent in [Settings → Execution Tools → 
 
 | Tool | Purpose |
 |------|---------|
-| `search_recipes` | Search your local recipes (folders and rolv Desktop `vault.db`) and the Cloud Recipe Library (Academic or Pro). |
-| `pull_recipe` | Download a Cloud Recipe Library entry into your local `vault.db` while enforcing account tier and active slot limits. |
+| `search_recipes` | Search your local recipes (folders and rolv Desktop `vault.db`) and the Cloud Recipe Library (Academic accounts). |
+| `pull_recipe` | Download a Cloud Recipe Library entry into your local `vault.db` while enforcing Academic account and active slot limits. |
 | `inspect_recipe` | Read `recipe.md`, `input.json` defaults, expected outputs, node details (`decision`, `instructions`, `checkpoint`, `touch_last`), and workflow `edges` (`branch`, `loop`). |
 | `get_recipe_spec` | Return the canonical rolv Recipe Package specification (including decision nodes, bounded loops, and loop feedback) so agents author compliant recipes. |
 | `validate_recipe` | Check frontmatter, bounded loops (rejecting unbounded or nested cycles), retrieval-grade script descriptions, `checkpoint` schema, safety rules, personal-path hygiene, secrets, and `env/` dependencies. |
@@ -807,65 +809,80 @@ Source: https://rolv.io/docs/reviews.html
 
 # Reviews
 
-Use **Reviews** to manage **Change Requests** submitted by users for cloud recipes you maintain.
+Use **Reviews** to manage change requests for cloud recipes that you maintain. You can also track proposals that you submit to other cloud recipes.
 
-## Accessing Reviews
+## Open Reviews
 
-Click **Reviews** in the sidebar. A numeric badge shows pending change requests.
+Click **Reviews** in the sidebar. A number badge shows the open change requests that wait for your review.
+
+- **To Review:** Lists change requests for recipes that you author or maintain.
+- **My Submissions:** Lists proposals that you sent to other cloud recipes, with their status and reviewer comments.
+
+If both lists are empty, the panel tells you that you do not maintain a recipe or have a submitted proposal yet.
+
+## Propose Changes to a Cloud Recipe
+
+When you edit a cloud recipe that you do not maintain, the Recipe Designer button shows **Propose Change**:
+
+1. Edit the recipe files locally (documentation, workflow scripts, environment files, or troubleshooting notes).
+2. Click **Propose Change**. rolv saves unsaved edits automatically before it opens the modal.
+3. Enter a short summary title.
+4. Select **Full recipe** or **Troubleshooting only**.
+5. Inspect the redacted preview.
+6. Submit the change request.
+
+To make an independent personal copy instead, click **Duplicate** in the Recipe Library.
 
 ## Change Request Lifecycle
 
 ```
 pending → ai_reviewed → approved → merged
                       ↘ rejected
-                      ↘ stale
-                      ↘ conflict
+                      ↘ stale → (3-Way Merge) → ai_reviewed / conflict
 ```
 
 | Status | Meaning |
 |--------|---------|
-| **Pending** | Newly submitted and waiting for review. |
-| **AI Reviewed** | Summarized and prioritized by AI triage. |
-| **Approved** | Approved by a maintainer or admin; ready to merge. |
-| **Rejected** | Declined by a reviewer. |
-| **Merged** | Applied to the cloud recipe. |
-| **Stale** | Target recipe changed after the request was submitted. |
-| **Conflict** | Proposed edits conflict with the current recipe version. |
+| **Pending** | Wait state after submission and before AI triage completes. |
+| **AI Reviewed** | AI triage summarized and prioritized the change request. |
+| **Approved** | A maintainer or admin approved the request. It stays in your queue until you merge it. |
+| **Rejected** | A reviewer declined the request. |
+| **Merged** | A reviewer applied the change request to the cloud recipe. |
+| **Stale** | The target cloud recipe changed after the user submitted the request. |
+| **Conflict** | The proposed edits overlap with changes in the newer recipe version. |
 
-## Maintainer Permissions
+## Maintainer and Admin Scope
 
-- **Admins:** Review, approve, reject, and merge change requests across all cloud recipes.
-- **Maintainers:** Authors of approved cloud recipes gain maintainer permission on their recipes to review and merge community change requests.
+- **Maintainers:** Authors and trusted maintainers review, approve, reject, and merge change requests for their assigned recipes in **Rolv Desktop → Reviews**.
+- **Platform Admins:** Desktop Reviews shows only recipes that the admin maintains. Admins triage all public cloud recipes in the **Admin Web Dashboard**.
+- **Email Notifications:** Maintainers receive an email after AI triage finishes on a new change request. Contributors receive an email when a reviewer merges or rejects their request.
 
-## AI Triage and Auto-Merge
+## AI Triage and 3-Way Merge
 
-When a user submits a change request, rolv runs automated AI triage to produce:
+When a user submits a change request, rolv runs AI triage on all changed files. AI triage produces these fields:
 
-- **Summary:** Plain-language overview of the proposed change.
+- **Summary:** Short plain-language overview of the proposed change.
 - **Priority:** `High`, `Medium`, or `Low` urgency based on bug severity, data correctness, or documentation impact.
-- **Duplicate Check:** Flags requests that repeat earlier change requests on the same recipe.
-- **Reasoning:** Short note explaining the assessment.
+- **Duplicate Check:** Flag for requests that repeat an earlier change request on the same recipe.
+- **Assessment:** Short note that explains the assessment.
 
-*(Security risk scanning and automatic quarantine run on recipe submissions and updates, described in [Recipes](https://rolv.io/docs/recipes.html#publishing-security-checks-and-quarantine).)*
+When a cloud recipe advances ahead of an open change request, rolv marks the request **Stale**. Click **3-Way Merge** to merge it deterministically against the version snapshot from submission time without truncation. Clean merges update the preview before you merge. Overlapping edits receive the **Conflict** status.
 
-## Reviewing a Change Request
+## Review a Change Request
 
 1. Click a change request to expand it.
-2. Read the AI assessment and inspect the diff view.
-3. Add an optional review comment.
-4. Select an action:
+2. Read the AI assessment.
+3. Inspect the node diffs and file diffs.
+4. Enter an optional review comment.
+5. Select an action:
 
 | Action | Use When |
 |--------|----------|
-| **Approve** | The proposed changes are valid. |
-| **Reject** | The request should not be applied. |
-| **Merge** | Apply an approved request to the cloud recipe. |
-| **Auto-merge** | Let AI merge a stale change request against the newer recipe version. |
-
-## Contribution Types
-
-- **Troubleshooting only:** Updates `troubleshooting.md` with observed errors and fixes.
-- **Full recipe:** Updates workflow scripts, graph structure, environment files, or documentation.
+| **Approve & Merge** | You want to approve and apply a non-stale request in one step. |
+| **Approve** | You want to mark the request valid without merging it yet. |
+| **Merge** | You want to apply an approved request to the cloud recipe. |
+| **Reject** | You want to decline the request with an optional comment. |
+| **3-Way Merge** | You want to reconcile a stale request with the latest recipe version before you merge it. |
 
 ---
 
@@ -990,7 +1007,7 @@ To connect an external agent:
 4. For any other MCP client, click **Copy MCP Config JSON** and paste the block into your client's MCP configuration file.
 5. Restart your external coding agent.
 
-External agents run recipes locally using your computer's rolv environments and pay for their own LLM tokens. Local recipe tools are free on all tiers. Cloud Recipe Library search requires a rolv Academic or Pro account.
+External agents run recipes locally using your computer's rolv environments and pay for their own LLM tokens. Local recipe tools work on Free and Academic accounts. Cloud Recipe Library search requires an Academic account.
 
 See [Recipes — Using Recipes from External Agents (MCP)](https://rolv.io/docs/recipes.html#using-recipes-from-external-agents-mcp) for the full list of MCP tools.
 

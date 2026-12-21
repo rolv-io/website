@@ -259,9 +259,11 @@
 </ul>
 <h2>Publishing, Security Checks, and Quarantine</h2>
 <ol>
-<li>Click <strong>Submit</strong> in the Recipe Designer header to upload your recipe to the Cloud Library.</li>
-<li>Submitting updates to an existing cloud listing updates that listing rather than creating a duplicate. If the original cloud listing no longer exists, rolv creates a new listing.</li>
-<li>Cloud submissions and non-admin content updates run through an automated <strong>Security Risk Scanner</strong>. Recipes flagged as high risk (for example, destructive shell commands or unsafe remote downloads) are set to <strong>Quarantined</strong> and removed from search results until reviewed.</li>
+<li>For your own recipe or a recipe that you maintain, click <strong>Submit</strong> or <strong>Submit Update</strong> in the Recipe Designer header. rolv saves unsaved edits automatically before it uploads the recipe.</li>
+<li>Updates to an existing cloud listing update that listing and do not create a duplicate. If the original cloud listing does not exist, rolv creates a new listing.</li>
+<li>For a downloaded cloud recipe that you do not maintain, click <strong>Propose Change</strong> to submit a change request for maintainer review. See <a href="reviews.html#propose-changes-to-a-cloud-recipe">Reviews</a>.</li>
+<li>Composite recipes save to the <strong>Local Library</strong> only and display <strong>Local Only</strong>.</li>
+<li>Cloud submissions and non-admin content updates run through an automated <strong>Security Risk Scanner</strong>. The scanner sets high-risk recipes (for example, destructive shell commands or unsafe remote downloads) to <strong>Quarantined</strong> and hides them from search results until review completes.</li>
 <li>For cloud-sourced recipes, click <strong>⋮ → Report this recipe</strong> to flag harmful or broken recipes. Repeated reports also quarantine a recipe automatically.</li>
 </ol>
 <h2>Cloud Updates</h2>
@@ -297,11 +299,11 @@
 </thead>
 <tbody><tr>
 <td><code>search_recipes</code></td>
-<td>Search your local recipes (folders and rolv Desktop <code>vault.db</code>) and the Cloud Recipe Library (Academic or Pro).</td>
+<td>Search your local recipes (folders and rolv Desktop <code>vault.db</code>) and the Cloud Recipe Library (Academic accounts).</td>
 </tr>
 <tr>
 <td><code>pull_recipe</code></td>
-<td>Download a Cloud Recipe Library entry into your local <code>vault.db</code> while enforcing account tier and active slot limits.</td>
+<td>Download a Cloud Recipe Library entry into your local <code>vault.db</code> while enforcing Academic account and active slot limits.</td>
 </tr>
 <tr>
 <td><code>inspect_recipe</code></td>
