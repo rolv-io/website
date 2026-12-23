@@ -1,6 +1,6 @@
 # Terms of Service
 
-Last updated: December 21, 2026
+Last updated: December 23, 2026
 
 Welcome to **rolv**. By accessing or using the rolv desktop application or website (the "Service"), operated by **rolv technologies LLC** ("we", "our", or "us"), you agree to these Terms of Service. If you do not agree, do not use the Service.
 
@@ -43,14 +43,24 @@ rolv is **not** a medical device and does **not** provide medical, clinical, dia
 
 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL **rolv technologies LLC**, ITS CONTRIBUTORS, MAINTAINERS, OR AFFILIATES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES WHATSOEVER — INCLUDING LOSS OF DATA, LOSS OF PROFITS, SYSTEM OR FILE DAMAGE, COMPUTE COSTS, OR SCIENTIFIC, CLINICAL, OR BUSINESS DECISIONS — ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE SERVICE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-## 6. Accounts and Acceptable Use
+TO THE EXTENT ANY JURISDICTION DOES NOT ALLOW THE COMPLETE EXCLUSION OF DIRECT DAMAGES OR CERTAIN LIMITATIONS OF LIABILITY, **rolv technologies LLC**'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THE SERVICE SHALL NOT EXCEED THE GREATER OF (A) THE TOTAL FEES YOU PAID TO US FOR THE SERVICE IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO LIABILITY, OR (B) ONE HUNDRED U.S. DOLLARS ($100 USD).
+
+## 6. Third-Party Open-Source Software, AI Providers, and Remote Infrastructure
+
+rolv integrates with and invokes third-party open-source tools and packages (including Python, R, Conda/Mamba, and scientific libraries), third-party AI model providers (including Bring Your Own Key APIs and local Ollama runtimes), and user-configured remote infrastructure (such as SSH, HPC, or cloud servers). Your use of any third-party software, models, or servers is governed by their respective licenses and terms. **rolv technologies LLC** does not control and is not responsible or liable for defects, security vulnerabilities, licensing obligations, data loss, downtime, or third-party API or compute charges arising from third-party software, models, or remote servers.
+
+## 7. Accounts and Acceptable Use
 
 You are responsible for maintaining the security of your account and any third-party API keys you configure. Do not abuse, overload, reverse-engineer, or attempt to bypass usage limits on our cloud gateway. We may suspend or terminate access at our discretion.
 
-## 7. Changes to These Terms
+## 8. Changes to These Terms
 
 We may update these Terms at any time by posting a revised version on this page. Continued use of the Service after changes constitutes acceptance of the updated Terms.
 
-## 8. Contact
+## 9. Governing Law and Severability
+
+These Terms are governed by the laws of the State of Delaware, United States, without regard to conflict-of-law principles, except where mandatory local consumer protection laws provide non-waivable rights. If any provision of these Terms is found unenforceable or invalid, the remaining provisions will remain in full force and effect.
+
+## 10. Contact
 
 Questions about these Terms can be sent to [hello@rolv.io](mailto:hello@rolv.io).
